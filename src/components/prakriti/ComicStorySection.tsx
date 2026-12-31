@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -12,7 +12,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { BRAND, IMAGES, STORY_SCENES, StoryScene } from '../../data/prakritiCatalog';
-import { usePersistentState } from '../../utils/storageAndCache';
+import { usePersistentState, warmResponsiveImage } from '../../utils/storageAndCache';
 import { CachedImage } from './CachedImage';
 
 const STEP_ICONS = [Leaf, Lightbulb, Sprout, Compass, Utensils, Heart];
@@ -55,6 +55,16 @@ export const ComicStorySection: React.FC = () => {
 
   const safeIdx = activeIdx >= 0 && activeIdx < STORY_SCENES.length ? activeIdx : 0;
   const current = STORY_SCENES[safeIdx];
+
+  // Warm only the adjacent scenes at responsive width for instant Next/Prev switching
+  useEffect(() => {
+    const targetWidth = window.innerWidth < 1024 ? window.innerWidth : 780;
+    const prevIdx = safeIdx <= 0 ? STORY_SCENES.length - 1 : safeIdx - 1;
+    const nextIdx = safeIdx >= STORY_SCENES.length - 1 ? 0 : safeIdx + 1;
+    warmResponsiveImage(STORY_SCENES[nextIdx].illustration, targetWidth);
+    warmResponsiveImage(STORY_SCENES[prevIdx].illustration, targetWidth);
+  }, [safeIdx]);
+
   const handlePrev = () =>
     setActiveIdx((i) => (i <= 0 ? STORY_SCENES.length - 1 : i - 1));
   const handleNext = () =>
@@ -63,7 +73,7 @@ export const ComicStorySection: React.FC = () => {
   return (
     <section
       id="our-story"
-      className="relative border-t border-b border-[#E2D5BE] parchment-surface overflow-hidden"
+      className="relative border-t border-b border-[#E2D5BE] parchment-surface overflow-hidden [content-visibility:auto] [contain-intrinsic-size:auto_760px]"
     >
       {/* FULL-FRAME UNCROPPED STORY BANNER */}
       <div className="mx-auto max-w-[1440px] bg-[#F6EFE1]">

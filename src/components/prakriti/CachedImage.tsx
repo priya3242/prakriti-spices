@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Leaf } from 'lucide-react';
 import { getImageSeoBySrc } from '../../data/imageSeoCatalog';
 import { isImageDecoded, markImageDecoded } from '../../utils/storageAndCache';
@@ -15,8 +15,10 @@ interface CachedImageProps {
 }
 
 /**
- * Renders responsive WebP images with zero re-load flash on scroll or tab switch,
- * automatically injecting SEO width, height, srcset, sizes, title, and JPEG fallback.
+ * High-speed responsive WebP image renderer:
+ * - Synchronous cache detection (useLayoutEffect) prevents skeleton flashes on cached assets
+ * - Priority/hero images paint immediately without opacity fade delay
+ * - Off-screen lazy images use fetchPriority="low" + async decoding so the hero wins the network
  */
 export const CachedImage: React.FC<CachedImageProps> = ({
   src,
@@ -29,13 +31,20 @@ export const CachedImage: React.FC<CachedImageProps> = ({
   priority = false,
 }) => {
   const seoMeta = getImageSeoBySrc(src);
-  const [loaded, setLoaded] = useState<boolean>(() => isImageDecoded(src));
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [loaded, setLoaded] = useState<boolean>(() => priority || isImageDecoded(src));
   const [failed, setFailed] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setFailed(false);
-    setLoaded(isImageDecoded(src));
-  }, [src]);
+    const imgEl = imgRef.current;
+    if (priority || isImageDecoded(src) || (imgEl && imgEl.complete && imgEl.naturalWidth > 0)) {
+      markImageDecoded(src);
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src, priority]);
 
   const resolvedAlt = decorative ? '' : alt || seoMeta?.alt_text || '';
   const resolvedTitle = decorative ? undefined : title || seoMeta?.image_title;
@@ -58,7 +67,7 @@ export const CachedImage: React.FC<CachedImageProps> = ({
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#EFE5D0]">
-      {!loaded && (
+      {!loaded && !priority && (
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-br from-[#F3EAD7] via-[#EBE0C8] to-[#F6EFE1]"
@@ -69,6 +78,7 @@ export const CachedImage: React.FC<CachedImageProps> = ({
           <source type="image/webp" srcSet={seoMeta.srcSet} sizes={sizes} />
         )}
         <img
+          ref={imgRef}
           src={seoMeta?.fallbackJpg ?? src}
           alt={resolvedAlt}
           title={resolvedTitle}
@@ -78,7 +88,7 @@ export const CachedImage: React.FC<CachedImageProps> = ({
           referrerPolicy="no-referrer"
           loading={priority || loaded ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
-          fetchPriority={priority ? 'high' : 'auto'}
+          fetchPriority={priority ? 'high' : 'low'}
           onLoad={() => {
             markImageDecoded(src);
             setLoaded(true);
@@ -86,7 +96,7 @@ export const CachedImage: React.FC<CachedImageProps> = ({
           onError={() => setFailed(true)}
           style={style}
           className={`${className} ${
-            loaded ? 'opacity-100' : 'opacity-0 transition-opacity duration-200'
+            priority || loaded ? 'opacity-100' : 'opacity-0 transition-opacity duration-150'
           }`}
         />
       </picture>

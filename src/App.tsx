@@ -124,9 +124,13 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  // Warm image cache once on idle so scrolling or navigating never flickers or reloads
+  // Warm only lightweight category/product thumbnails at viewport-matched size after load
   useEffect(() => {
-    preloadImageBatchOnce(Object.values(IMAGES));
+    const thumbWidth = window.innerWidth < 640 ? 180 : 320;
+    preloadImageBatchOnce(
+      COLLECTIONS.map((c) => c.image),
+      thumbWidth
+    );
   }, []);
 
   // Restore saved homepage scroll position only when reopening '/'
