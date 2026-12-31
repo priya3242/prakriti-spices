@@ -54,7 +54,7 @@ const Breadcrumbs: React.FC<{
 );
 
 const PageShell: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <main className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-10 py-8 sm:py-12 min-h-[65vh]">
+  <main className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-10 py-6 sm:py-12 min-h-[60vh]">
     {children}
   </main>
 );
@@ -119,12 +119,12 @@ export const ProductDetailPage: React.FC<
           </p>
 
           {/* Variant & Actions */}
-          <div className="mt-6 rounded-2xl border border-[#E2D5BE] bg-[#FBF7EE] p-4 sm:p-5">
+          <div className="mt-5 sm:mt-6 rounded-xl sm:rounded-2xl border border-[#E2D5BE] bg-[#FBF7EE] p-4 sm:p-5">
             <div className="flex items-baseline justify-between gap-4 mb-3">
               <span className="font-numeric text-[11px] tracking-wider text-[#6E685B]">
-                Select pack size (illustrative preview)
+                Select pack size
               </span>
-              <span className="font-numeric text-[1.5rem] font-medium text-[#263A1B] tabular-nums">
+              <span className="font-numeric text-[1.4rem] sm:text-[1.5rem] font-medium text-[#263A1B] tabular-nums">
                 ₹{variant.priceInr.toLocaleString('en-IN')}
               </span>
             </div>
@@ -134,7 +134,7 @@ export const ProductDetailPage: React.FC<
                   key={v.label}
                   type="button"
                   onClick={() => setSelectedIdx(idx)}
-                  className={`rounded-full px-4 py-2 text-[12.5px] font-medium border transition-colors cursor-pointer ${
+                  className={`min-h-[40px] rounded-full px-4 py-2 text-[12.5px] font-medium border transition-colors cursor-pointer ${
                     idx === selectedIdx
                       ? 'border-[#263A1B] bg-[#263A1B] text-[#FBF7EE]'
                       : 'border-[#D8C9AE] bg-[#F5EFE0] text-[#263A1B] hover:border-[#263A1B]'
@@ -148,7 +148,7 @@ export const ProductDetailPage: React.FC<
               <button
                 type="button"
                 onClick={() => onAddToBag(product, variant)}
-                className="flex-1 min-w-[180px] rounded-full inline-flex items-center justify-center gap-2 bg-[#263A1B] px-6 py-3 text-[13.5px] font-medium text-[#FBF7EE] hover:bg-[#324A24] transition-colors cursor-pointer"
+                className="flex-1 min-w-[170px] min-h-[46px] rounded-full inline-flex items-center justify-center gap-2 bg-[#263A1B] px-6 py-3 text-[13.5px] font-medium text-[#FBF7EE] hover:bg-[#324A24] transition-colors cursor-pointer"
               >
                 <ShoppingBag className="h-4 w-4" aria-hidden="true" />
                 <span>Add to Bag</span>
@@ -156,7 +156,7 @@ export const ProductDetailPage: React.FC<
               <button
                 type="button"
                 onClick={() => onToggleSave(product.id)}
-                className={`rounded-full inline-flex items-center justify-center gap-1.5 px-5 py-3 text-[13px] font-medium border transition-colors cursor-pointer ${
+                className={`min-h-[46px] rounded-full inline-flex items-center justify-center gap-1.5 px-5 py-3 text-[13px] font-medium border transition-colors cursor-pointer ${
                   isSaved
                     ? 'border-[#6A2C2E] bg-[#6A2C2E] text-[#FBF7EE]'
                     : 'border-[#D8C9AE] bg-[#F5EFE0] text-[#263A1B] hover:bg-[#EAE0C8]'
@@ -178,9 +178,9 @@ export const ProductDetailPage: React.FC<
               ['Storage', product.storage],
               ['Food-Use Notice', product.regulatoryInfo],
             ].map(([label, val]) => (
-              <div key={label} className="py-3 grid grid-cols-12 gap-3">
-                <dt className="col-span-4 font-medium text-[#263A1B]">{label}</dt>
-                <dd className="col-span-8 text-[#454740] leading-[1.55]">{val}</dd>
+              <div key={label} className="py-3 flex flex-col gap-0.5 sm:grid sm:grid-cols-12 sm:gap-3">
+                <dt className="sm:col-span-4 font-medium text-[#263A1B]">{label}</dt>
+                <dd className="sm:col-span-8 text-[#454740] leading-[1.55]">{val}</dd>
               </div>
             ))}
           </dl>
@@ -289,9 +289,9 @@ export const SpecialProductPage: React.FC<NavProps & { slug: string }> = ({
           </p>
           <dl className="mt-6 divide-y divide-[#E2D5BE] border-t border-b border-[#E2D5BE] text-[13.5px]">
             {entry.specs.map((s) => (
-              <div key={s.label} className="py-3 grid grid-cols-12 gap-3">
-                <dt className="col-span-5 font-medium text-[#263A1B]">{s.label}</dt>
-                <dd className="col-span-7 text-[#454740]">{s.value}</dd>
+              <div key={s.label} className="py-3 flex flex-col gap-0.5 sm:grid sm:grid-cols-12 sm:gap-3">
+                <dt className="sm:col-span-5 font-medium text-[#263A1B]">{s.label}</dt>
+                <dd className="sm:col-span-7 text-[#454740]">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -322,15 +322,15 @@ export const ProductsHubPage: React.FC<
       onNavigate={onNavigate}
       items={[{ label: 'Home', path: '/' }, { label: 'Products & Reference Catalogue' }]}
     />
-    <header className="border-b border-[#E2D5BE] pb-5 mb-8">
+    <header className="border-b border-[#E2D5BE] pb-5 mb-6 sm:mb-8">
       <p className="font-numeric text-[11px] tracking-[0.16em] text-[#6E4F33] mb-1">
-        Catalogue · Individual SEO Pages
+        Prakriti Spices · Collection &amp; Reference Index
       </p>
-      <h1 className="font-editorial text-[2.2rem] sm:text-[2.9rem] font-semibold text-[#263A1B] leading-tight">
+      <h1 className="font-editorial text-[2rem] sm:text-[2.9rem] font-semibold text-[#263A1B] leading-tight">
         Turmeric Products, Botanicals &amp; Reference Index
       </h1>
-      <p className="mt-2.5 text-[14.5px] text-[#45473C] max-w-2xl">
-        Browse every Prakriti Spices item alongside verified variety, processing machinery, and agricultural input reference pages. No fake prices or ratings are published for unverified listings.
+      <p className="mt-2.5 text-[14px] sm:text-[14.5px] text-[#45473C] max-w-2xl">
+        Browse every Prakriti Spices item alongside variety profiles, processing machinery, and agricultural input notes. Listings awaiting verification are marked openly without placeholder prices.
       </p>
     </header>
 
@@ -351,10 +351,10 @@ export const ProductsHubPage: React.FC<
                 type="button"
                 onClick={() => onToggleSave(p.id)}
                 aria-label={saved ? `Remove ${p.name}` : `Save ${p.name}`}
-                className={`absolute right-4 top-4 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full border cursor-pointer ${
+                className={`absolute right-3.5 top-3.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border cursor-pointer ${
                   saved
                     ? 'border-[#6A2C2E] bg-[#6A2C2E] text-[#FBF7EE]'
-                    : 'border-[#E2D5BE] bg-[#FBF7EE]/90 text-[#5C594E]'
+                    : 'border-[#E2D5BE] bg-[#FBF7EE]/92 text-[#5C594E]'
                 }`}
               >
                 <Heart className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
@@ -365,7 +365,7 @@ export const ProductsHubPage: React.FC<
                   e.preventDefault();
                   onNavigate(`/products/${slug}/`);
                 }}
-                className="aspect-[4/3] overflow-hidden rounded-lg bg-[#EFE4CC]"
+                className="aspect-square sm:aspect-[4/3] overflow-hidden rounded-lg bg-[#EFE4CC]"
               >
                 <CachedImage
                   src={p.image}
@@ -380,21 +380,22 @@ export const ProductsHubPage: React.FC<
                   e.preventDefault();
                   onNavigate(`/products/${slug}/`);
                 }}
-                className="mt-2 font-editorial text-[1.08rem] font-semibold text-[#263A1B] truncate hover:text-[#6E4F33]"
+                className="mt-2 font-editorial text-[1.05rem] sm:text-[1.08rem] font-semibold text-[#263A1B] truncate hover:text-[#6E4F33]"
               >
                 {p.name}
               </a>
               <div className="mt-1.5 flex items-center justify-between gap-2">
                 <span className="font-numeric text-[13px] text-[#263A1B] tabular-nums">
                   ₹{p.variants[0].priceInr}
+                  <span className="ml-1 text-[10.5px] text-[#6E685B]">{p.variants[0].weight}</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => onAddToBag(p, p.variants[0])}
                   aria-label={`Add ${p.name} to bag`}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#263A1B] text-[#FBF7EE] cursor-pointer"
+                  className="inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-full bg-[#263A1B] text-[#FBF7EE] cursor-pointer shrink-0"
                 >
-                  <ShoppingBag className="h-3 w-3" />
+                  <ShoppingBag className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
                 </button>
               </div>
             </article>
@@ -570,9 +571,9 @@ export const VarietyDetailPage: React.FC<NavProps & { slug: string }> = ({
           <p className="mt-3.5 text-[15px] leading-[1.6] text-[#3B4232]">{v.summary}</p>
           <dl className="mt-5 divide-y divide-[#E2D5BE] border-t border-b border-[#E2D5BE] text-[13.5px]">
             {v.specs.map((s) => (
-              <div key={s.label} className="py-2.5 grid grid-cols-12 gap-3">
-                <dt className="col-span-5 font-medium text-[#263A1B]">{s.label}</dt>
-                <dd className="col-span-7 text-[#454740] font-numeric">{s.value}</dd>
+              <div key={s.label} className="py-2.5 flex flex-col gap-0.5 sm:grid sm:grid-cols-12 sm:gap-3">
+                <dt className="sm:col-span-5 font-medium text-[#263A1B]">{s.label}</dt>
+                <dd className="sm:col-span-7 text-[#454740] font-numeric">{s.value}</dd>
               </div>
             ))}
           </dl>
@@ -616,9 +617,9 @@ export const MachineryHubPage: React.FC<NavProps> = ({ onNavigate }) => (
     />
     <header className="border-b border-[#E2D5BE] pb-5 mb-7">
       <p className="font-numeric text-[11px] tracking-[0.16em] text-[#6E4F33] mb-1">
-        Equipment Reference · No Invented Quotes
+        Equipment Reference · Quote on Request
       </p>
-      <h1 className="font-editorial text-[2.2rem] sm:text-[2.85rem] font-semibold text-[#263A1B]">
+      <h1 className="font-editorial text-[2rem] sm:text-[2.85rem] font-semibold text-[#263A1B]">
         Turmeric Processing Machinery
       </h1>
       <p className="mt-2 text-[14.5px] text-[#45473C] max-w-2xl">
@@ -681,9 +682,9 @@ export const EquipmentOrInputPage: React.FC<
         <p className="mt-3 text-[15px] leading-[1.6] text-[#3B4232]">{item.summary}</p>
         <dl className="mt-6 divide-y divide-[#E2D5BE] border-t border-b border-[#E2D5BE] text-[13.5px]">
           {item.specs.map((s) => (
-            <div key={s.label} className="py-3 grid grid-cols-12 gap-3">
-              <dt className="col-span-5 font-medium text-[#263A1B]">{s.label}</dt>
-              <dd className="col-span-7 text-[#454740]">{s.value}</dd>
+            <div key={s.label} className="py-3 flex flex-col gap-0.5 sm:grid sm:grid-cols-12 sm:gap-3">
+              <dt className="sm:col-span-5 font-medium text-[#263A1B]">{s.label}</dt>
+              <dd className="sm:col-span-7 text-[#454740]">{s.value}</dd>
             </div>
           ))}
         </dl>

@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /insights/
 Disallow: /*?q=
 Disallow: /*?search=
 Disallow: /*?filter=

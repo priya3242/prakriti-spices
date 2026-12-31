@@ -23,121 +23,121 @@ interface SoillessHighlightProps {
 
 const USES_AND_WHY = [
   {
-    icon: ShieldCheck,
-    title: 'Pest & Disease Prevention',
+    icon: FlaskConical,
+    title: 'Protection from Heavy Metals',
     detail:
-      'Protected polyhouses and isolated grow bags physically shield crops from many open-field pests and soil-borne fungal or bacterial rot — cutting reliance on heavy chemical sprays.',
+      'Open soil can hold leftover lead, chemicals, or dirty runoff from years past. Clean, fresh growing media and pure water help keep harmful heavy metals away from your food — confirmed with real lab checks.',
   },
   {
-    icon: FlaskConical,
-    title: 'Lower Heavy-Metal Risk',
+    icon: ShieldCheck,
+    title: 'No Soggy Soil Disease & Fewer Pests',
     detail:
-      'Open soil can absorb legacy heavy metals (like lead, arsenic, or cadmium) and runoff residues. Clean, washed cocopeat/perlite media and monitored water greatly reduce that exposure, backed by lab screening.',
+      'Raising plants inside clean, covered houses shields them from insects and wet-soil rot. Because plants stay naturally healthy, they need far fewer chemical sprays.',
   },
   {
     icon: Sprout,
-    title: 'Cleaner Culinary Quality',
+    title: 'Pure, High-Quality Spices',
     detail:
-      'Consistent moisture, balanced nutrition, and clean root zones support uniform rhizome size, rich colour, aroma, and low-residue spices suited for health-conscious everyday kitchens.',
+      'Healthy, stress-free roots grow into firm, bright turmeric with rich natural colour and aroma — the kind of clean spice you feel good cooking with every day.',
   },
   {
     icon: Droplets,
-    title: 'Controlled Environment',
+    title: 'Right Care Every Single Day',
     detail:
-      'Growers actively guide pH, EC, irrigation, airflow, and drainage — keeping crops steady instead of leaving roots exposed to Kerala monsoon floods, dry spells, or unknown soil chemistry.',
+      'Instead of facing heavy monsoon floods or dry heat, every plant receives the exact clean water and gentle nutrition it needs to stay strong from sprout to harvest.',
   },
   {
     icon: ThermometerSun,
-    title: 'Reduced Contamination',
+    title: 'Cleaner from Root to Kitchen',
     detail:
-      'Because roots sit above ground in clean containers rather than open fields, crops avoid animal waste, mixed farm runoff, and unwanted weeds — making harvest washing cleaner and simpler.',
+      'Because roots sit above ground away from weeds, animal waste, and field mud, every harvest starts noticeably cleaner before careful washing and drying.',
   },
 ];
 
 const REAL_CHALLENGES = [
   {
     icon: Scale,
-    title: 'Higher Initial Cost',
+    title: 'Higher Cost to Start',
     detail:
-      'Grow bags, washed cocopeat, perlite, benches, controllers, drip lines, and polyhouse framing cost noticeably more upfront than conventional raised soil beds.',
+      'Covered houses, clean grow bags, raised benches, and drip lines cost more upfront than planting straight into open ground.',
   },
   {
     icon: FlaskConical,
-    title: 'Lab Testing Still Essential',
+    title: 'Lab Checks Still Matter',
     detail:
-      'Soilless growing lowers contamination risk, yet clean food claims still require real batch testing for heavy metals, pesticide residues, moisture, and microbial safety.',
+      'Clean growing reduces risk, but true safety always comes from testing finished spice batches for heavy metals, residues, and freshness.',
   },
   {
     icon: AlertTriangle,
-    title: 'Salt Accumulation Risk',
+    title: 'Needs Fresh Water Balance',
     detail:
-      'Without checking both irrigation-water EC and drainage runoff EC, dissolved salts quietly build up inside the bag and stress roots.',
+      'Water and plant food must be kept light and balanced so mineral salts do not build up inside the grow bags.',
   },
   {
     icon: Zap,
-    title: 'Water & Power Dependency',
+    title: 'Steady Water & Power',
     detail:
-      'Automated dosing controllers and drip irrigation depend on uninterrupted clean water and electricity — power cuts require quick manual backup.',
+      'Drip watering needs reliable clean water and electricity, with simple manual backup ready during power cuts.',
   },
   {
     icon: RefreshCw,
-    title: 'Substrate Replacement',
+    title: 'Keeping the Base Fresh',
     detail:
-      'After harvest, media cannot be reused blindly; it must be flushed, tested, sanitized, or replaced, adding recurring material cost.',
+      'After each harvest, the growing base must be carefully cleaned, checked, or replaced so the next crop starts just as pure.',
   },
   {
     icon: Sprout,
-    title: 'Daily Management Discipline',
+    title: 'Daily Hands-On Care',
     detail:
-      'Tighter control demands closer daily monitoring of pH, EC, airflow, drainage volume, and monsoon humidity inside protected structures.',
+      'Because plants rely on us instead of open nature, growers check airflow, moisture, and leaf health every single day.',
   },
 ];
 
 const COMPARISON_ROWS = [
   {
-    factor: 'Pest & rot prevention',
-    soil: 'Exposed to open-field pests & wet soil rot',
-    soilless: 'Protected netting + isolated clean root zones',
+    factor: 'Heavy-metal safety',
+    soil: 'Depends on past land use & runoff',
+    soilless: 'Clean media & pure water lower risk*',
   },
   {
-    factor: 'Heavy-metal & residue risk',
-    soil: 'Depends on land history & field runoff',
-    soilless: 'Lower risk via tested media & clean water*',
+    factor: 'Pests & plant disease',
+    soil: 'Open to field insects & wet-soil rot',
+    soilless: 'Covered houses keep plants healthier',
   },
   {
-    factor: 'Growing control (pH/EC)',
-    soil: 'Weather & soil variability hard to adjust',
-    soilless: 'Active controller-guided water & nutrients',
+    factor: 'Need for chemical sprays',
+    soil: 'Often needed during wet seasons',
+    soilless: 'Greatly reduced by clean protection',
   },
   {
-    factor: 'Spice quality consistency',
-    soil: 'Varies across rain, soil pockets & season',
-    soilless: 'More uniform size, moisture & clean harvest',
+    factor: 'Spice colour & quality',
+    soil: 'Changes with rain, heat & soil',
+    soilless: 'More even size, colour & clean aroma',
   },
   {
-    factor: 'Upfront cost & power need',
-    soil: 'Lower cost & minimal electricity',
-    soilless: 'Higher setup cost + pump/controller power',
+    factor: 'Cost & daily care',
+    soil: 'Lower cost, simple open farming',
+    soilless: 'Higher setup cost, daily gentle care',
   },
   {
-    factor: 'Role at Prakriti Spices',
-    soil: 'Commercial baseline for core spices',
-    soilless: 'Active highlight & R&D comparison trial',
+    factor: 'How Prakriti uses it',
+    soil: 'Trusted Kerala farms for core spices',
+    soilless: 'Our clean-growing highlight & trial',
   },
 ];
 
 const TRIAL_GROUPS = [
-  { label: 'Normal Turmeric · Soil', plants: 20, role: 'Baseline control' },
-  { label: 'Normal Turmeric · Grow Bag', plants: 20, role: 'Soilless media test' },
-  { label: 'Black KH-2 · Soil', plants: 20, role: 'Specialty soil control' },
-  { label: 'Black KH-2 · Grow Bag', plants: 20, role: 'Specialty media test' },
+  { label: 'Everyday Turmeric · Open Soil', plants: 20, role: 'Trusted farm baseline' },
+  { label: 'Everyday Turmeric · Clean Bags', plants: 20, role: 'Clean-growing test' },
+  { label: 'Black Turmeric · Open Soil', plants: 20, role: 'Rare variety baseline' },
+  { label: 'Black Turmeric · Clean Bags', plants: 20, role: 'Clean-growing test' },
 ];
 
-const TABS: { id: SoillessTab; label: string }[] = [
-  { id: 'uses', label: 'Quality & Safety' },
-  { id: 'challenges', label: 'Real Challenges' },
-  { id: 'compare', label: 'Soil vs Soilless' },
-  { id: 'trial', label: '80-Plant Trial' },
+const TABS: { id: SoillessTab; label: string; shortLabel: string }[] = [
+  { id: 'uses', label: 'Why It’s Cleaner', shortLabel: 'Why Clean' },
+  { id: 'compare', label: 'Soil vs Clean Grown', shortLabel: 'Compare' },
+  { id: 'challenges', label: 'Honest Challenges', shortLabel: 'Honest View' },
+  { id: 'trial', label: 'Our 80-Plant Trial', shortLabel: 'Our Trial' },
 ];
 
 export const SoillessHighlight: React.FC<SoillessHighlightProps> = ({
@@ -151,20 +151,20 @@ export const SoillessHighlight: React.FC<SoillessHighlightProps> = ({
   return (
     <section
       id="soilless-highlight"
-      className="py-12 sm:py-16 lg:py-20 bg-[#233419] text-[#FBF7EE] border-b border-[#1A2812]"
+      className="py-9 sm:py-16 lg:py-20 bg-[#233419] text-[#FBF7EE] border-b border-[#1A2812]"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
         {/* Highlight Header Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center pb-7 sm:pb-9 border-b border-[#FBF7EE]/15">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-center pb-5 sm:pb-9 border-b border-[#FBF7EE]/15">
           <div className="lg:col-span-7">
-            <p className="font-numeric text-[11px] tracking-[0.18em] text-[#E9C982] mb-2">
-              Our Cultivation Highlight · Clean, Controlled Growing
+            <p className="font-numeric text-[10.5px] sm:text-[11px] tracking-[0.16em] text-[#E9C982] mb-1.5 sm:mb-2">
+              Why Clean Soilless Growing Matters
             </p>
-            <h2 className="font-editorial text-[2rem] sm:text-[2.75rem] lg:text-[3.1rem] leading-[1.08] font-semibold text-[#FBF7EE] text-balance">
-              Cleaner quality, fewer pests &amp; lower heavy-metal risk
+            <h2 className="font-editorial text-[1.9rem] sm:text-[2.75rem] lg:text-[3.1rem] leading-[1.08] font-semibold text-[#FBF7EE] text-balance">
+              Safer from heavy metals. Healthy plants. Pure spice.
             </h2>
-            <p className="mt-3 text-[14.5px] sm:text-[15.5px] leading-[1.6] text-[#DDD6C7] max-w-2xl">
-              That is why soilless and hydroponic trials are our highlight: clean, tested growing media, protected pest prevention, and controlled pH/EC nutrition reduce contamination risks like heavy metals and soil-borne rot — helping grow cleaner, health-conscious spices backed by honest lab checks.
+            <p className="mt-2.5 sm:mt-3 text-[14px] sm:text-[15.5px] leading-[1.58] text-[#DDD6C7] max-w-2xl">
+              Most spices grow in open fields where plants pick up pests, soggy soil disease, and polluted runoff. We champion clean soilless growing inside covered houses — giving every root pure water, clean food, and a safer, higher-quality start from farm to kitchen.
             </p>
           </div>
 
@@ -172,7 +172,7 @@ export const SoillessHighlight: React.FC<SoillessHighlightProps> = ({
             <div className="aspect-[16/9] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#FBF7EE]/15 bg-[#1B2A13]">
               <CachedImage
                 src={IMAGES.story02}
-                alt="Illustrated sunlit Kerala polyhouse greenhouse showcasing raised hydroponic benches and clean white grow bags"
+                alt="Sunlit Kerala covered greenhouse showing clean raised benches and protected turmeric grow bags"
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="h-full w-full object-cover object-center"
               />
@@ -180,100 +180,111 @@ export const SoillessHighlight: React.FC<SoillessHighlightProps> = ({
           </div>
         </div>
 
-        {/* Compact Key Snapshot Row */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 py-6 border-b border-[#FBF7EE]/15">
-          <div className="rounded-xl bg-[#1B2A13]/75 border border-[#FBF7EE]/10 px-3.5 py-3">
-            <p className="font-numeric text-[1.15rem] sm:text-[1.35rem] font-medium text-[#E9C982] tabular-nums">
-              70 / 30
+        {/* Open Editorial Benefit Highlights (plain visitor language, zero boxes) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-5 py-6 sm:py-7 border-b border-[#FBF7EE]/15">
+          <div>
+            <p className="font-editorial text-[1.35rem] sm:text-[1.55rem] font-semibold text-[#E9C982] leading-tight">
+              Lower Metals
             </p>
-            <p className="text-[11.5px] sm:text-[12px] text-[#DDD6C7] mt-0.5 leading-snug">
-              Cocopeat to perlite starting trial mix
-            </p>
-          </div>
-          <div className="rounded-xl bg-[#1B2A13]/75 border border-[#FBF7EE]/10 px-3.5 py-3">
-            <p className="font-numeric text-[1.15rem] sm:text-[1.35rem] font-medium text-[#E9C982] tabular-nums">
-              80 plants
-            </p>
-            <p className="text-[11.5px] sm:text-[12px] text-[#DDD6C7] mt-0.5 leading-snug">
-              4-group soil vs. grow-bag pilot design
+            <p className="text-[12px] sm:text-[12.5px] text-[#CFC8B6] mt-1 leading-snug">
+              Clean water &amp; pure growing base
             </p>
           </div>
-          <div className="rounded-xl bg-[#1B2A13]/75 border border-[#FBF7EE]/10 px-3.5 py-3">
-            <p className="font-numeric text-[1.15rem] sm:text-[1.35rem] font-medium text-[#E9C982] tabular-nums">
-              pH &amp; EC
+          <div>
+            <p className="font-editorial text-[1.35rem] sm:text-[1.55rem] font-semibold text-[#E9C982] leading-tight">
+              Less Disease
             </p>
-            <p className="text-[11.5px] sm:text-[12px] text-[#DDD6C7] mt-0.5 leading-snug">
-              Irrigation &amp; drainage runoff tracked
+            <p className="text-[12px] sm:text-[12.5px] text-[#CFC8B6] mt-1 leading-snug">
+              No soggy, infected open soil
             </p>
           </div>
-          <div className="rounded-xl bg-[#1B2A13]/75 border border-[#FBF7EE]/10 px-3.5 py-3">
-            <p className="font-numeric text-[1.15rem] sm:text-[1.35rem] font-medium text-[#E9C982]">
-              No hype
+          <div>
+            <p className="font-editorial text-[1.35rem] sm:text-[1.55rem] font-semibold text-[#E9C982] leading-tight">
+              Fewer Pests
             </p>
-            <p className="text-[11.5px] sm:text-[12px] text-[#DDD6C7] mt-0.5 leading-snug">
-              Soil stays commercial baseline for now
+            <p className="text-[12px] sm:text-[12.5px] text-[#CFC8B6] mt-1 leading-snug">
+              Covered houses, fewer sprays
+            </p>
+          </div>
+          <div>
+            <p className="font-editorial text-[1.35rem] sm:text-[1.55rem] font-semibold text-[#E9C982] leading-tight">
+              Richer Quality
+            </p>
+            <p className="text-[12px] sm:text-[12.5px] text-[#CFC8B6] mt-1 leading-snug">
+              Bright colour, aroma &amp; purity
             </p>
           </div>
         </div>
 
-        {/* Interactive Phone-Friendly Segmented Tabs */}
-        <div className="mt-6 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        {/* Clean Single-Line Underline Tabs (zero boxes, aligned flush on hairline) */}
+        <div
+          role="tablist"
+          aria-label="Clean growing overview"
+          className="flex items-center justify-between sm:justify-start sm:gap-8 border-b border-[#FBF7EE]/15 mt-2 sm:mt-4"
+        >
           {TABS.map((tab) => {
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                role="tab"
                 type="button"
+                aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`rounded-full px-4 py-2 text-[12.5px] sm:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`-mb-px min-h-[44px] py-3 px-0.5 text-[12.5px] sm:text-[13.5px] font-medium transition-colors border-b-2 whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-[#F3EAD7] text-[#1E2F15]'
-                    : 'border border-[#FBF7EE]/20 bg-[#1B2A13]/55 text-[#E8DFCB] hover:bg-[#1B2A13]'
+                    ? 'border-[#E9C982] text-[#FBF7EE]'
+                    : 'border-transparent text-[#BDB5A2] hover:text-[#E8DFCB]'
                 }`}
               >
-                {tab.label}
+                <span className="sm:hidden">{tab.shortLabel}</span>
+                <span className="hidden sm:inline">{tab.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Tab Body */}
-        <div className="mt-5">
+        {/* Tab Body — Open Editorial Flow */}
+        <div className="pt-6 sm:pt-8">
           {activeTab === 'uses' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-              {USES_AND_WHY.map(({ icon: Icon, title, detail }) => (
-                <div
-                  key={title}
-                  className="rounded-xl border border-[#FBF7EE]/14 bg-[#1B2A13]/65 p-4 sm:p-5"
-                >
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#324A24] text-[#E9C982]">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <h3 className="font-editorial text-[1.25rem] sm:text-[1.35rem] leading-tight text-[#FBF7EE]">
-                      {title}
-                    </h3>
+            <div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-0 md:gap-y-8">
+                {USES_AND_WHY.map(({ icon: Icon, title, detail }) => (
+                  <div
+                    key={title}
+                    className="py-4 md:py-0 border-b border-[#FBF7EE]/12 md:border-b-0 flex items-start gap-3.5"
+                  >
+                    <Icon
+                      className="h-4.5 w-4.5 shrink-0 text-[#E9C982] mt-1"
+                      aria-hidden="true"
+                    />
+                    <div className="min-w-0">
+                      <h3 className="font-editorial text-[1.32rem] sm:text-[1.42rem] leading-tight text-[#FBF7EE]">
+                        {title}
+                      </h3>
+                      <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#D7D0C0]">
+                        {detail}
+                      </p>
+                    </div>
                   </div>
-                  <p className="text-[13.5px] leading-[1.55] text-[#DDD6C7]">
-                    {detail}
+                ))}
+              </div>
+
+              <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-[#FBF7EE]/15 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div className="border-l-2 border-[#E9C982]/80 pl-4 max-w-2xl">
+                  <p className="font-numeric text-[10.5px] uppercase tracking-[0.14em] text-[#E9C982] mb-1">
+                    Our Honest Promise
                   </p>
-                </div>
-              ))}
-              <div className="rounded-xl border border-[#E9C982]/35 bg-[#2B3F1F] p-4 sm:p-5 flex flex-col justify-between">
-                <div>
-                  <p className="font-numeric text-[10.5px] tracking-wider text-[#E9C982] mb-1">
-                    Case Study Context
-                  </p>
-                  <p className="text-[13.5px] leading-[1.55] text-[#FBF7EE]">
-                    A published CV Hydro case study (Salem turmeric, grow bags, 9 months) reported <strong className="font-numeric text-[#E9C982]">8.17 kg</strong> fresh yield per bag and <strong className="font-numeric text-[#E9C982]">5.91%</strong> curcumin — inspiring our trials while reminding us private case studies are not independently replicated proof.
+                  <p className="text-[13.5px] leading-[1.6] text-[#EAE3D4]">
+                    We never make unverified claims. Our everyday spices come from carefully chosen Kerala soil farms, while our clean soilless method is grown side-by-side and checked through real harvests and lab tests before we scale it up.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={onOpenResearchReport}
-                  className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#E9C982] hover:underline cursor-pointer w-fit"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#E9C982] hover:text-[#FBF7EE] transition-colors cursor-pointer whitespace-nowrap shrink-0 min-h-[40px]"
                 >
-                  <span>Read Ch. 07–09 in full report</span>
+                  <span>Read the full study</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -281,102 +292,132 @@ export const SoillessHighlight: React.FC<SoillessHighlightProps> = ({
           )}
 
           {activeTab === 'challenges' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-0 md:gap-y-8">
               {REAL_CHALLENGES.map(({ icon: Icon, title, detail }) => (
                 <div
                   key={title}
-                  className="rounded-xl border border-[#FBF7EE]/14 bg-[#1B2A13]/65 p-4 sm:p-5"
+                  className="py-4 md:py-0 border-b border-[#FBF7EE]/12 md:border-b-0 flex items-start gap-3.5"
                 >
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#6A2C2E]/45 text-[#F3C9A2]">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                    <h3 className="font-editorial text-[1.25rem] sm:text-[1.35rem] leading-tight text-[#FBF7EE]">
+                  <Icon
+                    className="h-4.5 w-4.5 shrink-0 text-[#F0B88A] mt-1"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <h3 className="font-editorial text-[1.32rem] sm:text-[1.42rem] leading-tight text-[#FBF7EE]">
                       {title}
                     </h3>
+                    <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[#D7D0C0]">
+                      {detail}
+                    </p>
                   </div>
-                  <p className="text-[13.5px] leading-[1.55] text-[#DDD6C7]">
-                    {detail}
-                  </p>
                 </div>
               ))}
             </div>
           )}
 
           {activeTab === 'compare' && (
-            <div className="overflow-hidden rounded-xl border border-[#FBF7EE]/15 bg-[#1B2A13]/60">
-              <div className="table-scroll">
-                <table className="w-full text-left text-[13px] sm:text-[13.5px] min-w-[540px]">
-                  <thead className="border-b border-[#FBF7EE]/15 text-[11px] font-numeric tracking-wider text-[#E9C982]">
+            <div>
+              {/* Mobile: Open hairline comparison rows — zero boxes, zero scroll */}
+              <div className="sm:hidden divide-y divide-[#FBF7EE]/14">
+                {COMPARISON_ROWS.map((row) => (
+                  <div key={row.factor} className="py-4 first:pt-1">
+                    <h3 className="font-editorial text-[1.24rem] leading-snug text-[#FBF7EE] mb-2.5">
+                      {row.factor}
+                    </h3>
+                    <div className="grid grid-cols-2 divide-x divide-[#FBF7EE]/12">
+                      <div className="pr-3.5 min-w-0">
+                        <p className="font-numeric text-[10px] uppercase tracking-[0.14em] text-[#A9A292] mb-1">
+                          Open Soil
+                        </p>
+                        <p className="text-[12.5px] leading-[1.5] text-[#CFC8B6]">
+                          {row.soil}
+                        </p>
+                      </div>
+                      <div className="pl-3.5 min-w-0">
+                        <p className="font-numeric text-[10px] uppercase tracking-[0.14em] text-[#E9C982] mb-1">
+                          Clean Grown
+                        </p>
+                        <p className="text-[12.5px] leading-[1.5] text-[#FBF7EE]">
+                          {row.soilless}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop / Tablet: Open hairline 3-column table */}
+              <div className="hidden sm:block overflow-x-auto">
+                <table className="w-full text-left text-[13.5px]">
+                  <thead className="border-b border-[#FBF7EE]/20 text-[10.5px] font-numeric uppercase tracking-[0.14em] text-[#E9C982]">
                     <tr>
-                      <th className="px-4 py-3 font-medium">Factor</th>
-                      <th className="px-4 py-3 font-medium">Traditional Soil</th>
-                      <th className="px-4 py-3 font-medium">Soilless / Grow Bag</th>
+                      <th className="py-3 pr-6 font-medium">What Matters</th>
+                      <th className="py-3 px-6 font-medium text-[#BDB5A2]">Open Soil</th>
+                      <th className="py-3 pl-6 font-medium">Clean Soilless Growing</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#FBF7EE]/10 text-[#E6DFCF]">
+                  <tbody className="divide-y divide-[#FBF7EE]/12 text-[#E6DFCF]">
                     {COMPARISON_ROWS.map((row) => (
                       <tr key={row.factor}>
-                        <td className="px-4 py-3 font-medium text-[#FBF7EE]">
+                        <td className="py-4 pr-6 font-editorial text-[1.18rem] text-[#FBF7EE] whitespace-nowrap">
                           {row.factor}
                         </td>
-                        <td className="px-4 py-3 text-[#CFC8B6]">{row.soil}</td>
-                        <td className="px-4 py-3 text-[#F3EAD7]">{row.soilless}</td>
+                        <td className="py-4 px-6 text-[#C8C0AE]">{row.soil}</td>
+                        <td className="py-4 pl-6 text-[#FBF7EE]">{row.soilless}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p className="border-t border-[#FBF7EE]/10 px-4 py-2.5 text-[11.5px] text-[#CFC8B6]">
-                *Lower heavy-metal &amp; residue risk requires clean input water, washed/tested growing media, and verified batch lab testing — never assumed automatically.
+
+              <p className="mt-4 pt-3.5 border-t border-[#FBF7EE]/12 text-[11.5px] leading-[1.55] text-[#BFB8A6]">
+                *Lower heavy-metal risk always depends on using pure water, clean growing media, and confirming finished batches with real lab tests.
               </p>
             </div>
           )}
 
           {activeTab === 'trial' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              <div className="lg:col-span-7 divide-y divide-[#FBF7EE]/14">
                 {TRIAL_GROUPS.map((g) => (
                   <div
                     key={g.label}
-                    className="rounded-xl border border-[#FBF7EE]/14 bg-[#1B2A13]/70 p-4 flex flex-col justify-between"
+                    className="py-4 first:pt-0 flex items-center justify-between gap-4"
                   >
-                    <div>
-                      <p className="font-numeric text-[11px] text-[#E9C982] mb-1">
+                    <div className="min-w-0">
+                      <p className="font-numeric text-[10px] uppercase tracking-[0.12em] text-[#E9C982]">
                         {g.role}
                       </p>
-                      <h3 className="font-editorial text-[1.25rem] text-[#FBF7EE]">
+                      <h3 className="font-editorial text-[1.25rem] sm:text-[1.35rem] leading-snug text-[#FBF7EE] mt-0.5">
                         {g.label}
                       </h3>
                     </div>
-                    <p className="mt-3 font-numeric text-[1.5rem] text-[#F3EAD7] tabular-nums">
-                      {g.plants} <span className="text-[12px] text-[#CFC8B6]">plants</span>
+                    <p className="font-numeric text-[1.35rem] sm:text-[1.55rem] text-[#F3EAD7] tabular-nums shrink-0 text-right">
+                      {g.plants}{' '}
+                      <span className="text-[11.5px] text-[#BFB8A6]">plants</span>
                     </p>
                   </div>
                 ))}
               </div>
-              <div className="lg:col-span-5 rounded-xl border border-[#E9C982]/30 bg-[#2B3F1F] p-5 flex flex-col justify-between">
-                <div>
-                  <p className="font-numeric text-[10.5px] tracking-wider text-[#E9C982] mb-2">
-                    Scaling Principle
-                  </p>
-                  <p className="font-editorial text-[1.45rem] leading-[1.25] text-[#FBF7EE] mb-2.5">
-                    Complete at least one full crop cycle before scaling commercially.
-                  </p>
-                  <p className="text-[13px] leading-[1.55] text-[#DDD6C7]">
-                    Every group tracks sprouting days, leaf count, tillering, disease incidence, water &amp; nutrient use, fresh weight, dry recovery %, and real cost per kg.
-                  </p>
-                </div>
-                <div className="mt-4">
-                  <button
-                    type="button"
-                    onClick={onOpenResearchReport}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#F3EAD7] px-5 py-2.5 text-[12.5px] font-medium text-[#1E2F15] hover:bg-[#FBF7EE] transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    <span>Explore Full Trial Spec</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
+
+              <div className="lg:col-span-5 border-l-2 border-[#E9C982]/80 pl-5 py-1">
+                <p className="font-numeric text-[10.5px] uppercase tracking-[0.14em] text-[#E9C982] mb-2">
+                  Prove It First
+                </p>
+                <p className="font-editorial text-[1.45rem] sm:text-[1.6rem] leading-[1.22] text-[#FBF7EE] mb-3">
+                  We test one full harvest side-by-side before promising results.
+                </p>
+                <p className="text-[13.5px] leading-[1.6] text-[#D7D0C0]">
+                  We compare plant health, disease resistance, clean root quality, aroma, and real harvest yield between open soil and clean grow bags — openly documented for every visitor.
+                </p>
+                <button
+                  type="button"
+                  onClick={onOpenResearchReport}
+                  className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#F3EAD7] px-5 py-2.5 text-[12.5px] font-medium text-[#1E2F15] hover:bg-[#FBF7EE] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Read Full Trial Plan</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
               </div>
             </div>
           )}

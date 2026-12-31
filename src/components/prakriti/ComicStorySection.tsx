@@ -69,22 +69,22 @@ export const ComicStorySection: React.FC = () => {
       <div className="mx-auto max-w-[1440px] bg-[#F6EFE1]">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Left Editorial Column */}
-          <div className="relative z-10 lg:col-span-5 flex flex-col justify-center px-4 sm:px-6 lg:pl-16 lg:pr-8 pt-9 pb-6 sm:py-12 lg:py-16 lg:pb-24">
-            <p className="font-numeric text-[10.5px] sm:text-[11px] tracking-[0.18em] text-[#6E4F33] mb-2">
+          <div className="relative z-10 lg:col-span-5 flex flex-col justify-center px-4 sm:px-6 lg:pl-16 lg:pr-8 pt-7 pb-4 sm:py-12 lg:py-16 lg:pb-24">
+            <p className="font-numeric text-[10.5px] sm:text-[11px] tracking-[0.16em] text-[#6E4F33] mb-1.5 sm:mb-2">
               Traditional · Innovative · Everyday Kitchens
             </p>
-            <div className="h-px w-28 sm:w-36 bg-[#C88A1E]/60 mb-3.5 sm:mb-5" />
-            <h2 className="font-editorial text-[2.1rem] sm:text-[3.1rem] lg:text-[3.25rem] leading-[1.06] font-semibold text-[#263A1B] text-balance">
+            <div className="h-px w-20 sm:w-36 bg-[#C88A1E]/60 mb-3 sm:mb-5" />
+            <h2 className="font-editorial text-[1.9rem] sm:text-[3.1rem] lg:text-[3.25rem] leading-[1.06] font-semibold text-[#263A1B] text-balance">
               The Roots of a New Beginning
             </h2>
-            <p className="mt-3 text-[14px] sm:text-[15.5px] leading-[1.58] text-[#3B4232] max-w-md">
+            <p className="mt-2.5 sm:mt-3 text-[13.5px] sm:text-[15.5px] leading-[1.52] text-[#3B4232] max-w-md">
               A six-scene illustrated journey from grandmother’s kitchen to CV’s polyhouse — exploring soil, grow bags, hydroponic trials, and rare black turmeric.
             </p>
-            <div className="mt-5 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="mt-4 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <a
                 href="#story-reader"
                 onClick={() => setViewMode('interactive')}
-                className="inline-flex items-center gap-2 rounded-full bg-[#263A1B] px-5 sm:px-6 py-2.5 sm:py-3 text-[13px] sm:text-[13.5px] font-medium text-[#FBF7EE] hover:bg-[#324A24] transition-colors shadow-sm whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#263A1B] px-5 sm:px-6 py-2.5 text-[13px] sm:text-[13.5px] font-medium text-[#FBF7EE] hover:bg-[#324A24] transition-colors whitespace-nowrap shrink-0"
               >
                 <BookOpen className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 <span>Explore Story</span>
@@ -94,7 +94,7 @@ export const ComicStorySection: React.FC = () => {
                 onClick={() =>
                   setViewMode((m) => (m === 'interactive' ? 'grid' : 'interactive'))
                 }
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#263A1B]/35 bg-[#FBF7EE] px-4 sm:px-5 py-2.5 sm:py-3 text-[12.5px] sm:text-[13px] font-medium text-[#263A1B] hover:bg-[#F3EAD7] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-[#263A1B]/35 bg-[#FBF7EE] px-4 sm:px-5 py-2.5 text-[12.5px] sm:text-[13px] font-medium text-[#263A1B] hover:bg-[#F3EAD7] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <LayoutGrid className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                 <span>
@@ -105,8 +105,8 @@ export const ComicStorySection: React.FC = () => {
           </div>
 
           {/* Right Full-Frame Illustrated Art — exact 16:9 ratio, zero clipping */}
-          <div className="relative lg:col-span-7 flex items-center px-4 sm:px-6 lg:px-0 lg:pr-10 pb-10 sm:pb-14 lg:py-10 lg:pb-20">
-            <div className="relative w-full aspect-[16/9] overflow-hidden rounded-xl sm:rounded-2xl border border-[#DFD1B7] bg-[#F3EAD7] shadow-[0_14px_34px_rgba(38,58,27,0.12)]">
+          <div className="relative lg:col-span-7 flex items-center px-4 sm:px-6 lg:px-0 lg:pr-10 pb-5 sm:pb-14 lg:py-10 lg:pb-20">
+            <div className="relative w-full aspect-[16/9] overflow-hidden rounded-xl sm:rounded-2xl border border-[#DFD1B7] bg-[#F3EAD7] sm:shadow-[0_14px_34px_rgba(38,58,27,0.12)]">
               <CachedImage
                 src={IMAGES.story05}
                 alt="Illustrated Kerala heritage kitchen gathering grandmother, two cousins, and hydroponics mentor CV around a wooden table of turmeric, black turmeric, peppercorns, cardamom, and warm herbal tea"
@@ -118,10 +118,10 @@ export const ComicStorySection: React.FC = () => {
         </div>
       </div>
 
-      {/* FLOATING 6-STEP JOURNEY BAR (compact horizontal scroll on mobile!) */}
-      <div className="relative z-20 mx-auto max-w-[1220px] px-4 sm:px-6 -mt-6 sm:-mt-11">
-        <div className="rounded-2xl sm:rounded-full border border-[#E5D7BE] bg-[#FBF7EE] shadow-[0_10px_28px_rgba(38,58,27,0.10)] px-2 py-2 sm:px-5 sm:py-3.5">
-          <div className="flex overflow-x-auto no-scrollbar gap-1.5 sm:gap-0 sm:grid sm:grid-cols-3 lg:grid-cols-6 sm:divide-x sm:divide-[#E5D7BE]">
+      {/* 6-STEP JOURNEY BAR — sits cleanly below banner on mobile (no overlap), floats on sm+ desktop */}
+      <div className="relative z-20 mx-auto max-w-[1220px] px-4 sm:px-6 pt-3 sm:pt-0 sm:-mt-11">
+        <div className="border-y border-[#E5D7BE] py-2 sm:rounded-full sm:border sm:border-[#E5D7BE] sm:bg-[#FBF7EE] sm:shadow-[0_10px_28px_rgba(38,58,27,0.10)] sm:px-5 sm:py-3.5">
+          <div className="flex overflow-x-auto no-scrollbar gap-2 sm:gap-0 sm:grid sm:grid-cols-3 lg:grid-cols-6 sm:divide-x sm:divide-[#E5D7BE]">
             {STORY_SCENES.map((scene, idx) => {
               const isActive = idx === safeIdx;
               const Icon = STEP_ICONS[idx] || Leaf;
@@ -164,7 +164,7 @@ export const ComicStorySection: React.FC = () => {
       {/* INTERACTIVE 6-SCENE READER & ALL-SCENES GALLERY */}
       <div
         id="story-reader"
-        className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 py-10 sm:py-16"
+        className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 py-6 sm:py-16"
       >
         {viewMode === 'interactive' ? (
           <div className="space-y-5 sm:space-y-8">
@@ -173,7 +173,7 @@ export const ComicStorySection: React.FC = () => {
                 <SceneVisual scene={current} large />
               </div>
 
-              <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-[#E2D5BE] bg-[#FBF7EE] p-4 sm:p-7 shadow-[0_8px_24px_rgba(38,58,27,0.05)]">
+              <div className="lg:col-span-5 flex flex-col justify-between sm:rounded-2xl sm:border sm:border-[#E2D5BE] sm:bg-[#FBF7EE] px-0.5 pt-1 sm:p-7 sm:shadow-[0_8px_24px_rgba(38,58,27,0.05)]">
                 <div>
                   <p className="font-numeric text-[10.5px] sm:text-[11px] tracking-[0.12em] text-[#6E4F33] mb-1.5">
                     Scene 0{current.number} of 06 · {current.subtitle}
@@ -181,20 +181,20 @@ export const ComicStorySection: React.FC = () => {
                   <h3 className="font-editorial text-[1.6rem] sm:text-[2rem] leading-[1.15] font-semibold text-[#263A1B] mb-2 text-balance">
                     {current.title}
                   </h3>
-                  <p className="text-[13.5px] sm:text-[15px] leading-[1.55] text-[#4B4E42] mb-4">
+                  <p className="text-[13.5px] sm:text-[15px] leading-[1.58] text-[#4B4E42] mb-4">
                     {current.caption}
                   </p>
 
-                  <div className="space-y-2.5 border-t border-[#E2D5BE] pt-3.5">
+                  <div className="space-y-3 border-t border-[#E2D5BE] pt-4">
                     {current.dialogue.map((line, i) => (
                       <div
                         key={i}
-                        className="rounded-xl border border-[#E5D7BE] bg-[#F3EAD7]/70 px-3.5 py-2.5"
+                        className="border-l-2 border-[#C88A1E]/70 pl-3.5 py-0.5"
                       >
-                        <p className="font-numeric text-[10px] font-medium tracking-wider text-[#6A2C2E] mb-0.5">
+                        <p className="font-numeric text-[10px] font-medium uppercase tracking-[0.1em] text-[#6A2C2E] mb-0.5">
                           {line.speaker}
                         </p>
-                        <p className="font-editorial italic text-[16px] sm:text-[17.5px] leading-[1.35] text-[#263A1B]">
+                        <p className="font-editorial italic text-[16.5px] sm:text-[17.5px] leading-[1.35] text-[#263A1B]">
                           &ldquo;{line.text}&rdquo;
                         </p>
                       </div>
@@ -206,7 +206,7 @@ export const ComicStorySection: React.FC = () => {
                   <button
                     type="button"
                     onClick={handlePrev}
-                    className="inline-flex items-center gap-1 rounded-full border border-[#D8C9AE] px-4 py-2 text-[12.5px] font-medium text-[#263A1B] hover:bg-[#F3EAD7] cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-[42px] items-center gap-1 rounded-full border border-[#D8C9AE] px-4 py-2 text-[13px] font-medium text-[#263A1B] hover:bg-[#F3EAD7] cursor-pointer transition-colors whitespace-nowrap shrink-0"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     <span>Prev</span>
@@ -217,7 +217,7 @@ export const ComicStorySection: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#263A1B] px-5 py-2 text-[12.5px] font-medium text-[#FBF7EE] hover:bg-[#324A24] cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-[42px] items-center gap-1 rounded-full bg-[#263A1B] px-5 py-2 text-[13px] font-medium text-[#FBF7EE] hover:bg-[#324A24] cursor-pointer transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Next</span>
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -299,11 +299,11 @@ export const ComicStorySection: React.FC = () => {
         )}
 
         {/* Signature Closing Quote */}
-        <blockquote className="mt-10 sm:mt-14 pt-8 sm:pt-10 border-t border-[#D8C9AE] text-center max-w-3xl mx-auto">
-          <p className="font-editorial italic text-[1.45rem] sm:text-[2.15rem] leading-[1.3] text-[#263A1B] text-balance">
+        <blockquote className="mt-8 sm:mt-14 pt-6 sm:pt-10 border-t border-[#D8C9AE] text-center max-w-3xl mx-auto">
+          <p className="font-editorial italic text-[1.32rem] sm:text-[2.15rem] leading-[1.3] text-[#263A1B] text-balance">
             &ldquo;{BRAND.storyEnding}&rdquo;
           </p>
-          <footer className="mt-2.5 font-numeric text-[10.5px] sm:text-[11px] tracking-[0.16em] text-[#6E4F33]">
+          <footer className="mt-2 font-numeric text-[10px] sm:text-[11px] tracking-[0.14em] text-[#6E4F33]">
             {BRAND.name} · {BRAND.tagline}
           </footer>
         </blockquote>

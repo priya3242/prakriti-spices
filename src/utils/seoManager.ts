@@ -4,7 +4,7 @@ export interface PageSeoMeta {
   title: string;
   description: string;
   path: string;
-  robots?: 'index, follow' | 'noindex, follow';
+  robots?: 'index, follow' | 'noindex, follow' | 'noindex, nofollow';
   ogType?: 'website' | 'article' | 'product';
   image?: string;
   jsonLd?: Record<string, unknown>[];
