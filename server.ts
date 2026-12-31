@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express, { type Request, type Response, type NextFunction } from 'express';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,12 +30,29 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
-const FREE_SHIPPING_THRESHOLD = 999;
-const FLAT_SHIPPING_INR = 75;
-const ALLOWED_STATUSES = ['placed', 'packed', 'shipped', 'out_for_delivery', 'delivered'] as const;
+const DEFAULT_FREE_SHIPPING_THRESHOLD = 999;
+const DEFAULT_FLAT_SHIPPING_INR = 75;
+const ALLOWED_STATUSES = [
+  'placed',
+  'confirmed',
+  'packed',
+  'shipped',
+  'out_for_delivery',
+  'delivered',
+  'cancelled',
+] as const;
 type OrderStatus = (typeof ALLOWED_STATUSES)[number];
 type AdminRole = 'owner' | 'administrator' | 'editor' | 'research_reviewer';
+const ALLOWED_CART_STAGES = [
+  'browsing',
+  'cart_active',
+  'address_entered',
+  'checked_out',
+  'cleared',
+] as const;
+type CartStage = (typeof ALLOWED_CART_STAGES)[number];
 const ORDER_ID_RE = /^PKT-\d{4}-\d{4}$/;
+const CART_ID_RE = /^CRT-[A-Z0-9-]{8,32}$/;
 const PIN_RE = /^\d{6}$/;
 
 // Ephemeral HMAC key for Bearer sessions (never stored in browser localStorage)
@@ -125,6 +143,10 @@ interface OrderPlain {
   totalInr: number;
   status: OrderStatus;
   statusHistory: { status: OrderStatus; at: string }[];
+  courierName?: string;
+  trackingCode?: string;
+  estimatedDelivery?: string;
+  adminNote?: string;
   items: {
     id: string;
     name: string;
@@ -147,6 +169,10 @@ interface StoredOrderDoc {
   totalInr: number;
   status: OrderStatus;
   statusHistory: { status: OrderStatus; at: string }[];
+  courierName?: string;
+  trackingCode?: string;
+  estimatedDelivery?: string;
+  adminNote?: string;
   items: OrderPlain['items'];
   publicDestination: {
     city: string;
@@ -157,11 +183,75 @@ interface StoredOrderDoc {
   encryptedCustomerData: EncryptedEnvelope;
 }
 
+interface ProductVariantOverride {
+  label: string;
+  weight: string;
+  priceInr: number;
+  mrpInr?: number | null;
+}
+
+interface ProductOverrideDoc {
+  _id: string; // productId
+  name?: string;
+  tagline?: string;
+  availabilityNote?: string;
+  featured?: boolean;
+  inStock?: boolean;
+  stockQty?: number | null;
+  variants?: ProductVariantOverride[];
+  updatedAt: string;
+}
+
+interface StoreSettingsDoc {
+  freeShippingThreshold: number;
+  flatShippingInr: number;
+  codEnabled: boolean;
+  upiEnabled: boolean;
+  announcementText: string;
+  whatsappNumber: string;
+  storePaused: boolean;
+  updatedAt: string;
+}
+
+const DEFAULT_STORE_SETTINGS: StoreSettingsDoc = {
+  freeShippingThreshold: DEFAULT_FREE_SHIPPING_THRESHOLD,
+  flatShippingInr: DEFAULT_FLAT_SHIPPING_INR,
+  codEnabled: true,
+  upiEnabled: true,
+  announcementText: '',
+  whatsappNumber: '',
+  storePaused: false,
+  updatedAt: new Date(0).toISOString(),
+};
+
+interface StoredCartDoc {
+  cartId: string;
+  createdAt: string;
+  updatedAt: string;
+  stage: CartStage;
+  itemCount: number;
+  subtotalInr: number;
+  items: {
+    id: string;
+    name: string;
+    variantLabel: string;
+    priceInr: number;
+    quantity: number;
+  }[];
+  city?: string;
+  state?: string;
+  orderId?: string;
+  deviceSummary?: string;
+  isp?: string;
+  ipHash: string;
+}
+
 interface SettingDoc {
   _id: string;
   salt?: string;
   hash?: string;
   sessionVersion?: number;
+  storeConfig?: StoreSettingsDoc;
   updatedAt: string;
 }
 
@@ -185,6 +275,10 @@ type AuditEventType =
   | 'session_revoked'
   | 'all_sessions_revoked'
   | 'order_status_updated'
+  | 'product_updated'
+  | 'product_reset'
+  | 'settings_updated'
+  | 'carts_cleared'
   | 'visits_cleared'
   | 'origin_check_failed'
   | 'csrf_origin_blocked'
@@ -211,6 +305,9 @@ let mongoConnecting: Promise<Db | null> | null = null;
 // Temporary encrypted-in-memory fallback ONLY when MONGODB_URI is unset
 const memVisits: StoredVisitDoc[] = [];
 const memOrders: StoredOrderDoc[] = [];
+const memCarts = new Map<string, StoredCartDoc>();
+const memProductOverrides = new Map<string, ProductOverrideDoc>();
+let memStoreSettings: StoreSettingsDoc = { ...DEFAULT_STORE_SETTINGS };
 const memSessions = new Map<string, SessionDoc>();
 const memAuditLogs: AuditLogDoc[] = [];
 let memSessionVersion = 1;
@@ -243,6 +340,8 @@ async function getDb(): Promise<Db | null> {
         db.collection<StoredVisitDoc>('visits').createIndex({ ipHash: 1 }),
         db.collection<StoredOrderDoc>('orders').createIndex({ orderId: 1 }, { unique: true }),
         db.collection<StoredOrderDoc>('orders').createIndex({ createdAt: -1 }),
+        db.collection<StoredCartDoc>('carts').createIndex({ cartId: 1 }, { unique: true }),
+        db.collection<StoredCartDoc>('carts').createIndex({ updatedAt: -1 }),
         db.collection<SessionDoc>('sessions').createIndex({ sessionId: 1 }, { unique: true }),
         db.collection<SessionDoc>('sessions').createIndex({ expiresAt: 1 }),
         db.collection<AuditLogDoc>('audit_logs').createIndex({ at: -1 }),
@@ -268,6 +367,8 @@ async function getDb(): Promise<Db | null> {
 function getCollections(db: Db): {
   visits: Collection<StoredVisitDoc>;
   orders: Collection<StoredOrderDoc>;
+  carts: Collection<StoredCartDoc>;
+  productOverrides: Collection<ProductOverrideDoc>;
   settings: Collection<SettingDoc>;
   sessions: Collection<SessionDoc>;
   auditLogs: Collection<AuditLogDoc>;
@@ -275,10 +376,57 @@ function getCollections(db: Db): {
   return {
     visits: db.collection<StoredVisitDoc>('visits'),
     orders: db.collection<StoredOrderDoc>('orders'),
+    carts: db.collection<StoredCartDoc>('carts'),
+    productOverrides: db.collection<ProductOverrideDoc>('catalog_overrides'),
     settings: db.collection<SettingDoc>('settings'),
     sessions: db.collection<SessionDoc>('sessions'),
     auditLogs: db.collection<AuditLogDoc>('audit_logs'),
   };
+}
+
+async function getMergedProducts() {
+  const overrideMap = new Map<string, ProductOverrideDoc>();
+  const db = await getDb();
+  if (db) {
+    const docs = await getCollections(db).productOverrides.find({}).toArray();
+    for (const d of docs) overrideMap.set(d._id, d);
+  } else {
+    for (const [k, v] of memProductOverrides.entries()) overrideMap.set(k, v);
+  }
+
+  return PRODUCTS.map((base) => {
+    const ov = overrideMap.get(base.id);
+    if (!ov) {
+      return {
+        ...base,
+        inStock: true,
+        stockQty: null as number | null,
+      };
+    }
+    return {
+      ...base,
+      name: ov.name || base.name,
+      tagline: ov.tagline || base.tagline,
+      availabilityNote: ov.availabilityNote ?? base.availabilityNote,
+      featured: typeof ov.featured === 'boolean' ? ov.featured : Boolean(base.featured),
+      inStock: typeof ov.inStock === 'boolean' ? ov.inStock : true,
+      stockQty: typeof ov.stockQty === 'number' ? ov.stockQty : null,
+      variants: ov.variants && ov.variants.length > 0 ? ov.variants : base.variants,
+      updatedAt: ov.updatedAt,
+    };
+  });
+}
+
+async function getStoreSettings(): Promise<StoreSettingsDoc> {
+  const db = await getDb();
+  if (db) {
+    const doc = await getCollections(db).settings.findOne({ _id: 'storefront_config' });
+    if (doc?.storeConfig) {
+      return { ...DEFAULT_STORE_SETTINGS, ...doc.storeConfig };
+    }
+    return { ...DEFAULT_STORE_SETTINGS };
+  }
+  return { ...DEFAULT_STORE_SETTINGS, ...memStoreSettings };
 }
 
 // ---------------------------------------------------------------------------
@@ -691,6 +839,10 @@ function hydrateOrderForAdmin(doc: StoredOrderDoc): OrderPlain {
     totalInr: doc.totalInr,
     status: doc.status,
     statusHistory: doc.statusHistory,
+    courierName: doc.courierName,
+    trackingCode: doc.trackingCode,
+    estimatedDelivery: doc.estimatedDelivery,
+    adminNote: doc.adminNote,
     items: doc.items,
     address: secret?.address ?? {
       id: 'encrypted',
@@ -749,6 +901,13 @@ async function startServer() {
     message: 'Too many tracking lookups. Please wait a moment.',
     onLimitReached: (req) => void recordAuditEvent('rate_limit_triggered', req, { detail: 'track' }),
   });
+  const cartLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    maxRequests: 90,
+    keyPrefix: 'cart',
+    message: 'Too many cart updates.',
+    onLimitReached: (req) => void recordAuditEvent('rate_limit_triggered', req, { detail: 'cart' }),
+  });
 
   // Minimal health check (zero internal metadata or secrets)
   app.get('/api/health', (_req: Request, res: Response) => {
@@ -781,6 +940,118 @@ async function startServer() {
   app.get('/api/network-info', telemetryLimiter, async (req: Request, res: Response) => {
     const info = await lookupNetworkInfo(req);
     res.status(200).json(info);
+  });
+
+  // 1b. Live storefront catalog & settings (reflects admin price/stock/shipping changes instantly)
+  app.get('/api/storefront', async (_req: Request, res: Response) => {
+    try {
+      const [products, settings] = await Promise.all([getMergedProducts(), getStoreSettings()]);
+      res.status(200).json({ products, settings });
+    } catch {
+      res.status(500).json({ error: 'Unable to load storefront catalog.' });
+    }
+  });
+
+  // 1c. Sync active shopping cart snapshot for live cart/checkout funnel tracking (no PII required)
+  app.post('/api/carts/sync', cartLimiter, async (req: Request, res: Response) => {
+    try {
+      const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+      const cartId = safeStr(body.cartId, 40).toUpperCase();
+      if (!CART_ID_RE.test(cartId)) {
+        res.status(400).json({ error: 'Invalid cart identifier.' });
+        return;
+      }
+      const rawStage = safeStr(body.stage, 24) as CartStage;
+      const stage: CartStage = ALLOWED_CART_STAGES.includes(rawStage) ? rawStage : 'cart_active';
+      const rawItems = Array.isArray(body.items) ? body.items.slice(0, 40) : [];
+      const liveProducts = await getMergedProducts();
+
+      const items: StoredCartDoc['items'] = [];
+      for (const raw of rawItems) {
+        if (!raw || typeof raw !== 'object') continue;
+        const item = raw as Record<string, unknown>;
+        const id = safeStr(item.id, 80);
+        const variantLabel = safeStr(item.variantLabel, 80);
+        const qty = Math.floor(safeNumOrNull(item.quantity, 1, 99) ?? 0);
+        const product = liveProducts.find((p) => p.id === id);
+        if (!product || qty < 1) continue;
+        const variant = product.variants.find((v) => v.label === variantLabel) ?? product.variants[0];
+        if (!variant) continue;
+        items.push({
+          id: product.id,
+          name: product.name,
+          variantLabel: variant.label,
+          priceInr: variant.priceInr,
+          quantity: qty,
+        });
+      }
+
+      const itemCount = items.reduce((sum, i) => sum + i.quantity, 0);
+      const subtotalInr = items.reduce((sum, i) => sum + i.priceInr * i.quantity, 0);
+      const now = new Date().toISOString();
+      const city = safeStr(body.city, 80) || undefined;
+      const state = safeStr(body.state, 80) || undefined;
+      const orderIdRaw = safeStr(body.orderId, 20).toUpperCase();
+      const orderId = ORDER_ID_RE.test(orderIdRaw) ? orderIdRaw : undefined;
+      const deviceSummary = safeStr(body.deviceSummary, 100) || undefined;
+      const ipHash = getRequestIpHash(req);
+
+      const finalStage: CartStage =
+        stage === 'checked_out'
+          ? 'checked_out'
+          : itemCount === 0
+          ? 'cleared'
+          : stage;
+
+      const db = await getDb();
+      if (db) {
+        const cols = getCollections(db);
+        await cols.carts.updateOne(
+          { cartId },
+          {
+            $set: {
+              updatedAt: now,
+              stage: finalStage,
+              itemCount,
+              subtotalInr,
+              items,
+              ipHash,
+              ...(city ? { city } : {}),
+              ...(state ? { state } : {}),
+              ...(orderId ? { orderId } : {}),
+              ...(deviceSummary ? { deviceSummary } : {}),
+            },
+            $setOnInsert: { createdAt: now },
+          },
+          { upsert: true }
+        );
+      } else {
+        const prev = memCarts.get(cartId);
+        memCarts.set(cartId, {
+          cartId,
+          createdAt: prev?.createdAt ?? now,
+          updatedAt: now,
+          stage: finalStage,
+          itemCount,
+          subtotalInr,
+          items,
+          city: city ?? prev?.city,
+          state: state ?? prev?.state,
+          orderId: orderId ?? prev?.orderId,
+          deviceSummary: deviceSummary ?? prev?.deviceSummary,
+          isp: prev?.isp,
+          ipHash,
+        });
+        if (memCarts.size > 200) {
+          const oldestKey = memCarts.keys().next().value;
+          if (oldestKey) memCarts.delete(oldestKey);
+        }
+      }
+
+      res.status(200).json({ ok: true, itemCount, subtotalInr });
+    } catch {
+      res.status(500).json({ error: 'Unable to sync cart.' });
+    }
   });
 
   // 2. Store visitor telemetry ENCRYPTED (AES-256-GCM) at rest
@@ -826,6 +1097,18 @@ async function startServer() {
         return;
       }
 
+      const [liveProducts, storeSettings] = await Promise.all([
+        getMergedProducts(),
+        getStoreSettings(),
+      ]);
+
+      if (storeSettings.storePaused) {
+        res.status(409).json({
+          error: 'Ordering is temporarily paused while we update stock. Please check back shortly.',
+        });
+        return;
+      }
+
       const verifiedItems: OrderPlain['items'] = [];
       for (const raw of rawItems) {
         if (!raw || typeof raw !== 'object') continue;
@@ -833,9 +1116,17 @@ async function startServer() {
         const id = safeStr(item.id, 80);
         const variantLabel = safeStr(item.variantLabel, 80);
         const qty = Math.floor(safeNumOrNull(item.quantity, 1, 99) ?? 0);
-        const product = PRODUCTS.find((p) => p.id === id);
-        const variant = product?.variants.find((v) => v.label === variantLabel) ?? product?.variants[0];
-        if (!product || !variant || qty < 1) {
+        const product = liveProducts.find((p) => p.id === id);
+        if (!product) {
+          res.status(400).json({ error: 'One or more products in the bag are invalid.' });
+          return;
+        }
+        if (product.inStock === false) {
+          res.status(409).json({ error: `${product.name} is currently out of stock.` });
+          return;
+        }
+        const variant = product.variants.find((v) => v.label === variantLabel) ?? product.variants[0];
+        if (!variant || qty < 1) {
           res.status(400).json({ error: 'One or more products in the bag are invalid.' });
           return;
         }
@@ -881,9 +1172,19 @@ async function startServer() {
         }
       }
 
-      const paymentMethod = body.paymentMethod === 'upi_on_confirmation' ? 'upi_on_confirmation' : 'cod';
+      const requestedPayment = body.paymentMethod === 'upi_on_confirmation' ? 'upi_on_confirmation' : 'cod';
+      if (requestedPayment === 'cod' && !storeSettings.codEnabled) {
+        res.status(400).json({ error: 'Cash on Delivery is currently disabled.' });
+        return;
+      }
+      if (requestedPayment === 'upi_on_confirmation' && !storeSettings.upiEnabled) {
+        res.status(400).json({ error: 'UPI on Confirmation is currently disabled.' });
+        return;
+      }
+      const paymentMethod = requestedPayment;
       const subtotalInr = verifiedItems.reduce((sum, i) => sum + i.priceInr * i.quantity, 0);
-      const shippingInr = subtotalInr >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_SHIPPING_INR;
+      const shippingInr =
+        subtotalInr >= storeSettings.freeShippingThreshold ? 0 : storeSettings.flatShippingInr;
       const totalInr = subtotalInr + shippingInr;
 
       const serverNet = await lookupNetworkInfo(req);
@@ -990,6 +1291,9 @@ async function startServer() {
       subtotalInr: order.subtotalInr,
       shippingInr: order.shippingInr,
       totalInr: order.totalInr,
+      courierName: order.courierName,
+      trackingCode: order.trackingCode,
+      estimatedDelivery: order.estimatedDelivery,
       items: order.items,
       destination: {
         city: order.publicDestination.city,
@@ -1000,29 +1304,12 @@ async function startServer() {
   });
 
   // 5. Admin status & authentication (rate-limited, scrypt salted hash, revocable sessions)
+  // Exposes only adminClaimed unauthenticated — zero database/encryption/config info leaked!
   app.get('/api/admin/status', async (_req: Request, res: Response) => {
-    const configured = isMongoConfigured();
-    const db = configured ? await getDb() : null;
     const usingEnvPasscode = Boolean((process.env.ADMIN_PASSCODE || '').trim());
-    const claimAllowed = process.env.ALLOW_ADMIN_CLAIM !== 'false';
-    const storedCred = await getStoredAdminCred();
+    const storedCred = usingEnvPasscode ? null : await getStoredAdminCred();
     res.status(200).json({
-      mongoConfigured: configured,
-      mongoConnected: Boolean(db),
-      mongoError: configured && mongoConnectFailed ? 'Connection failed' : null,
-      dbName: (process.env.MONGODB_DB_NAME || 'prakriti_spices').trim() || 'prakriti_spices',
-      encryptionActive: true,
-      encryptionAlgorithm: 'AES-256-GCM',
-      persistentEncryptionKey: IS_PERSISTENT_ENC_KEY,
-      usingEnvPasscode,
       adminClaimed: usingEnvPasscode || Boolean(storedCred),
-      securityControls: {
-        originVerification: isCloudflareOriginCheckEnabled(),
-        strictFrameHeaders: process.env.ENABLE_STRICT_FRAME_HEADERS === 'true',
-        claimDisabled: !claimAllowed,
-        idleTimeoutMinutes: Math.round(SESSION_IDLE_MS / 60_000),
-        passkeysConfigured: false,
-      },
     });
   });
 
@@ -1171,31 +1458,68 @@ async function startServer() {
   // 6. Protected Admin Overview (decrypts AES-256-GCM envelopes strictly after Bearer verification!)
   app.get('/api/admin/overview', requireAdmin, async (_req: Request, res: Response) => {
     try {
+      const configured = isMongoConfigured();
+      const usingEnvPasscode = Boolean((process.env.ADMIN_PASSCODE || '').trim());
+      const claimAllowed = process.env.ALLOW_ADMIN_CLAIM !== 'false';
       const db = await getDb();
+      const meta = {
+        mongoConfigured: configured,
+        mongoConnected: Boolean(db),
+        mongoError: configured && mongoConnectFailed ? 'Connection failed' : null,
+        dbName: (process.env.MONGODB_DB_NAME || 'prakriti_spices').trim() || 'prakriti_spices',
+        encryptionActive: true,
+        encryptionAlgorithm: 'AES-256-GCM',
+        persistentEncryptionKey: IS_PERSISTENT_ENC_KEY,
+        usingEnvPasscode,
+        adminClaimed: true,
+        securityControls: {
+          originVerification: isCloudflareOriginCheckEnabled(),
+          strictFrameHeaders: process.env.ENABLE_STRICT_FRAME_HEADERS === 'true',
+          claimDisabled: !claimAllowed,
+          idleTimeoutMinutes: Math.round(SESSION_IDLE_MS / 60_000),
+          passkeysConfigured: false,
+        },
+      };
+      const [products, settings] = await Promise.all([getMergedProducts(), getStoreSettings()]);
       if (db) {
         const cols = getCollections(db);
-        const [rawVisits, rawOrders, visitCount, orderCount] = await Promise.all([
+        const [rawVisits, rawOrders, rawCarts, visitCount, orderCount, cartCount] = await Promise.all([
           cols.visits.find({}, { projection: { _id: 0 } }).sort({ visitedAt: -1 }).limit(100).toArray(),
           cols.orders.find({}, { projection: { _id: 0 } }).sort({ createdAt: -1 }).limit(100).toArray(),
+          cols.carts.find({}, { projection: { _id: 0 } }).sort({ updatedAt: -1 }).limit(100).toArray(),
           cols.visits.countDocuments(),
           cols.orders.countDocuments(),
+          cols.carts.countDocuments(),
         ]);
         res.status(200).json({
           storage: 'mongodb',
           encryptedAtRest: true,
+          meta,
           visitCount,
           orderCount,
+          cartCount,
+          products,
+          settings,
+          carts: rawCarts,
           visits: rawVisits.map(hydrateVisitForAdmin).filter(Boolean),
           orders: rawOrders.map(hydrateOrderForAdmin),
         });
         return;
       }
 
+      const memCartList = Array.from(memCarts.values()).sort((a, b) =>
+        b.updatedAt.localeCompare(a.updatedAt)
+      );
       res.status(200).json({
         storage: 'memory',
         encryptedAtRest: true,
+        meta,
         visitCount: memVisits.length,
         orderCount: memOrders.length,
+        cartCount: memCartList.length,
+        products,
+        settings,
+        carts: memCartList.slice(0, 100),
         visits: memVisits.slice(0, 100).map(hydrateVisitForAdmin).filter(Boolean),
         orders: memOrders.slice(0, 100).map(hydrateOrderForAdmin),
       });
@@ -1204,24 +1528,40 @@ async function startServer() {
     }
   });
 
+  // Update order status & optional courier / tracking / ETA / private note
   app.patch(
     '/api/admin/orders/:orderId/status',
     requireRole('owner', 'administrator', 'editor'),
     async (req: AuthedRequest, res: Response) => {
       const orderId = safeStr(req.params.orderId, 20).toUpperCase();
-      const nextStatus = safeStr((req.body as Record<string, unknown>)?.status, 32) as OrderStatus;
+      const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+      const nextStatus = safeStr(body.status, 32) as OrderStatus;
       if (!ORDER_ID_RE.test(orderId) || !ALLOWED_STATUSES.includes(nextStatus)) {
         res.status(400).json({ error: 'Invalid order ID or status.' });
         return;
       }
+      const hasCourier = typeof body.courierName === 'string';
+      const hasTracking = typeof body.trackingCode === 'string';
+      const hasEta = typeof body.estimatedDelivery === 'string';
+      const hasNote = typeof body.adminNote === 'string';
+      const courierName = hasCourier ? safeStr(body.courierName, 80) : undefined;
+      const trackingCode = hasTracking ? safeStr(body.trackingCode, 80) : undefined;
+      const estimatedDelivery = hasEta ? safeStr(body.estimatedDelivery, 40) : undefined;
+      const adminNote = hasNote ? safeStr(body.adminNote, 300) : undefined;
 
       const now = new Date().toISOString();
       const db = await getDb();
       if (db) {
+        const $set: Record<string, unknown> = { status: nextStatus };
+        if (hasCourier) $set.courierName = courierName;
+        if (hasTracking) $set.trackingCode = trackingCode;
+        if (hasEta) $set.estimatedDelivery = estimatedDelivery;
+        if (hasNote) $set.adminNote = adminNote;
+
         const updated = await getCollections(db).orders.findOneAndUpdate(
           { orderId },
           {
-            $set: { status: nextStatus },
+            $set,
             $push: { statusHistory: { status: nextStatus, at: now } },
           },
           { returnDocument: 'after', projection: { _id: 0 } }
@@ -1244,12 +1584,184 @@ async function startServer() {
         return;
       }
       order.status = nextStatus;
+      if (hasCourier) order.courierName = courierName;
+      if (hasTracking) order.trackingCode = trackingCode;
+      if (hasEta) order.estimatedDelivery = estimatedDelivery;
+      if (hasNote) order.adminNote = adminNote;
       order.statusHistory.push({ status: nextStatus, at: now });
       await recordAuditEvent('order_status_updated', req, {
         actorRole: req.adminSession?.role ?? 'owner',
         detail: `${orderId} -> ${nextStatus}`,
       });
       res.status(200).json({ ok: true, order: hydrateOrderForAdmin(order) });
+    }
+  );
+
+  // Edit product prices, MRP, stock status, badge, title, tagline & featured flag
+  app.patch(
+    '/api/admin/products/:productId',
+    requireRole('owner', 'administrator', 'editor'),
+    async (req: AuthedRequest, res: Response) => {
+      const productId = safeStr(req.params.productId, 80);
+      const base = PRODUCTS.find((p) => p.id === productId);
+      if (!base) {
+        res.status(404).json({ error: 'Product not found.' });
+        return;
+      }
+      const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+      const now = new Date().toISOString();
+
+      const variants: ProductVariantOverride[] = [];
+      if (Array.isArray(body.variants) && body.variants.length > 0 && body.variants.length <= 8) {
+        for (const rv of body.variants) {
+          if (!rv || typeof rv !== 'object') continue;
+          const v = rv as Record<string, unknown>;
+          const label = safeStr(v.label, 60);
+          const weight = safeStr(v.weight, 40) || label;
+          const priceInr = Math.round(safeNumOrNull(v.priceInr, 1, 500000) ?? 0);
+          const mrpRaw = safeNumOrNull(v.mrpInr, 1, 500000);
+          const mrpInr = mrpRaw !== null ? Math.round(mrpRaw) : null;
+          if (!label || priceInr < 1) {
+            res.status(400).json({ error: 'Each variant needs a label and valid price (₹1–₹5,00,000).' });
+            return;
+          }
+          variants.push({ label, weight, priceInr, mrpInr });
+        }
+      }
+      if (variants.length === 0) {
+        variants.push(...base.variants.map((v) => ({ ...v })));
+      }
+
+      const overrideDoc: ProductOverrideDoc = {
+        _id: productId,
+        name: safeStr(body.name, 100) || base.name,
+        tagline: safeStr(body.tagline, 240) || base.tagline,
+        availabilityNote: safeStr(body.availabilityNote, 60) || base.availabilityNote,
+        featured: typeof body.featured === 'boolean' ? body.featured : Boolean(base.featured),
+        inStock: typeof body.inStock === 'boolean' ? body.inStock : true,
+        stockQty:
+          body.stockQty === null || body.stockQty === ''
+            ? null
+            : Math.max(0, Math.floor(safeNumOrNull(Number(body.stockQty), 0, 1000000) ?? 0)),
+        variants,
+        updatedAt: now,
+      };
+
+      const db = await getDb();
+      if (db) {
+        await getCollections(db).productOverrides.updateOne(
+          { _id: productId },
+          { $set: overrideDoc },
+          { upsert: true }
+        );
+      } else {
+        memProductOverrides.set(productId, overrideDoc);
+      }
+
+      await recordAuditEvent('product_updated', req, {
+        actorRole: req.adminSession?.role ?? 'owner',
+        detail: `${productId} (${variants.map((v) => `₹${v.priceInr}`).join('/')})`,
+      });
+      const merged = await getMergedProducts();
+      res.status(200).json({
+        ok: true,
+        product: merged.find((p) => p.id === productId),
+      });
+    }
+  );
+
+  // Reset product back to catalog defaults
+  app.post(
+    '/api/admin/products/:productId/reset',
+    requireRole('owner', 'administrator'),
+    async (req: AuthedRequest, res: Response) => {
+      const productId = safeStr(req.params.productId, 80);
+      if (!PRODUCTS.some((p) => p.id === productId)) {
+        res.status(404).json({ error: 'Product not found.' });
+        return;
+      }
+      const db = await getDb();
+      if (db) {
+        await getCollections(db).productOverrides.deleteOne({ _id: productId });
+      } else {
+        memProductOverrides.delete(productId);
+      }
+      await recordAuditEvent('product_reset', req, {
+        actorRole: req.adminSession?.role ?? 'owner',
+        detail: productId,
+      });
+      const merged = await getMergedProducts();
+      res.status(200).json({
+        ok: true,
+        product: merged.find((p) => p.id === productId),
+      });
+    }
+  );
+
+  // Update live storefront settings (shipping thresholds, payment toggles, banner, pause switch)
+  app.put(
+    '/api/admin/settings',
+    requireRole('owner', 'administrator'),
+    async (req: AuthedRequest, res: Response) => {
+      const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+      const freeShippingThreshold = Math.round(
+        safeNumOrNull(Number(body.freeShippingThreshold), 0, 100000) ?? DEFAULT_FREE_SHIPPING_THRESHOLD
+      );
+      const flatShippingInr = Math.round(
+        safeNumOrNull(Number(body.flatShippingInr), 0, 5000) ?? DEFAULT_FLAT_SHIPPING_INR
+      );
+      const codEnabled = typeof body.codEnabled === 'boolean' ? body.codEnabled : true;
+      const upiEnabled = typeof body.upiEnabled === 'boolean' ? body.upiEnabled : true;
+      if (!codEnabled && !upiEnabled) {
+        res.status(400).json({ error: 'At least one payment method must remain enabled.' });
+        return;
+      }
+      const config: StoreSettingsDoc = {
+        freeShippingThreshold,
+        flatShippingInr,
+        codEnabled,
+        upiEnabled,
+        announcementText: safeStr(body.announcementText, 180),
+        whatsappNumber: safeStr(body.whatsappNumber, 20).replace(/[^\d+]/g, ''),
+        storePaused: Boolean(body.storePaused),
+        updatedAt: new Date().toISOString(),
+      };
+
+      const db = await getDb();
+      if (db) {
+        await getCollections(db).settings.updateOne(
+          { _id: 'storefront_config' },
+          { $set: { storeConfig: config, updatedAt: config.updatedAt } },
+          { upsert: true }
+        );
+      } else {
+        memStoreSettings = config;
+      }
+
+      await recordAuditEvent('settings_updated', req, {
+        actorRole: req.adminSession?.role ?? 'owner',
+        detail: `free>=${freeShippingThreshold}, ship=${flatShippingInr}, paused=${config.storePaused}`,
+      });
+      res.status(200).json({ ok: true, settings: config });
+    }
+  );
+
+  // Clear stale cart logs
+  app.delete(
+    '/api/admin/carts',
+    requireRole('owner', 'administrator'),
+    async (req: AuthedRequest, res: Response) => {
+      const db = await getDb();
+      if (db) {
+        await getCollections(db).carts.deleteMany({});
+      } else {
+        memCarts.clear();
+      }
+      await recordAuditEvent('carts_cleared', req, {
+        actorRole: req.adminSession?.role ?? 'owner',
+        detail: 'Live cart log cleared',
+      });
+      res.status(200).json({ ok: true });
     }
   );
 
@@ -1323,9 +1835,28 @@ async function startServer() {
         },
       })
     );
-    app.use((_req, res) => {
+    const indexHtmlPath = path.join(distDir, 'index.html');
+    const cachedIndexHtml = fs.existsSync(indexHtmlPath)
+      ? fs.readFileSync(indexHtmlPath, 'utf8')
+      : '';
+    app.use((req, res) => {
       res.setHeader('Cache-Control', 'no-cache');
-      res.sendFile(path.join(distDir, 'index.html'));
+      if (!cachedIndexHtml) {
+        res.sendFile(indexHtmlPath);
+        return;
+      }
+      const forwardedProto = req.headers['x-forwarded-proto'];
+      const proto =
+        typeof forwardedProto === 'string' && forwardedProto.split(',')[0].trim() === 'http'
+          ? 'http'
+          : 'https';
+      const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+        .split(',')[0]
+        .trim();
+      const safeHost = /^[a-z0-9.-]+(:\d{1,5})?$/i.test(rawHost) ? rawHost : 'prakritispices.in';
+      const origin = `${proto}://${safeHost}`;
+      const rendered = cachedIndexHtml.replaceAll('https://prakritispices.in', origin);
+      res.type('html').send(rendered);
     });
   }
 

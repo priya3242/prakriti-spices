@@ -312,11 +312,12 @@ export const SpecialProductPage: React.FC<NavProps & { slug: string }> = ({
 /** Full Products Directory Hub: /products/ */
 export const ProductsHubPage: React.FC<
   NavProps & {
+    products?: ProductItem[];
     savedIds: string[];
     onToggleSave: (id: string) => void;
     onAddToBag: (product: ProductItem, variant: ProductVariant) => void;
   }
-> = ({ savedIds, onToggleSave, onAddToBag, onNavigate }) => (
+> = ({ products = PRODUCTS, savedIds, onToggleSave, onAddToBag, onNavigate }) => (
   <PageShell>
     <Breadcrumbs
       onNavigate={onNavigate}
@@ -339,7 +340,7 @@ export const ProductsHubPage: React.FC<
         Pantry Collection
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-        {PRODUCTS.map((p) => {
+        {products.map((p) => {
           const saved = savedIds.includes(p.id);
           const slug = getProductSlug(p);
           return (

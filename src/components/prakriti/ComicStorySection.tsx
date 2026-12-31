@@ -246,7 +246,7 @@ export const ComicStorySection: React.FC = () => {
                     type="button"
                     onClick={() => setActiveIdx(idx)}
                     aria-label={`Jump to Scene ${scene.number}: ${scene.title}`}
-                    className={`group shrink-0 w-32 sm:w-36 lg:w-auto text-left rounded-xl p-1.5 transition-all cursor-pointer border ${
+                    className={`group shrink-0 w-32 sm:w-36 lg:w-auto text-left rounded-xl p-1.5 transition-colors cursor-pointer border ${
                       isActive
                         ? 'border-[#263A1B] bg-[#FBF7EE] shadow-sm'
                         : 'border-[#E2D5BE] bg-[#FBF7EE]/60 hover:border-[#C88A1E]'
@@ -284,7 +284,7 @@ export const ComicStorySection: React.FC = () => {
                   setActiveIdx(idx);
                   setViewMode('interactive');
                 }}
-                className="group cursor-pointer rounded-2xl border border-[#E2D5BE] bg-[#FBF7EE] p-3.5 sm:p-4 flex flex-col hover:border-[#C88A1E] transition-all hover:-translate-y-0.5"
+                className="group cursor-pointer rounded-2xl border border-[#E2D5BE] bg-[#FBF7EE] p-3.5 sm:p-4 flex flex-col hover:border-[#C88A1E] transition-transform transition-colors hover:-translate-y-0.5"
               >
                 <SceneVisual scene={scene} />
                 <div className="pt-3 px-0.5 flex-1 flex flex-col justify-between">

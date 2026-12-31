@@ -75,13 +75,16 @@ export interface SavedAddress {
 
 export type OrderStatus =
   | 'placed'
+  | 'confirmed'
   | 'packed'
   | 'shipped'
   | 'out_for_delivery'
-  | 'delivered';
+  | 'delivered'
+  | 'cancelled';
 
 export const ORDER_STATUS_STEPS: { id: OrderStatus; label: string; hint: string }[] = [
   { id: 'placed', label: 'Order Placed', hint: 'Request received' },
+  { id: 'confirmed', label: 'Confirmed', hint: 'Order verified & scheduled' },
   { id: 'packed', label: 'Packed', hint: 'Freshly packed in Kerala' },
   { id: 'shipped', label: 'Shipped', hint: 'Dispatched via courier' },
   { id: 'out_for_delivery', label: 'Out for Delivery', hint: 'With local delivery partner' },
@@ -102,6 +105,13 @@ export interface OrderStatusEvent {
   at: string;
 }
 
+export interface OrderTrackingDetails {
+  courierName?: string;
+  trackingCode?: string;
+  estimatedDelivery?: string;
+  adminNote?: string;
+}
+
 export interface OrderRecord {
   orderId: string;
   createdAt: string;
@@ -111,6 +121,10 @@ export interface OrderRecord {
   totalInr: number;
   status: OrderStatus;
   statusHistory: OrderStatusEvent[];
+  courierName?: string;
+  trackingCode?: string;
+  estimatedDelivery?: string;
+  adminNote?: string;
   items: OrderItemSnapshot[];
   address: SavedAddress;
   telemetry: VisitorTelemetrySnapshot | null;
@@ -582,12 +596,100 @@ export interface PublicTrackedOrder {
   subtotalInr: number;
   shippingInr: number;
   totalInr: number;
+  courierName?: string;
+  trackingCode?: string;
+  estimatedDelivery?: string;
   items: OrderItemSnapshot[];
   destination: {
     city: string;
     state: string;
     pinCode: string;
   };
+}
+
+export interface StoreSettings {
+  freeShippingThreshold: number;
+  flatShippingInr: number;
+  codEnabled: boolean;
+  upiEnabled: boolean;
+  announcementText: string;
+  whatsappNumber: string;
+  storePaused: boolean;
+  updatedAt?: string;
+}
+
+export const DEFAULT_STORE_SETTINGS: StoreSettings = {
+  freeShippingThreshold: 999,
+  flatShippingInr: 75,
+  codEnabled: true,
+  upiEnabled: true,
+  announcementText: '',
+  whatsappNumber: '',
+  storePaused: false,
+};
+
+export type CartStage = 'browsing' | 'cart_active' | 'address_entered' | 'checked_out' | 'cleared';
+
+export interface LiveCartRecord {
+  cartId: string;
+  updatedAt: string;
+  createdAt: string;
+  stage: CartStage;
+  itemCount: number;
+  subtotalInr: number;
+  items: {
+    id: string;
+    name: string;
+    variantLabel: string;
+    priceInr: number;
+    quantity: number;
+  }[];
+  city?: string;
+  state?: string;
+  orderId?: string;
+  deviceSummary?: string;
+  isp?: string;
+}
+
+const CART_ID_STORAGE_KEY = 'prakriti_cart_id_v1';
+
+export function getOrCreateCartId(): string {
+  if (typeof window === 'undefined') return 'CART-SSR';
+  try {
+    const existing = window.localStorage.getItem(CART_ID_STORAGE_KEY);
+    if (existing && /^CRT-[A-Z0-9-]{8,32}$/.test(existing)) return existing;
+    const next = `CRT-${Date.now().toString(36).toUpperCase()}-${Math.random()
+      .toString(36)
+      .slice(2, 8)
+      .toUpperCase()}`;
+    window.localStorage.setItem(CART_ID_STORAGE_KEY, next);
+    return next;
+  } catch {
+    return `CRT-${Date.now().toString(36).toUpperCase()}-TMP`;
+  }
+}
+
+export async function syncCartToServer(payload: {
+  stage: CartStage;
+  items: { id: string; variantLabel: string; quantity: number }[];
+  city?: string;
+  state?: string;
+  orderId?: string;
+  deviceSummary?: string;
+}): Promise<void> {
+  if (typeof window === 'undefined') return;
+  try {
+    await fetch('/api/carts/sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        cartId: getOrCreateCartId(),
+        ...payload,
+      }),
+    });
+  } catch {
+    // Non-blocking background sync
+  }
 }
 
 export async function trackOrderById(

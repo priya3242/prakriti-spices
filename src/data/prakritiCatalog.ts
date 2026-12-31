@@ -108,6 +108,7 @@ export interface ProductVariant {
   label: string;
   weight: string;
   priceInr: number;
+  mrpInr?: number | null;
 }
 
 export interface ProductItem {
@@ -119,6 +120,9 @@ export interface ProductItem {
   tagline: string;
   availabilityNote: string;
   featured?: boolean;
+  inStock?: boolean;
+  stockQty?: number | null;
+  updatedAt?: string;
   image: string;
   imageAlt: string;
   variants: ProductVariant[];

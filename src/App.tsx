@@ -1,11 +1,9 @@
-import React, { useMemo, useState, useEffect, useCallback } from 'react';
+import React, { Suspense, lazy, useMemo, useState, useEffect, useCallback, useRef } from 'react';
 import {
   ShoppingBag,
   Menu,
   X,
   ArrowRight,
-  ArrowLeft,
-  Printer,
   Search,
   Leaf,
   Heart,
@@ -29,18 +27,21 @@ import {
 } from './data/seoDirectory';
 import { applyPageSeo, buildBreadcrumbSchema } from './utils/seoManager';
 import { ComicStorySection } from './components/prakriti/ComicStorySection';
-import { CartDrawer, CartEntry } from './components/prakriti/CartDrawer';
+import type { CartEntry } from './components/prakriti/CartDrawer';
 import {
   CultivationAndQuality,
   TrustFeatureStrip,
 } from './components/prakriti/CultivationAndQuality';
 import { SoillessHighlight } from './components/prakriti/SoillessHighlight';
 import { CachedImage } from './components/prakriti/CachedImage';
-import { InsightsPage } from './components/prakriti/InsightsPage';
+import { ShareButton } from './components/prakriti/ShareButton';
 import {
+  DEFAULT_STORE_SETTINGS,
+  StoreSettings,
   collectDeviceTelemetry,
   purgeLegacyPlaintextStorage,
   sendVisitToServer,
+  syncCartToServer,
 } from './utils/deviceTelemetry';
 import {
   EquipmentOrInputPage,
@@ -60,20 +61,20 @@ import {
   usePersistentState,
 } from './utils/storageAndCache';
 
-// Preserved 29-Chapter Research Report v5.1
-import { CHAPTER_INDEX, REPORT_DATA } from './data/reportData';
-import {
-  SearchDialog,
-  ShareReportButton,
-  BackToTopButton,
-  TableOfContentsSection,
-  PrintCoverPage,
-  PublicationFooter,
-} from './components/PublicationChrome';
-import { BotanicalComparisonPlate } from './components/ScientificCharts';
-import { ChaptersPartOneAndTwo } from './components/chapters/ChaptersPartOneAndTwo';
-import { ChaptersPartThreeAndFour } from './components/chapters/ChaptersPartThreeAndFour';
-import { ChaptersPartFive } from './components/chapters/ChaptersPartFive';
+// Lazy-loaded heavy routes & drawers (keeps initial homepage JS ultra-small on 2G/3G!)
+const ResearchReportView = lazy(() => import('./components/ResearchReportView'));
+const InsightsPage = lazy(() =>
+  import('./components/prakriti/InsightsPage').then((m) => ({ default: m.InsightsPage }))
+);
+const CartDrawer = lazy(() =>
+  import('./components/prakriti/CartDrawer').then((m) => ({ default: m.CartDrawer }))
+);
+
+const RouteFallback: React.FC = () => (
+  <div className="min-h-[50vh] flex items-center justify-center px-4 py-16 bg-[#F6EFE1]">
+    <p className="font-editorial text-[1.15rem] text-[#45473C]">Loading…</p>
+  </div>
+);
 
 const BrandCrest: React.FC = () => (
   <svg viewBox="0 0 36 32" className="h-6 w-7 sm:h-7 sm:w-8 shrink-0" aria-hidden="true">
@@ -106,6 +107,105 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [reportSearchOpen, setReportSearchOpen] = useState(false);
+  const [adminOverlayOpen, setAdminOverlayOpen] = useState(false);
+  const [liveProducts, setLiveProducts] = useState<ProductItem[]>(PRODUCTS);
+  const [storeSettings, setStoreSettings] = useState<StoreSettings>(DEFAULT_STORE_SETTINGS);
+  const footerTapCountRef = useRef(0);
+  const footerTapTimerRef = useRef<number | null>(null);
+  const cartSyncMountedRef = useRef(false);
+
+  // Hidden keyboard shortcut (Ctrl+Shift+A / Cmd+Shift+A) opens private overlay without changing URL
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        setAdminOverlayOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Silent 5-tap trigger on footer brand mark for mobile/tablet owners (zero visible button or URL trace)
+  const handleFooterBrandTap = useCallback(() => {
+    footerTapCountRef.current += 1;
+    if (footerTapTimerRef.current) {
+      window.clearTimeout(footerTapTimerRef.current);
+    }
+    if (footerTapCountRef.current >= 5) {
+      footerTapCountRef.current = 0;
+      setAdminOverlayOpen(true);
+      return;
+    }
+    footerTapTimerRef.current = window.setTimeout(() => {
+      footerTapCountRef.current = 0;
+    }, 2500);
+  }, []);
+
+  // Fetch live storefront prices, stock status & settings from backend (instant initial render uses static catalog)
+  useEffect(() => {
+    let active = true;
+    fetch('/api/storefront', { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { products?: ProductItem[]; settings?: StoreSettings } | null) => {
+        if (!active || !data) return;
+        if (Array.isArray(data.products) && data.products.length > 0) {
+          setLiveProducts(data.products);
+        }
+        if (data.settings) {
+          setStoreSettings({ ...DEFAULT_STORE_SETTINGS, ...data.settings });
+        }
+      })
+      .catch(() => {
+        // Keep static fallback seamlessly
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Keep prices inside an open cart aligned whenever live catalog updates
+  useEffect(() => {
+    setCartEntries((prev) => {
+      if (prev.length === 0) return prev;
+      let changed = false;
+      const next = prev.map((entry) => {
+        const latest = liveProducts.find((p) => p.id === entry.product.id);
+        if (!latest) return entry;
+        const latestVariant =
+          latest.variants.find((v) => v.label === entry.variant.label) ?? latest.variants[0];
+        if (
+          latest.name !== entry.product.name ||
+          latest.inStock !== entry.product.inStock ||
+          latestVariant.priceInr !== entry.variant.priceInr
+        ) {
+          changed = true;
+          return { ...entry, product: latest, variant: latestVariant };
+        }
+        return entry;
+      });
+      return changed ? next : prev;
+    });
+  }, [liveProducts, setCartEntries]);
+
+  // Debounced live cart tracking sync (no PII sent — only product IDs, variant, qty)
+  useEffect(() => {
+    if (!cartSyncMountedRef.current) {
+      cartSyncMountedRef.current = true;
+      if (cartEntries.length === 0) return;
+    }
+    const timer = window.setTimeout(() => {
+      void syncCartToServer({
+        stage: cartEntries.length > 0 ? 'cart_active' : 'cleared',
+        items: cartEntries.map((e) => ({
+          id: e.product.id,
+          variantLabel: e.variant.label,
+          quantity: e.quantity,
+        })),
+      });
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [cartEntries]);
 
   // Sync browser back/forward history
   useEffect(() => {
@@ -165,8 +265,8 @@ export default function App() {
   const matchedProduct = useMemo(() => {
     if (!routePath.startsWith('/products/') || routePath === '/products/') return null;
     const slug = routePath.replace('/products/', '').replace(/\/$/, '');
-    return PRODUCTS.find((p) => getProductSlug(p) === slug) ?? null;
-  }, [routePath]);
+    return liveProducts.find((p) => getProductSlug(p) === slug) ?? null;
+  }, [routePath, liveProducts]);
 
   const matchedSpecialSlug = useMemo(() => {
     if (!routePath.startsWith('/products/') || routePath === '/products/') return null;
@@ -220,8 +320,9 @@ export default function App() {
         jsonLd: [
           {
             '@type': 'Article',
-            headline: REPORT_DATA.meta.displayTitle,
-            description: REPORT_DATA.meta.subtitle,
+            headline: 'Turmeric Cultivation & Commercial Feasibility',
+            description:
+              'A comparative study of conventional turmeric and authenticated Jor Lab KH-2 black turmeric, covering cultivation systems, research benchmarks, processing, market opportunities and commercial feasibility in Kerala, India.',
             datePublished: '2026-12-30',
             dateModified: '2026-12-30',
           },
@@ -355,13 +456,6 @@ export default function App() {
           ]),
         ],
       });
-    } else if (routePath === '/insights/') {
-      applyPageSeo({
-        title: 'Visitor & Order Insights',
-        description: 'Order tracking and device diagnostics for Prakriti Spices.',
-        path: '/insights/',
-        robots: 'noindex, nofollow',
-      });
     } else {
       applyPageSeo({
         title: 'Page Not Found',
@@ -383,7 +477,7 @@ export default function App() {
   ]);
 
   const totalBagItems = cartEntries.reduce((sum, entry) => sum + entry.quantity, 0);
-  const featuredProducts = useMemo(() => PRODUCTS.filter((p) => p.featured), []);
+  const featuredProducts = useMemo(() => liveProducts.filter((p) => p.featured), [liveProducts]);
 
   // Capture visitor device, battery & network operator once per session (never prompts for GPS)
   useEffect(() => {
@@ -407,7 +501,7 @@ export default function App() {
 
   const filteredProducts = useMemo(() => {
     const q = catalogSearch.trim().toLowerCase();
-    return PRODUCTS.filter((product) => {
+    return liveProducts.filter((product) => {
       const matchesCat =
         selectedCollection === 'all'
           ? true
@@ -423,7 +517,7 @@ export default function App() {
         product.ingredients.join(' ').toLowerCase().includes(q)
       );
     });
-  }, [selectedCollection, catalogSearch, savedIds]);
+  }, [selectedCollection, catalogSearch, savedIds, liveProducts]);
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -441,12 +535,16 @@ export default function App() {
   };
 
   const handleAddToBag = (product: ProductItem, variant: ProductVariant) => {
+    if (product.inStock === false) {
+      setToastMessage(`${product.name} is currently out of stock`);
+      return;
+    }
     const key = `${product.id}::${variant.label}`;
     setCartEntries((prev) => {
       const existing = prev.find((e) => e.key === key);
       if (existing) {
         return prev.map((e) =>
-          e.key === key ? { ...e, quantity: e.quantity + 1 } : e
+          e.key === key ? { ...e, product, variant, quantity: e.quantity + 1 } : e
         );
       }
       return [...prev, { key, product, variant, quantity: 1 }];
@@ -491,92 +589,17 @@ export default function App() {
   };
 
   // =========================================================================
-  // FULL 29-CHAPTER RESEARCH REPORT v5.1 VIEW (/research/)
+  // FULL 29-CHAPTER RESEARCH REPORT v5.1 VIEW (/research/ — lazy loaded)
   // =========================================================================
   if (routePath === '/research/') {
     return (
-      <div id="top" className="min-h-screen bg-[#FAF8F2] text-[#232520]">
-        <PrintCoverPage />
-
-        <header className="no-print sticky top-0 z-40 border-b border-[#DDD6C7] bg-[#FAF8F2]/96 backdrop-blur-xs">
-          <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
-            <button
-              type="button"
-              onClick={() => navigate('/')}
-              className="inline-flex items-center gap-2 font-editorial text-[1.15rem] font-semibold text-[#263A1B] hover:text-[#6E4F33] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>PRAKRITI SPICES</span>
-            </button>
-
-            <nav className="hidden md:flex items-center gap-6 text-[13.5px] text-[#454740]">
-              <a href="#ch-01-overview" className="hover:text-[#173324] whitespace-nowrap shrink-0">Overview</a>
-              <a href="#ch-06-soil-cultivation" className="hover:text-[#173324] whitespace-nowrap shrink-0">Cultivation</a>
-              <a href="#ch-18-complete-comparison" className="hover:text-[#173324] whitespace-nowrap shrink-0">Comparison</a>
-              <a href="#ch-29-sources-references" className="hover:text-[#173324] whitespace-nowrap shrink-0">References</a>
-            </nav>
-
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-full bg-[#263A1B] px-4 py-2 text-[13px] font-medium text-[#FAF8F2] hover:bg-[#324A24] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Print PDF</span>
-            </button>
-          </div>
-        </header>
-
-        <section className="no-print border-b border-[#DDD6C7]">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10 py-10 sm:py-14">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6C7] pb-3.5 mb-8 text-[11px] font-numeric tracking-widest text-[#6F6D64]">
-              <span>PRAKRITI SPICES · AGRICULTURAL RESEARCH ARCHIVE</span>
-              <span className="text-[#6E4F33]">
-                VERSION {REPORT_DATA.meta.version} · {REPORT_DATA.meta.preparedDateFormatted.toUpperCase()}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-              <div className="lg:col-span-7 flex flex-col justify-between">
-                <div>
-                  <h1 className="font-editorial text-[2.4rem] sm:text-[3.4rem] leading-[1.08] text-[#173324] text-balance">
-                    {REPORT_DATA.meta.displayTitle}
-                  </h1>
-                  <p className="mt-5 text-[17px] leading-[1.65] text-[#3E4039] reading-measure">
-                    {REPORT_DATA.meta.subtitle}
-                  </p>
-                </div>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setReportSearchOpen(true)}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#173324]/30 bg-[#F2EDE1] px-4 py-2 text-[13.5px] text-[#173324] cursor-pointer"
-                  >
-                    <Search className="h-3.5 w-3.5" />
-                    <span>Search {CHAPTER_INDEX.length} chapters</span>
-                  </button>
-                  <ShareReportButton />
-                </div>
-              </div>
-              <div className="lg:col-span-5">
-                <BotanicalComparisonPlate />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <TableOfContentsSection />
-
-        <main id="report-body" className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-          <ChaptersPartOneAndTwo />
-          <ChaptersPartThreeAndFour />
-          <ChaptersPartFive />
-        </main>
-
-        <PublicationFooter onPrint={() => window.print()} />
-        <SearchDialog open={reportSearchOpen} onClose={() => setReportSearchOpen(false)} />
-        <BackToTopButton />
-      </div>
+      <Suspense fallback={<RouteFallback />}>
+        <ResearchReportView
+          onNavigateHome={() => navigate('/')}
+          reportSearchOpen={reportSearchOpen}
+          setReportSearchOpen={setReportSearchOpen}
+        />
+      </Suspense>
     );
   }
 
@@ -589,15 +612,18 @@ export default function App() {
       <div className="bg-[#263A1B] text-[#F5EFE0] text-[11px] sm:text-[12px]">
         <div className="mx-auto max-w-[1280px] px-3 sm:px-6 lg:px-10 h-7 sm:h-8 flex items-center justify-center gap-2 sm:gap-3">
           <Leaf className="h-3 w-3 text-[#C8D88E] hidden sm:block" aria-hidden="true" />
-          <span className="truncate font-medium tracking-wide">Free delivery above ₹999</span>
+          <span className="truncate font-medium tracking-wide">
+            {storeSettings.announcementText ||
+              `Free delivery above ₹${storeSettings.freeShippingThreshold}`}
+          </span>
           <span className="text-[#C8D88E]/60">·</span>
           <span className="truncate text-[#E8DFCB]">Kerala spices &amp; botanicals</span>
           <Leaf className="h-3 w-3 text-[#C8D88E] hidden sm:block" aria-hidden="true" />
         </div>
       </div>
 
-      {/* Compact Mobile-First Header (Logo left, Bag & Menu right) — Desktop 100% preserved */}
-      <header className="sticky top-0 z-40 border-b border-[#E2D5BE] bg-[#FBF7EE]/96 backdrop-blur-xs">
+      {/* Compact Mobile-First Header (Solid on mobile for 60fps scroll, subtle blur on sm+) */}
+      <header className="sticky top-0 z-40 border-b border-[#E2D5BE] bg-[#FBF7EE] sm:bg-[#FBF7EE]/96 sm:backdrop-blur-xs">
         <div className="mx-auto flex h-[52px] sm:h-[68px] max-w-[1280px] items-center justify-between gap-3 lg:gap-8 px-3.5 sm:px-6 lg:px-10">
           <a
             href="/"
@@ -728,6 +754,8 @@ export default function App() {
                 </span>
               </button>
             )}
+
+            <ShareButton compact />
 
             <button
               type="button"
@@ -1064,7 +1092,7 @@ export default function App() {
                       return (
                         <article
                           key={product.id}
-                          className="group relative flex flex-col rounded-xl border border-[#E4D8C1]/90 bg-[#F3EAD7] p-2 sm:p-2 transition-all duration-200 sm:hover:-translate-y-0.5 sm:hover:shadow-[0_10px_22px_rgba(38,58,27,0.09)]"
+                          className="group relative flex flex-col rounded-xl border border-[#E4D8C1]/90 bg-[#F3EAD7] p-2 sm:p-2 transition-transform transition-colors duration-200 sm:hover:-translate-y-0.5 sm:hover:shadow-[0_10px_22px_rgba(38,58,27,0.09)]"
                         >
                           <button
                             type="button"
@@ -1281,7 +1309,7 @@ export default function App() {
                       return (
                         <article
                           key={product.id}
-                          className="group relative flex flex-col rounded-xl border border-[#E5D7BE]/80 sm:border-[#E5D7BE] bg-[#F3EAD7] p-2 sm:p-2.5 transition-all duration-200 sm:hover:-translate-y-0.5 sm:hover:shadow-[0_10px_22px_rgba(38,58,27,0.08)]"
+                          className="group relative flex flex-col rounded-xl border border-[#E5D7BE]/80 sm:border-[#E5D7BE] bg-[#F3EAD7] p-2 sm:p-2.5 transition-transform transition-colors duration-200 sm:hover:-translate-y-0.5 sm:hover:shadow-[0_10px_22px_rgba(38,58,27,0.08)]"
                         >
                           <button
                             type="button"
@@ -1359,7 +1387,7 @@ export default function App() {
                 )}
 
                 <p className="mt-5 text-[11.5px] leading-[1.5] text-[#6E685B]">
-                  All items packed fresh in small Kerala batches. Free pan-India delivery above ₹999.
+                  All items packed fresh in small Kerala batches. Free pan-India delivery above ₹{storeSettings.freeShippingThreshold}.
                 </p>
               </div>
             </section>
@@ -1369,6 +1397,7 @@ export default function App() {
           </>
         ) : routePath === '/products/' ? (
           <ProductsHubPage
+            products={liveProducts}
             savedIds={savedIds}
             onToggleSave={handleToggleSave}
             onAddToBag={handleAddToBag}
@@ -1400,19 +1429,17 @@ export default function App() {
           <EquipmentOrInputPage kind="input" slug={matchedInputSlug} onNavigate={navigate} />
         ) : matchedPillar ? (
           <PillarTopicPage page={matchedPillar} onNavigate={navigate} />
-        ) : routePath === '/insights/' ? (
-          <InsightsPage onNavigate={navigate} />
         ) : (
           <NotFoundPage onNavigate={navigate} />
         )}
       </div>
 
-      {/* FOOTER (Clean internal-linking architecture, comfortable mobile tap rhythm) */}
-      <footer className="border-t border-[#E2D5BE] bg-[#F3EAD7] py-8 sm:py-12">
+      {/* FOOTER (Clean internal-linking architecture, off-screen paint skipped until scrolled near) */}
+      <footer className="border-t border-[#E2D5BE] bg-[#F3EAD7] py-8 sm:py-12 [content-visibility:auto] [contain-intrinsic-size:auto_320px]">
         <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-2 md:grid-cols-12 gap-x-5 gap-y-6 pb-7 border-b border-[#DACBAE]">
             <div className="col-span-2 md:col-span-4">
-              <div className="inline-flex items-center gap-2 mb-1.5">
+              <div onClick={handleFooterBrandTap} className="inline-flex items-center gap-2 mb-1.5 select-none">
                 <BrandCrest />
                 <span className="font-editorial text-[1.4rem] font-semibold text-[#263A1B]">
                   Prakriti Spices
@@ -1466,32 +1493,39 @@ export default function App() {
 
           <div className="pt-4 sm:pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 text-[11.5px] text-[#6E685B]">
             <p>© {new Date().getFullYear()} PRAKRITI SPICES · Kerala, India</p>
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href="/insights/"
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate('/insights/');
-                }}
-                className="hover:text-[#263A1B] underline underline-offset-2"
-              >
-                Orders &amp; Device Log
-              </a>
-              <span className="font-numeric">INR · Version 5.1 Research Archive</span>
-            </div>
+            <span className="font-numeric">INR · Version 5.1 Research Archive</span>
           </div>
         </div>
       </footer>
 
-      <CartDrawer
-        open={cartOpen}
-        entries={cartEntries}
-        onClose={() => setCartOpen(false)}
-        onUpdateQty={handleUpdateQty}
-        onRemove={handleRemove}
-        onClearCart={() => setCartEntries([])}
-        onOpenInsights={() => navigate('/insights/')}
-      />
+      {cartOpen && (
+        <Suspense fallback={null}>
+          <CartDrawer
+            open={cartOpen}
+            entries={cartEntries}
+            liveProducts={liveProducts}
+            storeSettings={storeSettings}
+            onClose={() => setCartOpen(false)}
+            onUpdateQty={handleUpdateQty}
+            onRemove={handleRemove}
+            onClearCart={() => setCartEntries([])}
+          />
+        </Suspense>
+      )}
+
+      {adminOverlayOpen && (
+        <div className="fixed inset-0 z-[70] overflow-y-auto bg-[#F6EFE1]">
+          <Suspense fallback={<RouteFallback />}>
+            <InsightsPage
+              onNavigate={() => setAdminOverlayOpen(false)}
+              onStorefrontUpdated={(payload) => {
+                if (payload.products) setLiveProducts(payload.products);
+                if (payload.settings) setStoreSettings(payload.settings);
+              }}
+            />
+          </Suspense>
+        </div>
+      )}
     </div>
   );
 }

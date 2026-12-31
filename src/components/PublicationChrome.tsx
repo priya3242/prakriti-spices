@@ -20,7 +20,7 @@ export const TopNavigation: React.FC<TopNavProps> = ({ onOpenSearch, onPrint, ac
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[#DCD8CD] bg-[#F8F7F1]/96 backdrop-blur-xs">
+    <header className="no-print sticky top-0 z-40 border-b border-[#DCD8CD] bg-[#F8F7F1] sm:bg-[#F8F7F1]/96 sm:backdrop-blur-xs">
       <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-8 px-4 sm:px-6 lg:px-10">
         {/* Zone 1: Single-element brand wordmark */}
         <a

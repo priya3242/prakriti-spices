@@ -1,7 +1,7 @@
 /* Lightweight Cache-First Service Worker strictly for same-origin images.
- * Never intercepts /api/*, /insights/*, or HTML navigation requests. */
-const CACHE_NAME = 'prakriti-img-v1';
-const MAX_CACHED_IMAGES = 64;
+ * Never intercepts /api/* or HTML navigation requests. */
+const CACHE_NAME = 'prakriti-img-v2';
+const MAX_CACHED_IMAGES = 80;
 const IMG_EXT_RE = /\.(webp|avif|jpe?g|png|svg)$/i;
 
 function isCacheableImageRequest(request) {
@@ -13,7 +13,7 @@ function isCacheableImageRequest(request) {
     return false;
   }
   if (url.origin !== self.location.origin) return false;
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/insights/')) {
+  if (url.pathname.startsWith('/api/')) {
     return false;
   }
   return (
@@ -53,9 +53,14 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (!isCacheableImageRequest(event.request)) return;
 
+  // Ignore transient retry query strings when checking CacheStorage so offline hits work cleanly
+  const reqUrl = new URL(event.request.url);
+  const cleanUrl = `${reqUrl.origin}${reqUrl.pathname}`;
+  const cacheKey = new Request(cleanUrl, { method: 'GET' });
+
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(event.request);
+      const cached = await cache.match(cacheKey, { ignoreVary: true });
       if (cached) {
         return cached;
       }
@@ -64,7 +69,7 @@ self.addEventListener('fetch', (event) => {
         const clone = response.clone();
         event.waitUntil(
           cache
-            .put(event.request, clone)
+            .put(cacheKey, clone)
             .then(() => trimCache(cache))
             .catch(() => undefined)
         );

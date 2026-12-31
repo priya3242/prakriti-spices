@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { PRODUCTS, ProductItem, ProductVariant } from '../../data/prakritiCatalog';
 import {
+  DEFAULT_STORE_SETTINGS,
   LocationPin,
   ORDER_STATUS_STEPS,
   OrderRecord,
@@ -27,6 +28,7 @@ import {
   OrderTrackingRef,
   PublicTrackedOrder,
   SavedAddress,
+  StoreSettings,
   buildSafeMapsUrl,
   collectDeviceTelemetry,
   createOrderRecord,
@@ -37,6 +39,7 @@ import {
   saveAddresses,
   saveOrderRef,
   submitOrderToServer,
+  syncCartToServer,
   trackOrderById,
 } from '../../utils/deviceTelemetry';
 import { CachedImage } from './CachedImage';
@@ -51,15 +54,13 @@ export interface CartEntry {
 interface CartDrawerProps {
   open: boolean;
   entries: CartEntry[];
+  liveProducts?: ProductItem[];
+  storeSettings?: StoreSettings;
   onClose: () => void;
   onUpdateQty: (key: string, delta: number) => void;
   onRemove: (key: string) => void;
   onClearCart: () => void;
-  onOpenInsights?: () => void;
 }
-
-const FREE_SHIPPING_THRESHOLD = 999;
-const FLAT_SHIPPING_INR = 75;
 const INDIAN_STATES = [
   'Kerala',
   'Tamil Nadu',
@@ -92,12 +93,15 @@ const EMPTY_FORM = {
 export const CartDrawer: React.FC<CartDrawerProps> = ({
   open,
   entries,
+  liveProducts = PRODUCTS,
+  storeSettings = DEFAULT_STORE_SETTINGS,
   onClose,
   onUpdateQty,
   onRemove,
   onClearCart,
-  onOpenInsights,
 }) => {
+  const freeShippingThreshold = storeSettings.freeShippingThreshold;
+  const flatShippingInr = storeSettings.flatShippingInr;
   const [step, setStep] = useState<'bag' | 'checkout' | 'confirmed' | 'track'>('bag');
   const [savedAddresses, setSavedAddresses] = useState<SavedAddress[]>([]);
   const [selectedAddressId, setSelectedAddressId] = useState<string>('new');
@@ -132,13 +136,25 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
+  useEffect(() => {
+    if (!storeSettings.codEnabled && paymentMethod === 'cod' && storeSettings.upiEnabled) {
+      setPaymentMethod('upi_on_confirmation');
+    } else if (!storeSettings.upiEnabled && paymentMethod === 'upi_on_confirmation' && storeSettings.codEnabled) {
+      setPaymentMethod('cod');
+    }
+  }, [storeSettings.codEnabled, storeSettings.upiEnabled, paymentMethod]);
+
   if (!open) return null;
 
   const subtotal = entries.reduce((sum, e) => sum + e.variant.priceInr * e.quantity, 0);
-  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : FLAT_SHIPPING_INR;
+  const shipping =
+    subtotal === 0 || subtotal >= freeShippingThreshold ? 0 : flatShippingInr;
   const total = subtotal + shipping;
-  const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
-  const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+  const remaining = Math.max(0, freeShippingThreshold - subtotal);
+  const progressPct =
+    freeShippingThreshold > 0
+      ? Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100))
+      : 100;
   const totalItems = entries.reduce((s, e) => s + e.quantity, 0);
 
   function applyAddressToForm(addr: SavedAddress) {
@@ -238,10 +254,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     setSelectedAddressId(addrToSave.id);
 
     const itemSnapshots = entries.map((entry) => {
-      const liveProduct = PRODUCTS.find((p) => p.id === entry.product.id) ?? entry.product;
+      const liveProduct = liveProducts.find((p) => p.id === entry.product.id) ?? entry.product;
       return {
         id: entry.product.id,
-        name: entry.product.name,
+        name: liveProduct.name,
         variantLabel: entry.variant.label,
         priceInr: entry.variant.priceInr,
         quantity: entry.quantity,
@@ -287,6 +303,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       setConfirmedOrder(finalOrder);
       setShowOrderDevice(false);
       setStep('confirmed');
+      void syncCartToServer({
+        stage: 'checked_out',
+        items: itemSnapshots.map((i) => ({
+          id: i.id,
+          variantLabel: i.variantLabel,
+          quantity: i.quantity,
+        })),
+        city: addrToSave.city,
+        state: addrToSave.state,
+        orderId: finalOrder.orderId,
+      });
       onClearCart();
     } catch {
       setSubmitError('Could not complete your order request. Please try again.');
@@ -324,6 +351,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   };
 
   const renderTimeline = (status: OrderStatus, history: { status: OrderStatus; at: string }[]) => {
+    if (status === 'cancelled') {
+      return (
+        <div className="my-4 rounded-lg border border-[#6A2C2E]/30 bg-[#F4DFDF]/70 px-3.5 py-2.5 text-[12.5px] text-[#6A2C2E]">
+          This order has been marked as <strong>Cancelled</strong>. Contact support if you need help.
+        </div>
+      );
+    }
     const activeIdx = Math.max(0, ORDER_STATUS_STEPS.findIndex((s) => s.id === status));
     return (
       <ol className="space-y-3 my-4">
@@ -590,6 +624,19 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <p className="text-[12px] text-[#6E685B] mt-0.5">
                     Delivering to {trackResult.destination.city}, {trackResult.destination.state} - {trackResult.destination.pinCode}
                   </p>
+                  {(trackResult.courierName || trackResult.trackingCode || trackResult.estimatedDelivery) && (
+                    <div className="mt-2.5 rounded-lg bg-[#F3EAD7] px-3 py-2 text-[12px] text-[#263A1B] space-y-0.5">
+                      {trackResult.courierName && (
+                        <p><span className="text-[#6E685B]">Courier:</span> <strong>{trackResult.courierName}</strong></p>
+                      )}
+                      {trackResult.trackingCode && (
+                        <p className="font-numeric"><span className="text-[#6E685B]">AWB / Tracking ID:</span> <strong>{trackResult.trackingCode}</strong></p>
+                      )}
+                      {trackResult.estimatedDelivery && (
+                        <p><span className="text-[#6E685B]">Est. delivery:</span> <strong>{trackResult.estimatedDelivery}</strong></p>
+                      )}
+                    </div>
+                  )}
                   {renderTimeline(trackResult.status, trackResult.statusHistory)}
                   <p className="text-[12.5px] text-[#263A1B] font-medium">
                     {trackResult.items.reduce((s, i) => s + i.quantity, 0)} items · ₹{trackResult.totalInr.toLocaleString('en-IN')}
@@ -602,18 +649,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <p className="font-numeric text-[10.5px] uppercase tracking-[0.14em] text-[#6E4F33]">
                     Recent Orders on This Device
                   </p>
-                  {onOpenInsights && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onClose();
-                        onOpenInsights();
-                      }}
-                      className="text-[11.5px] font-medium text-[#263A1B] underline underline-offset-2 cursor-pointer"
-                    >
-                      Admin Log
-                    </button>
-                  )}
                 </div>
 
                 {orderRefs.length === 0 ? (
@@ -943,28 +978,32 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   Payment preference
                 </p>
                 <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod('cod')}
-                    className={`min-h-[42px] rounded-lg border px-3 text-[12.5px] font-medium cursor-pointer transition-colors ${
-                      paymentMethod === 'cod'
-                        ? 'border-[#263A1B] bg-[#263A1B] text-[#FBF7EE]'
-                        : 'border-[#D8C9AE] bg-white text-[#263A1B]'
-                    }`}
-                  >
-                    Cash on Delivery
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod('upi_on_confirmation')}
-                    className={`min-h-[42px] rounded-lg border px-3 text-[12.5px] font-medium cursor-pointer transition-colors ${
-                      paymentMethod === 'upi_on_confirmation'
-                        ? 'border-[#263A1B] bg-[#263A1B] text-[#FBF7EE]'
-                        : 'border-[#D8C9AE] bg-white text-[#263A1B]'
-                    }`}
-                  >
-                    UPI on Confirmation
-                  </button>
+                  {storeSettings.codEnabled && (
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('cod')}
+                      className={`min-h-[42px] rounded-lg border px-3 text-[12.5px] font-medium cursor-pointer transition-colors ${
+                        paymentMethod === 'cod'
+                          ? 'border-[#263A1B] bg-[#263A1B] text-[#FBF7EE]'
+                          : 'border-[#D8C9AE] bg-white text-[#263A1B]'
+                      }`}
+                    >
+                      Cash on Delivery
+                    </button>
+                  )}
+                  {storeSettings.upiEnabled && (
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('upi_on_confirmation')}
+                      className={`min-h-[42px] rounded-lg border px-3 text-[12.5px] font-medium cursor-pointer transition-colors ${
+                        paymentMethod === 'upi_on_confirmation'
+                          ? 'border-[#263A1B] bg-[#263A1B] text-[#FBF7EE]'
+                          : 'border-[#D8C9AE] bg-white text-[#263A1B]'
+                      }`}
+                    >
+                      UPI on Confirmation
+                    </button>
+                  )}
                 </div>
                 <p className="mt-2.5 text-[11px] leading-[1.45] text-[#6E685B]">
                   No online charge is made now. Basic device and network details are attached to your order request for support and delivery tracking.
@@ -1019,7 +1058,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
               <ul className="divide-y divide-[#E2D5BE]">
                 {entries.map((entry) => {
-                  const liveProduct = PRODUCTS.find((p) => p.id === entry.product.id) ?? entry.product;
+                  const liveProduct = liveProducts.find((p) => p.id === entry.product.id) ?? entry.product;
                   return (
                     <li key={entry.key} className="flex gap-3 py-3.5">
                       <div className="h-16 w-16 sm:h-20 sm:w-20 overflow-hidden rounded-lg shrink-0 bg-[#F3EAD7]">
@@ -1104,13 +1143,31 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </dl>
 
             {step === 'bag' ? (
-              <button
-                type="button"
-                onClick={() => setStep('checkout')}
-                className="w-full min-h-[46px] rounded-full bg-[#263A1B] px-6 py-3 text-[13.5px] font-medium text-[#FBF7EE] hover:bg-[#324A24] transition-colors cursor-pointer"
-              >
-                Add Delivery Address &amp; Checkout
-              </button>
+              storeSettings.storePaused ? (
+                <p className="rounded-lg bg-[#F4DFDF] px-3 py-2.5 text-center text-[12.5px] font-medium text-[#6A2C2E]">
+                  Ordering is temporarily paused while stock is updated. Please check back soon.
+                </p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStep('checkout');
+                    void syncCartToServer({
+                      stage: 'address_entered',
+                      items: entries.map((e) => ({
+                        id: e.product.id,
+                        variantLabel: e.variant.label,
+                        quantity: e.quantity,
+                      })),
+                      city: form.city.trim() || undefined,
+                      state: form.state.trim() || undefined,
+                    });
+                  }}
+                  className="w-full min-h-[46px] rounded-full bg-[#263A1B] px-6 py-3 text-[13.5px] font-medium text-[#FBF7EE] hover:bg-[#324A24] transition-colors cursor-pointer"
+                >
+                  Add Delivery Address &amp; Checkout
+                </button>
+              )
             ) : (
               <div className="flex gap-2">
                 <button
@@ -1123,7 +1180,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 <button
                   type="submit"
                   form="prakriti-checkout-form"
-                  disabled={submitting}
+                  disabled={submitting || storeSettings.storePaused}
                   className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2 rounded-full bg-[#263A1B] px-5 py-3 text-[13.5px] font-medium text-[#FBF7EE] hover:bg-[#324A24] disabled:opacity-65 transition-colors cursor-pointer"
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}

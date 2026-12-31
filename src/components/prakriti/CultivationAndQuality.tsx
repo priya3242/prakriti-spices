@@ -45,7 +45,7 @@ export const CultivationAndQuality: React.FC<CultivationAndQualityProps> = ({
   return (
     <section
       id="quality"
-      className="py-9 sm:py-16 bg-[#F6EFE1] text-[#232A1C] border-b border-[#E2D5BE]"
+      className="py-9 sm:py-16 bg-[#F6EFE1] text-[#232A1C] border-b border-[#E2D5BE] [content-visibility:auto] [contain-intrinsic-size:auto_580px]"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 border-b border-[#E2D5BE] pb-4 sm:pb-5 mb-5 sm:mb-8">

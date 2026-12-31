@@ -151,7 +151,7 @@ export const SoillessHighlight: React.FC<SoillessHighlightProps> = ({
   return (
     <section
       id="soilless-highlight"
-      className="py-9 sm:py-16 lg:py-20 bg-[#233419] text-[#FBF7EE] border-b border-[#1A2812]"
+      className="py-9 sm:py-16 lg:py-20 bg-[#233419] text-[#FBF7EE] border-b border-[#1A2812] [content-visibility:auto] [contain-intrinsic-size:auto_680px]"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
         {/* Highlight Header Split */}

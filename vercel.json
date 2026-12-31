@@ -59,15 +59,11 @@
       ]
     },
     {
-      "source": "/insights/(.*)",
+      "source": "/og-hero.jpg",
       "headers": [
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        },
-        {
           "key": "Cache-Control",
-          "value": "no-store, private"
+          "value": "public, max-age=86400"
         }
       ]
     },
