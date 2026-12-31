@@ -1,0 +1,6 @@
+{
+  "name": "Turmeric Cultivation & Commercial Feasibility Study v5.1",
+  "description": "An editorial agricultural research publication comparing conventional turmeric (Curcuma longa) and authenticated Jor Lab KH-2 black turmeric (Curcuma caesia Roxb.) in Kerala, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

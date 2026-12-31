@@ -1,0 +1,1263 @@
+
+{
+  "project_report": {
+    "title": "Complete Turmeric Farming, Processing, Marketing and Profitability Master Report",
+    "version": "5.1",
+    "prepared_date": "2026-12-30",
+    "project_location": "Kerala, India",
+    "currency": "INR",
+    "area_unit": "acre",
+    "primary_objective": "Evaluate and compare commercial cultivation of normal turmeric and authenticated Jor Lab KH-2 black turmeric, including conventional soil cultivation, grow bags, soilless cultivation, processing, marketing and profitability.",
+
+    "data_integrity": {
+      "policy": "Never present an unverified estimate, advertisement or research result as an actual commercial result.",
+      "data_categories": [
+        "Published research",
+        "Official institutional information",
+        "Calculated data",
+        "Dated market observations",
+        "Written quotations",
+        "Completed transactions",
+        "Experimental data"
+      ],
+      "important_distinctions": [
+        "Research yield is not guaranteed farm yield.",
+        "Advertised price is not necessarily a completed transaction price.",
+        "Gross revenue is not profit.",
+        "Gross margin is not net margin.",
+        "Export unit value is not farmgate price.",
+        "Dry recovery is not the same as total processing recovery."
+      ]
+    },
+
+    "01_PROJECT_OBJECTIVES": {
+      "primary_crops": [
+        {
+          "name": "Normal turmeric",
+          "botanical_name": "Curcuma longa"
+        },
+        {
+          "name": "Black turmeric",
+          "botanical_name": "Curcuma caesia Roxb.",
+          "preferred_material": "Jor Lab KH-2",
+          "registration_reference": "INGR 21159"
+        }
+      ],
+      "objectives": [
+        "Identify suitable varieties for Kerala.",
+        "Authenticate black turmeric KH-2 planting material.",
+        "Compare conventional soil cultivation with grow bags.",
+        "Study soilless and substrate-based cultivation.",
+        "Measure fresh and dry rhizome yield.",
+        "Evaluate drying and processing recovery.",
+        "Study wholesale, retail, processing and export markets.",
+        "Identify actual buyers and procurement channels.",
+        "Calculate cultivation cost and net profit.",
+        "Compare gross margin, net margin, ROI and payback.",
+        "Evaluate value-added products.",
+        "Evaluate processing-unit feasibility.",
+        "Assess scalability to 1, 2 and 10 acres."
+      ]
+    },
+
+    "02_BOTANICAL_IDENTITY": {
+      "normal_turmeric": {
+        "botanical_name": "Curcuma longa",
+        "family": "Zingiberaceae",
+        "commercial_status": "Established spice crop",
+        "primary_products": [
+          "Fresh rhizome",
+          "Dried fingers",
+          "Dried bulbs",
+          "Turmeric powder",
+          "High-curcumin powder",
+          "Essential oil",
+          "Oleoresin",
+          "Curcumin extract"
+        ]
+      },
+      "black_turmeric": {
+        "botanical_name": "Curcuma caesia Roxb.",
+        "family": "Zingiberaceae",
+        "preferred_genotype": "Jor Lab KH-2",
+        "registration_number": "INGR 21159",
+        "commercial_status": "Specialty botanical crop; commercial market validation required",
+        "primary_products": [
+          "Fresh rhizome",
+          "Dried rhizome",
+          "Dried slices",
+          "Powder",
+          "Essential oil",
+          "Standardized botanical extract"
+        ],
+        "identity_warning": "Black turmeric must not be confused with black ginger, ordinary turmeric with dark skin or other Curcuma species."
+      }
+    },
+
+    "03_NORMAL_TURMERIC_VARIETIES": {
+      "varieties": [
+        {
+          "name": "IISR Prathibha",
+          "crop_duration_days": 225,
+          "fresh_yield_tonnes_per_hectare": 39.12,
+          "dry_recovery_percent": 18.5,
+          "curcumin_percent": 6.2,
+          "evidence_type": "Published variety information"
+        },
+        {
+          "name": "IISR Prabha",
+          "crop_duration_days": 205,
+          "fresh_yield_tonnes_per_hectare": 37,
+          "dry_recovery_percent": 19.5,
+          "curcumin_percent": 6.5,
+          "evidence_type": "Published variety information"
+        },
+        {
+          "name": "IISR Pragati",
+          "crop_duration_days": 180,
+          "fresh_yield_tonnes_per_hectare": 38,
+          "reported_higher_yield_tonnes_per_hectare": 52,
+          "dry_recovery_percent": 15.95,
+          "evidence_type": "Published variety information"
+        },
+        {
+          "name": "Alleppey Supreme"
+        },
+        {
+          "name": "Lakadong"
+        },
+        {
+          "name": "Salem or Erode types"
+        }
+      ],
+      "selection_criteria": [
+        "Yield under Kerala conditions",
+        "Dry recovery",
+        "Curcumin content",
+        "Disease resistance",
+        "Crop duration",
+        "Seed availability",
+        "Buyer specifications",
+        "Actual selling price"
+      ]
+    },
+
+    "04_BLACK_TURMERIC_KH2_RESEARCH": {
+      "botanical_name": "Curcuma caesia Roxb.",
+      "genotype": "Jor Lab KH-2",
+      "registration": "INGR 21159",
+      "research_institution": "CSIR-North East Institute of Science and Technology, Jorhat",
+      "research_reference": {
+        "journal": "Genes",
+        "year": 2022,
+        "volume": 13,
+        "article": 1807,
+        "url": "https://www.mdpi.com/2073-4425/13/10/1807"
+      },
+      "reported_research_information": {
+        "accessions_evaluated": 135,
+        "multilocation_mean_fresh_yield_tonnes_per_hectare": 19.85,
+        "multilocation_mean_dry_recovery_percent": 20.42,
+        "reported_essential_oil_percent": 0.61
+      },
+      "limitations": [
+        "The multilocation mean is not a guaranteed KH-2 yield in Kerala.",
+        "Genotype-specific figures must be distinguished from trial averages.",
+        "Registration does not automatically establish a commercial variety release.",
+        "Registration does not prove that a seller is an authorized multiplier.",
+        "Commercial buyer demand and realized prices require validation."
+      ]
+    },
+
+    "05_CROP_DURATION": {
+      "normal_turmeric": {
+        "general_months": "6-8",
+        "prathibha_days": 225,
+        "prabha_days": 205,
+        "pragati_days": 180
+      },
+      "black_turmeric": {
+        "general_species_estimate_months": "8-10"
+      },
+      "harvest_cycles": {
+        "normal": "One main harvest per crop cycle.",
+        "black": "One main harvest per crop cycle.",
+        "annual_cycles": "Must be calculated from actual crop duration, land preparation, planting and harvest schedule."
+      }
+    },
+
+    "06_KERALA_CLIMATE_AND_SUITABILITY": {
+      "normal_turmeric": {
+        "suitability": "Established cultivation crop",
+        "main_risks": [
+          "Heavy monsoon rainfall",
+          "Waterlogging",
+          "Rhizome rot",
+          "High humidity",
+          "Poor drainage",
+          "Drying difficulties"
+        ]
+      },
+      "black_turmeric": {
+        "suitability": "Species cultivation is documented, but KH-2 commercial performance in Kerala requires local trials.",
+        "main_risks": [
+          "Unverified local yield",
+          "Limited authenticated planting material",
+          "Uncertain buyer network",
+          "Variable planting-material quality",
+          "Rhizome rot",
+          "Waterlogging",
+          "Post-harvest drying problems"
+        ]
+      },
+      "recommended_site_management": [
+        "Raised beds where required",
+        "Effective surface drainage",
+        "Avoid stagnant water",
+        "Use healthy disease-free rhizomes",
+        "Maintain suitable soil moisture",
+        "Provide rain protection when necessary",
+        "Use ventilated drying facilities",
+        "Maintain crop and batch records"
+      ]
+    },
+
+    "07_CONVENTIONAL_SOIL_CULTIVATION": {
+      "operations": [
+        "Soil testing",
+        "Land clearing",
+        "Ploughing",
+        "Bed preparation",
+        "Drainage construction",
+        "Planting material selection",
+        "Seed treatment where recommended",
+        "Planting",
+        "Mulching",
+        "Irrigation",
+        "Nutrient management",
+        "Weed control",
+        "Disease monitoring",
+        "Harvesting",
+        "Cleaning",
+        "Grading",
+        "Drying",
+        "Storage"
+      ],
+      "inputs_to_record": [
+        "Seed quantity",
+        "Seed cost",
+        "Manure quantity",
+        "Fertilizer quantity",
+        "Water consumption",
+        "Labour hours",
+        "Plant protection expenditure",
+        "Harvesting expenditure",
+        "Post-harvest expenditure"
+      ]
+    },
+
+    "08_SOILLESS_AND_SUBSTRATE_CULTIVATION": {
+      "possible_substrates": [
+        "Cocopeat",
+        "Perlite",
+        "Composted organic material",
+        "Other tested horticultural substrates"
+      ],
+      "experimental_initial_mix": {
+        "cocopeat_percent": 70,
+        "perlite_percent": 30,
+        "status": "Experimental starting formulation, not a validated commercial recommendation"
+      },
+      "measurement_requirements": [
+        "Substrate pH",
+        "Substrate EC",
+        "Irrigation-water EC",
+        "Drainage-water EC",
+        "Moisture",
+        "Nutrient concentration",
+        "Water consumption",
+        "Drainage volume",
+        "Plant growth",
+        "Rhizome development",
+        "Fresh yield",
+        "Dry recovery"
+      ],
+      "advantages_to_test": [
+        "Improved drainage control",
+        "Reduced soil-borne disease exposure",
+        "Standardized growing conditions",
+        "Better control of irrigation",
+        "Possibility of protected cultivation"
+      ],
+      "disadvantages_to_test": [
+        "Higher initial material cost",
+        "Nutrient-management complexity",
+        "Salt accumulation",
+        "Water and electricity dependency",
+        "Substrate replacement",
+        "Higher management requirements"
+      ]
+    },
+
+    "09_HYDROPONIC_AND_GROW_BAG_TRIAL": {
+      "trial_size_plants": 80,
+      "experimental_groups": [
+        {
+          "group": "Normal turmeric soil",
+          "plants": 20
+        },
+        {
+          "group": "Normal turmeric grow bag",
+          "plants": 20
+        },
+        {
+          "group": "Black turmeric soil",
+          "plants": 20
+        },
+        {
+          "group": "Black turmeric grow bag",
+          "plants": 20
+        }
+      ],
+      "experimental_requirements": [
+        "Authenticated and comparable planting material",
+        "Replicated plots or treatment units",
+        "Comparable planting dates",
+        "Comparable environmental conditions",
+        "Separate crop identification",
+        "Accurate input records",
+        "Documented harvest dates",
+        "Drying to consistent moisture specifications"
+      ],
+      "parameters": [
+        "Sprouting percentage",
+        "Days to sprouting",
+        "Plant height",
+        "Leaf number",
+        "Tillering",
+        "Disease incidence",
+        "Water consumption",
+        "Nutrient consumption",
+        "Fresh rhizome weight",
+        "Dry rhizome weight",
+        "Dry recovery percentage",
+        "Saleable product percentage",
+        "Production cost per kg"
+      ],
+      "commercial_scale_recommendation": "Complete at least one full crop cycle and evaluate repeated results before scaling."
+    },
+
+    "10_CV_HYDRO_CASE_STUDY": {
+      "case": "CV Hydro soilless turmeric cultivation",
+      "source": "The Better India",
+      "url": "https://thebetterindia.com/260107/navy-cv-prakash-how-to-grow-bags-turmeric-soil-less-farming-yield/",
+      "reported_information": {
+        "fresh_yield_per_bag_kg": 8.17,
+        "curcumin_percent": 5.91,
+        "crop_duration_months": 9,
+        "variety": "Salem turmeric"
+      },
+      "interpretation": "A private cultivation case study, not independently replicated proof of commercial yield."
+    },
+
+    "11_YIELD_AND_DRY_RECOVERY": {
+      "research_benchmarks": {
+        "normal_prathibha": {
+          "fresh_tonnes_per_hectare": 39.12,
+          "dry_recovery_percent": 18.5,
+          "calculated_dry_tonnes_per_hectare": 7.2372,
+          "calculated_fresh_kg_per_acre": 15826,
+          "calculated_dry_kg_per_acre": 2928
+        },
+        "black_kh2": {
+          "fresh_tonnes_per_hectare": 19.85,
+          "dry_recovery_percent": 20.42,
+          "calculated_dry_tonnes_per_hectare": 4.05337,
+          "calculated_fresh_kg_per_acre": 8031,
+          "calculated_dry_kg_per_acre": 1640
+        }
+      },
+      "formulas": {
+        "dry_output": "Fresh output x dry recovery percentage / 100",
+        "dry_recovery_percent": "Dry output / fresh output x 100",
+        "saleable_dry_output": "Dry output x saleable grade percentage / 100"
+      },
+      "warning": "Research-based calculations are not guaranteed Kerala farm results."
+    },
+
+    "12_MARKET_RESEARCH": {
+      "normal_turmeric": {
+        "market_status": "Established commercial spice market",
+        "buyer_categories": [
+          "Agricultural wholesalers",
+          "Spice traders",
+          "Masala manufacturers",
+          "Food processors",
+          "Turmeric powder manufacturers",
+          "Curcumin extract manufacturers",
+          "Oleoresin manufacturers",
+          "Essential oil processors",
+          "Exporters",
+          "Retail distributors"
+        ]
+      },
+      "black_turmeric": {
+        "market_status": "Specialty botanical market; buyer validation required",
+        "buyer_categories_to_investigate": [
+          "Botanical raw-material traders",
+          "Herbal ingredient companies",
+          "Specialty extract manufacturers",
+          "Aromatic ingredient companies",
+          "Research laboratories",
+          "Botanical product manufacturers"
+        ]
+      },
+      "buyer_validation": [
+        "Confirm botanical species.",
+        "Confirm KH-2 requirement where applicable.",
+        "Obtain written product specification.",
+        "Confirm moisture requirements.",
+        "Confirm acceptable impurities.",
+        "Confirm chemical testing requirements.",
+        "Confirm minimum order quantity.",
+        "Obtain written price quotation.",
+        "Confirm payment terms.",
+        "Confirm sample acceptance.",
+        "Verify repeat-purchase capacity."
+      ]
+    },
+
+    "13_EXPORT_MARKET": {
+      "normal_turmeric": {
+        "reported_fy_2024_25_export_quantity_tonnes": 176325,
+        "reported_fy_2024_25_export_value_usd_million": 341.54,
+        "calculated_blended_unit_value_usd_per_kg": 1.94,
+        "interpretation": "Blended export unit value, not a farmgate, retail or pure powder quotation."
+      },
+      "export_requirements_to_check": [
+        "Importer Exporter Code",
+        "Applicable Spices Board requirements",
+        "Product classification",
+        "Destination-country regulations",
+        "Quality specifications",
+        "Residue testing",
+        "Moisture testing",
+        "Microbiological requirements",
+        "Packaging and labelling",
+        "Export documentation"
+      ]
+    },
+
+    "14_NORMAL_TURMERIC_VALUE_ADDITION": {
+      "product_chain": [
+        "Fresh rhizome",
+        "Cleaned rhizome",
+        "Boiled or cured turmeric where appropriate",
+        "Dried fingers",
+        "Graded dried turmeric",
+        "Turmeric powder",
+        "High-curcumin powder",
+        "Essential oil",
+        "Oleoresin",
+        "Curcumin extract",
+        "Consumer products"
+      ]
+    },
+
+    "15_BLACK_TURMERIC_VALUE_ADDITION": {
+      "product_chain": [
+        "Authenticated fresh rhizome",
+        "Cleaned fresh rhizome",
+        "Whole dried rhizome",
+        "Dried slices",
+        "Powder",
+        "Essential oil",
+        "Standardized extract"
+      ],
+      "quality_requirements": [
+        "Botanical identity",
+        "Genotype provenance",
+        "Batch traceability",
+        "Moisture analysis",
+        "Microbial analysis where relevant",
+        "Chemical profile",
+        "GC-MS for volatile oil analysis where appropriate",
+        "HPLC for appropriate chemical markers"
+      ],
+      "warning": "A published essential-oil percentage is not a guarantee of recoverable commercial oil volume."
+    },
+
+    "16_PROCESSING_FACTORY_FEASIBILITY": {
+      "proposed_theoretical_capacity": {
+        "fresh_input_kg_per_day": 100,
+        "operating_days_per_month": 25,
+        "operating_months_per_year": 12,
+        "theoretical_annual_fresh_input_kg": 30000
+      },
+      "product_options": [
+        "Dried slices",
+        "Dried fingers",
+        "Powder",
+        "Essential oil",
+        "Other validated products"
+      ],
+      "factory_feasibility_requirements": [
+        "Raw-material availability",
+        "Buyer demand",
+        "Drying capacity",
+        "Processing capacity",
+        "Power supply",
+        "Water supply",
+        "Storage",
+        "Quality testing",
+        "Labour",
+        "Waste handling",
+        "Regulatory approvals",
+        "Working capital"
+      ]
+    },
+
+    "17_PROCESSING_MACHINERY": {
+      "machinery_to_evaluate": [
+        "Rhizome washer",
+        "Slicer",
+        "Tray dryer",
+        "Solar dryer",
+        "Pulverizer",
+        "Sieving machine",
+        "Packaging machine",
+        "Weighing machine",
+        "Moisture analyser",
+        "Laboratory equipment"
+      ]
+    },
+
+    "20_FINANCIAL_CALCULATIONS": {
+      "gross_revenue": "Saleable quantity x realized selling price per kg",
+      "gross_profit": "Revenue - direct production cost",
+      "net_profit": "Total revenue - all applicable costs",
+      "gross_margin_percent": "Gross profit / revenue x 100",
+      "net_profit_margin_percent": "Net profit / revenue x 100",
+      "return_on_cost_percent": "Net profit / total cost x 100",
+      "roi_percent": "Annual net profit / invested capital x 100",
+      "break_even_selling_price": "Total cost / saleable quantity",
+      "break_even_quantity": "Fixed cost / (selling price per kg - variable cost per kg)",
+      "profit_per_acre": "Net profit / cultivated acres",
+      "payback_period_years": "Initial investment / annual net cash flow"
+    },
+
+    "21_KH2_PLANTING_MATERIAL_AUTHENTICATION": {
+      "required_documents": [
+        "Written botanical identity",
+        "Explicit KH-2 identification",
+        "INGR 21159 registration reference",
+        "Mother-stock source",
+        "Propagation history",
+        "Batch identification",
+        "Supplier invoice",
+        "Institutional or authorized multiplier reference",
+        "Photographs of mother stock and rhizomes"
+      ],
+      "laboratory_verification": {
+        "species_identification": "DNA barcoding may assist species identification.",
+        "genotype_identification": "A validated discriminating assay and reference material are needed to prove KH-2 accession identity.",
+        "chemical_testing": "Use appropriate analytical tests for the intended product."
+      }
+    },
+
+    "22_INSTITUTIONAL_CONTACTS": {
+      "csir_neist": {
+        "institution": "CSIR-North East Institute of Science and Technology",
+        "location": "Jorhat, Assam",
+        "email": [
+          "mohan@neist.res.in",
+          "director.neist@csir.res.in"
+        ],
+        "phone": "+91 376 237 0012",
+        "purpose": "KH-2 research and germplasm authentication enquiry",
+        "current_contact_verification": "Required"
+      },
+      "amprs_odakkali": {
+        "institution": "Aromatic and Medicinal Plants Research Station",
+        "location": "Odakkali, Kerala",
+        "phone": "+91 484 265 8221",
+        "purpose": "Medicinal and aromatic crop technical enquiry",
+        "current_contact_verification": "Required"
+      },
+      "icar_iisr": {
+        "institution": "ICAR-Indian Institute of Spices Research",
+        "location": "Kozhikode, Kerala",
+        "phone": "+91 495 273 1410",
+        "website": "https://spices.res.in/"
+      },
+      "kau_atic": {
+        "institution": "Kerala Agricultural University ATIC",
+        "location": "Mannuthy, Kerala",
+        "phone": "+91 487 237 0540",
+        "email": "contactatic@kau.in",
+        "website": "https://kau.in/"
+      },
+      "dasd": {
+        "institution": "Directorate of Arecanut and Spices Development",
+        "website": "https://spicenurseries.in/",
+        "email": "spicedte@nic.in"
+      }
+    },
+
+    "23_ONE_ACRE_PLANTING_CALCULATIONS": {
+      "area_square_metres": 4046.86,
+      "kh2_research_spacing": {
+        "row_spacing_cm": 60,
+        "plant_spacing_cm": 60,
+        "theoretical_positions": 11241,
+        "note": "Actual count must account for pathways, borders, drainage and service space."
+      }
+    },
+
+    "24_SCALE_COMPARISON": {
+      "scales_acres": [
+        1,
+        2,
+        10
+      ],
+      "scale_factors": [
+        "Bulk input discounts",
+        "Labour availability",
+        "Machinery utilization",
+        "Land preparation",
+        "Water availability",
+        "Storage capacity",
+        "Processing capacity",
+        "Buyer capacity",
+        "Transport cost",
+        "Working capital",
+        "Market saturation",
+        "Price negotiation"
+      ],
+      "warning": "Profit must not be assumed to increase linearly with acreage."
+    },
+
+    "25_QUALITY_CONTROL": {
+      "fresh_rhizome": [
+        "Botanical identity",
+        "Physical damage",
+        "Disease",
+        "Foreign matter",
+        "Batch traceability"
+      ],
+      "dried_rhizome": [
+        "Moisture",
+        "Dry recovery",
+        "Colour",
+        "Foreign matter",
+        "Mould",
+        "Microbial quality where required"
+      ],
+      "powder": [
+        "Moisture",
+        "Particle size",
+        "Adulteration",
+        "Microbial quality",
+        "Chemical profile",
+        "Packaging integrity"
+      ],
+      "black_turmeric_additional_tests": [
+        "Species confirmation",
+        "KH-2 provenance",
+        "Chemical marker profile",
+        "GC-MS where relevant",
+        "HPLC where relevant"
+      ]
+    },
+
+    "26_REGULATORY_REQUIREMENTS": {
+      "food_processing": [
+        "Applicable FSSAI registration or licence",
+        "Food safety compliance",
+        "Labelling",
+        "Legal Metrology compliance",
+        "Applicable GST registration and tax compliance",
+        "Local trade licence"
+      ],
+      "factory": [
+        "Building and local-body permissions",
+        "Fire safety requirements where applicable",
+        "Pollution-control requirements where applicable",
+        "Electrical safety",
+        "Labour compliance"
+      ],
+      "export": [
+        "IEC",
+        "Applicable Spices Board requirements",
+        "Customs documentation",
+        "Destination-market requirements"
+      ],
+      "medicinal_products": [
+        "Determine legal product classification.",
+        "Check applicable AYUSH or drug regulations.",
+        "Avoid unsupported therapeutic claims."
+      ],
+      "note": "Exact requirements depend on the product, process, scale and business classification."
+    },
+
+    "27_RISK_ANALYSIS": {
+      "normal_turmeric": [
+        {
+          "risk": "Market price fluctuations",
+          "impact": "High",
+          "mitigation": "Obtain multiple buyer quotations and plan graded sales."
+        },
+        {
+          "risk": "Rhizome rot",
+          "impact": "High",
+          "mitigation": "Drainage, healthy seed and crop monitoring."
+        },
+        {
+          "risk": "Drying losses",
+          "impact": "Medium",
+          "mitigation": "Controlled drying and moisture measurement."
+        }
+      ],
+      "black_turmeric": [
+        {
+          "risk": "False KH-2 planting material",
+          "impact": "Very high",
+          "mitigation": "Institutional provenance and authentication."
+        },
+        {
+          "risk": "No confirmed bulk buyer",
+          "impact": "Very high",
+          "mitigation": "Secure buyer validation before commercial expansion."
+        },
+        {
+          "risk": "Unverified price premium",
+          "impact": "Very high",
+          "mitigation": "Obtain actual written purchase offers."
+        },
+        {
+          "risk": "Kerala yield uncertainty",
+          "impact": "High",
+          "mitigation": "Complete local trials."
+        },
+        {
+          "risk": "Quality variation",
+          "impact": "High",
+          "mitigation": "Batch testing and standardized processing."
+        }
+      ]
+    },
+
+    "28_RESEARCH_AND_TRIAL_PLAN": {
+      "phase_1": {
+        "name": "Planting-material authentication",
+        "activities": [
+          "Contact CSIR-NEIST.",
+          "Verify KH-2 identity.",
+          "Obtain propagation information.",
+          "Obtain written supplier documentation."
+        ]
+      },
+      "phase_2": {
+        "name": "Small cultivation trial",
+        "activities": [
+          "Plant normal and black turmeric.",
+          "Compare soil and grow bags.",
+          "Record input quantities.",
+          "Monitor crop growth.",
+          "Measure water and nutrient use."
+        ]
+      },
+      "phase_3": {
+        "name": "Harvest and laboratory evaluation",
+        "activities": [
+          "Measure fresh yield.",
+          "Measure dry yield.",
+          "Calculate recovery.",
+          "Measure saleable percentage.",
+          "Conduct appropriate quality tests."
+        ]
+      },
+      "phase_4": {
+        "name": "Buyer validation",
+        "activities": [
+          "Contact wholesalers.",
+          "Contact processors.",
+          "Send representative samples.",
+          "Obtain written quotations.",
+          "Confirm payment and delivery terms."
+        ]
+      },
+      "phase_5": {
+        "name": "Commercial feasibility",
+        "activities": [
+          "Calculate full cultivation cost.",
+          "Calculate processing cost.",
+          "Calculate net profit.",
+          "Calculate ROI.",
+          "Evaluate working capital.",
+          "Decide commercial acreage."
+        ]
+      }
+    },
+
+    "30_SOURCE_REGISTER": {
+      "scientific_and_institutional": [
+        {
+          "source": "Genes 2022, 13, 1807",
+          "subject": "Curcuma caesia germplasm and KH-2 research",
+          "url": "https://www.mdpi.com/2073-4425/13/10/1807"
+        },
+        {
+          "source": "ICAR-Indian Institute of Spices Research",
+          "subject": "Turmeric research and varieties",
+          "url": "https://spices.res.in/"
+        },
+        {
+          "source": "Kerala Agricultural University",
+          "subject": "Kerala cultivation guidance",
+          "url": "https://kau.in/"
+        },
+        {
+          "source": "Vikaspedia",
+          "subject": "Curcuma caesia cultivation information",
+          "url": "https://en.vikaspedia.in/viewcontent/agriculture/crop-production/package-of-practices/medicinal-and-aromatic-plants/curcuma-caesia"
+        },
+        {
+          "source": "Directorate of Arecanut and Spices Development",
+          "subject": "Spice development and nursery information",
+          "url": "https://spicenurseries.in/"
+        },
+        {
+          "source": "Spices Board India",
+          "subject": "Spice trade and export information",
+          "url": "https://www.indianspices.com/"
+        },
+        {
+          "source": "The Better India",
+          "subject": "CV Hydro soilless turmeric case study",
+          "url": "https://thebetterindia.com/260107/navy-cv-prakash-how-to-grow-bags-turmeric-soil-less-farming-yield/"
+        }
+      ]
+    },
+
+    "35_PROFITABILITY_AND_MARKETING_ANALYSIS": {
+      "A_CULTIVATION_PROFITABILITY": {
+        "comparison_basis": [
+          "Fresh yield",
+          "Dry recovery",
+          "Dry output",
+          "Saleable output",
+          "Seed cost",
+          "Land preparation cost",
+          "Manure cost",
+          "Fertilizer cost",
+          "Irrigation cost",
+          "Labour cost",
+          "Plant protection cost",
+          "Harvesting cost",
+          "Drying cost",
+          "Processing cost",
+          "Testing cost",
+          "Packaging cost",
+          "Transport cost",
+          "Other costs",
+          "Total cost",
+          "Realized selling price",
+          "Gross revenue",
+          "Gross profit",
+          "Net profit",
+          "Gross margin",
+          "Net profit margin",
+          "Return on cost",
+          "ROI"
+        ]
+      },
+
+      "B_PROFIT_FORMULAS": {
+        "revenue": "Saleable quantity x realized selling price per kg",
+        "gross_profit": "Revenue - direct production costs",
+        "net_profit": "Revenue - all applicable costs",
+        "gross_margin_percent": "(Gross profit / revenue) x 100",
+        "net_profit_margin_percent": "(Net profit / revenue) x 100",
+        "return_on_cost_percent": "(Net profit / total cost) x 100",
+        "roi_percent": "(Annual net profit / total invested capital) x 100",
+        "break_even_selling_price": "Total cost / saleable quantity",
+        "break_even_quantity": "Fixed costs / (selling price per kg - variable cost per kg)",
+        "profit_per_acre": "Net profit / cultivated acres"
+      },
+
+      "C_MARKETING_MARGIN": {
+        "marketing_channels": [
+          "Farmer to wholesaler",
+          "Farmer to processor",
+          "Processor to distributor",
+          "Distributor to retailer",
+          "Retailer to consumer"
+        ],
+        "formulas": {
+          "gross_marketing_margin": "Selling price - purchase price",
+          "margin_percent_of_selling_price": "((Selling price - purchase price) / selling price) x 100",
+          "markup_percent_on_purchase_price": "((Selling price - purchase price) / purchase price) x 100",
+          "net_marketing_margin": "Selling price - purchase price - handling - transport - losses - finance - storage - applicable fees",
+          "consumer_price_spread": "Retail price - farmgate price",
+          "consumer_price_spread_percent_of_farmgate": "((Retail price - farmgate price) / farmgate price) x 100"
+        }
+      },
+
+      "D_PRICE_CHANGE_ANALYSIS": {
+        "comparison_frequency": [
+          "Daily",
+          "Weekly",
+          "Monthly",
+          "Seasonal",
+          "Annual"
+        ],
+        "price_categories": [
+          "Farmgate fresh",
+          "Wholesale fresh",
+          "Farmgate dried",
+          "Wholesale dried",
+          "Powder wholesale",
+          "Retail powder",
+          "Export unit value"
+        ],
+        "formula": "((New price - Previous price) / Previous price) x 100",
+        "data_requirement": "Compare the same product grade, moisture, quantity, location and market level."
+      },
+
+      "E_SELLING_PRICE_SENSITIVITY": {
+        "price_change_percent": [
+          -30,
+          -20,
+          -10,
+          0,
+          10,
+          20,
+          30
+        ],
+        "note": "Calculate after entering verified base yield, cost and selling price."
+      },
+
+      "F_PRODUCTION_COST_SENSITIVITY": {
+        "cost_change_percent": [
+          -20,
+          -10,
+          0,
+          10,
+          20,
+          30
+        ],
+        "cost_categories": [
+          "Seed",
+          "Labour",
+          "Fertilizer",
+          "Manure",
+          "Substrate",
+          "Water",
+          "Electricity",
+          "Processing",
+          "Packaging",
+          "Transport"
+        ]
+      },
+
+      "G_CROP_COMPARISON": {
+        "normal": {
+          "fresh_yield_kg_per_acre": 15826,
+          "dry_recovery_percent": 18.5,
+          "calculated_dry_output_kg_per_acre": 2928
+        },
+        "black_kh2": {
+          "fresh_yield_kg_per_acre": 8031,
+          "dry_recovery_percent": 20.42,
+          "calculated_dry_output_kg_per_acre": 1640
+        },
+        "benchmark_comparison": {
+          "black_fresh_yield_vs_normal_percent": 50.75,
+          "black_fresh_yield_difference_percent": -49.25,
+          "black_dry_recovery_advantage_percentage_points": 1.92,
+          "black_dry_recovery_relative_advantage_percent": 10.38,
+          "black_dry_output_vs_normal_percent": 56.01,
+          "black_dry_output_difference_percent": -43.99
+        }
+      },
+
+      "H_SOIL_VS_GROW_BAG_PROFITABILITY": {
+        "comparison_groups": [
+          "Normal turmeric soil",
+          "Normal turmeric grow bag",
+          "Black turmeric soil",
+          "Black turmeric grow bag"
+        ],
+        "evaluation_parameters": [
+          "Yield",
+          "Cultivation cost",
+          "Revenue",
+          "Net profit",
+          "ROI",
+          "Yield improvement percentage",
+          "Cost increase percentage",
+          "Profit improvement percentage"
+        ]
+      },
+
+      "I_PROCESSING_PROFITABILITY": {
+        "evaluation_parameters": [
+          "Fresh input quantity",
+          "Dry output quantity",
+          "Saleable output quantity",
+          "Processing recovery percentage",
+          "Raw material cost",
+          "Processing cost",
+          "Packaging cost",
+          "Testing cost",
+          "Transport cost",
+          "Total cost",
+          "Realized product price",
+          "Revenue",
+          "Net profit",
+          "Net margin",
+          "ROI"
+        ]
+      },
+
+      "J_SCALE_PROFITABILITY": {
+        "scales_acres": [
+          1,
+          2,
+          10
+        ],
+        "evaluation_parameters": [
+          "Normal turmeric profit",
+          "Black turmeric profit",
+          "Total investment",
+          "Scale comparison",
+          "Market capacity",
+          "Working capital",
+          "Storage requirement",
+          "Buyer capacity"
+        ]
+      },
+
+      "K_PROFITABILITY_INTEGRITY": [
+        "Do not treat gross revenue as profit.",
+        "Include seed and planting material costs.",
+        "Include harvesting and post-harvest costs.",
+        "Include processing losses.",
+        "Include packaging and transport.",
+        "Include laboratory costs where required.",
+        "Include finance costs when applicable.",
+        "Separate capital expenditure from recurring expenses.",
+        "Do not assume every kilogram produced is saleable.",
+        "Use actual realized selling price rather than an advertised price.",
+        "Do not assume black turmeric has a guaranteed price premium."
+      ]
+    },
+
+    "36_NORMAL_VS_BLACK_TURMERIC_COMPLETE_COMPARISON": {
+      "comparison_basis": {
+        "area": "1 acre",
+        "normal_variety": "IISR Prathibha",
+        "black_variety": "Jor Lab KH-2",
+        "location": "Kerala",
+        "evidence": "Published research benchmarks and calculations",
+        "commercial_validation": "Pending"
+      },
+
+      "A_BOTANICAL_COMPARISON": {
+        "normal": "Curcuma longa",
+        "black": "Curcuma caesia Roxb.",
+        "difference": "Different botanical species with different commercial uses and market structures."
+      },
+
+      "B_DURATION_COMPARISON": {
+        "normal_days": 225
+      },
+
+      "C_FRESH_YIELD_COMPARISON": {
+        "normal_kg_per_acre": 15826,
+        "black_kg_per_acre": 8031,
+        "difference_kg_per_acre": -7795,
+        "black_yield_as_percent_of_normal": 50.75,
+        "black_yield_difference_percent": -49.25
+      },
+
+      "D_DRY_RECOVERY_COMPARISON": {
+        "normal_percent": 18.5,
+        "black_percent": 20.42,
+        "difference_percentage_points": 1.92,
+        "black_relative_advantage_percent": 10.38
+      },
+
+      "E_DRY_OUTPUT_COMPARISON": {
+        "normal_kg_per_acre": 2928,
+        "black_kg_per_acre": 1640,
+        "difference_kg_per_acre": -1288,
+        "black_output_as_percent_of_normal": 56.01,
+        "black_output_difference_percent": -43.99
+      },
+
+      "F_PLANTING_MATERIAL_COMPARISON": {
+        "normal": {
+          "commercial_availability": "Established"
+        },
+        "black": {
+          "commercial_availability": "Authenticated KH-2 availability requires confirmation"
+        }
+      },
+
+      "G_CULTIVATION_COST_COMPARISON": {
+        "cost_categories": [
+          "Land preparation",
+          "Seed",
+          "Manure",
+          "Fertilizer",
+          "Irrigation",
+          "Labour",
+          "Plant protection",
+          "Harvesting",
+          "Drying",
+          "Authentication and testing for black turmeric"
+        ]
+      },
+
+      "H_MARKET_PRICE_COMPARISON": {
+        "normal_products": [
+          "Fresh turmeric",
+          "Dried turmeric",
+          "Turmeric powder",
+          "Retail powder"
+        ],
+        "black_products": [
+          "Fresh black turmeric",
+          "Dried black turmeric",
+          "Black turmeric powder",
+          "Specialty botanical products"
+        ],
+        "evidence_required": "Dated, written, product-specific buyer quotations or completed transactions."
+      },
+
+      "I_GROSS_REVENUE_COMPARISON": {
+        "normal": {
+          "dry_output_kg": 2928
+        },
+        "black": {
+          "dry_output_kg": 1640
+        },
+        "black_break_even_price_formula": "Normal realized price x 2928 / 1640",
+        "interpretation": "At the research benchmark dry outputs, black turmeric needs a higher realized price to match normal turmeric gross revenue before accounting for cost differences."
+      },
+
+      "K_VALUE_ADDITION_COMPARISON": {
+        "normal": [
+          "Fresh turmeric",
+          "Dried fingers",
+          "Powder",
+          "High-curcumin powder",
+          "Essential oil",
+          "Oleoresin",
+          "Curcumin extract"
+        ],
+        "black": [
+          "Fresh black turmeric",
+          "Whole dried rhizome",
+          "Dried slices",
+          "Botanical powder",
+          "Essential oil",
+          "Standardized extract"
+        ],
+        "normal_processing_market": "Established spice processing ecosystem",
+        "black_processing_market": "Specialty botanical market requiring buyer validation"
+      },
+
+      "L_MARKETING_COMPARISON": {
+        "normal": {
+          "buyer_availability": "Established",
+          "wholesale_network": "Established",
+          "export_market": "Established",
+          "price_transparency": "Relatively higher"
+        },
+        "black": {
+          "buyer_availability": "Requires confirmation",
+          "wholesale_network": "Limited or unverified",
+          "export_market": "Specialty botanical trade; separate data unavailable",
+          "price_transparency": "Limited"
+        }
+      },
+
+      "M_SOIL_VS_GROW_BAG": {
+        "comparison_parameters": [
+          "Soil yield",
+          "Grow-bag yield",
+          "Soil cultivation cost",
+          "Grow-bag cultivation cost",
+          "Yield improvement percentage",
+          "Cost increase percentage",
+          "Net profit improvement percentage"
+        ]
+      },
+
+      "N_FINAL_COMPARISON": {
+        "higher_research_benchmark_fresh_yield": "Normal turmeric",
+        "higher_research_benchmark_dry_output": "Normal turmeric",
+        "higher_research_benchmark_dry_recovery": "Black turmeric KH-2",
+        "more_established_market": "Normal turmeric",
+        "more_established_processing_industry": "Normal turmeric",
+        "specialty_botanical_opportunity": "Black turmeric",
+        "lower_market_uncertainty": "Normal turmeric",
+        "higher_commercial_uncertainty": "Black turmeric",
+        "conclusion": "Final investment decision requires actual Kerala cultivation costs, realized selling prices, quality results and confirmed buyers."
+      }
+    },
+
+    "32_FINAL_PROJECT_DIRECTION": {
+      "normal_turmeric": {
+        "role": "Established commercial crop and market benchmark",
+        "recommended_next_step": "Validate local cultivation cost, yield and buyer price."
+      },
+      "black_turmeric": {
+        "role": "Specialty crop with potential value-added opportunities but higher uncertainty",
+        "recommended_next_step": "Authenticate KH-2, conduct a Kerala trial and validate buyers before scaling."
+      },
+      "processing": {
+        "recommended_next_step": "Begin with sample-scale drying and powder processing; invest in larger machinery only after buyer and capacity validation."
+      },
+      "commercial_expansion": {
+        "recommended_next_step": "Use actual trial and transaction data to prepare the final DPR."
+      }
+    },
+
+    "33_PRELIMINARY_CONCLUSION": {
+      "normal_turmeric": "Has stronger established market access and higher research benchmark dry output in this comparison.",
+      "black_turmeric": "Has higher research benchmark dry recovery but lower benchmark dry output and greater commercial uncertainty.",
+      "reason": "A final decision requires actual Kerala cultivation costs, realized selling prices, quality results and confirmed buyers."
+    },
+
+    "34_DATA_INTEGRITY_POLICY": {
+      "never_invent": [
+        "Yield",
+        "Selling price",
+        "Buyer",
+        "Supplier",
+        "Quotation",
+        "Machinery price",
+        "Cultivation cost",
+        "Processing cost",
+        "Revenue",
+        "Profit",
+        "ROI",
+        "Payback period",
+        "Subsidy approval"
+      ],
+      "required_record_types": [
+        "Published research",
+        "Official institutional information",
+        "Dated market observation",
+        "Written quotation",
+        "Completed transaction",
+        "Project trial result",
+        "Calculated result"
+      ]
+    }
+  }
+}

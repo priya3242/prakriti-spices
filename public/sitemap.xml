@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://prakritispices.in/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/kerala-veranda-turmeric-herbal-infusion-hero.webp</image:loc>
+      <image:title>Sunlit Kerala Veranda with Turmeric Uruli and Herbal Infusion</image:title>
+      <image:caption>Traditional Kerala spice heritage reimagined for everyday kitchens.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-granite-mortar-kerala-heritage-banner.webp</image:loc>
+      <image:title>Carved Granite Mortar with Turmeric and Kerala House Sketch</image:title>
+      <image:caption>Blending traditional Kerala kitchen craft with contemporary spice research.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-kitchen-heritage-story-scene-01.webp</image:loc>
+      <image:title>Story Scene 1: Question in Grandmother's Kerala Kitchen</image:title>
+      <image:caption>Scene 01: Curiosity begins around a traditional stone mortar in Kerala.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-grow-bag-hydroponic-polyhouse-story-scene-02.webp</image:loc>
+      <image:title>Story Scene 2: Hydroponic Benches and Turmeric Grow Bags in Polyhouse</image:title>
+      <image:caption>Scene 02: Exploring protected grow bags and controlled pH/EC hydroponic systems.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-soilless-trial-monsoon-story-scene-03.webp</image:loc>
+      <image:title>Story Scene 3: Monsoon Drainage and Nutrient Learning in Trials</image:title>
+      <image:caption>Scene 03: Early moisture, drainage, and salt-management challenges during trials.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/black-turmeric-curcuma-caesia-discovery-story-scene-04.webp</image:loc>
+      <image:title>Story Scene 4: Discovering Slate-Indigo Black Turmeric Rhizome</image:title>
+      <image:caption>Scene 04: Comparing rare blue-interior black turmeric alongside ordinary golden turmeric.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-spices-farm-to-table-story-scene-05.webp</image:loc>
+      <image:title>Story Scene 5: Family Table of Turmeric, Spices and Herbal Tea</image:title>
+      <image:caption>Scene 05: Bridging agricultural research with everyday Kerala spice craft.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-infusion-kerala-veranda-story-scene-06.webp</image:loc>
+      <image:title>Story Scene 6: Golden Sunset Veranda overlooking Kerala Spice Hills</image:title>
+      <image:caption>Scene 06: Bringing traditional Kerala ingredients into tomorrow's kitchens.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>Golden Turmeric Powder and Fresh Curcuma longa Rhizomes</image:title>
+      <image:caption>Small-batch cured golden turmeric powder (Curcuma longa L.).</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/black-turmeric-kh2-powder-rhizome.webp</image:loc>
+      <image:title>Black Turmeric KH-2 Powder and Sliced Curcuma caesia Rhizome</image:title>
+      <image:caption>Black turmeric (Curcuma caesia Roxb.) displaying its distinctive indigo-slate cross-section.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-farming/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/kerala-whole-spices-traditional-bowls.webp</image:loc>
+      <image:title>Traditional Kerala Whole Spices in Wooden Bowls</image:title>
+      <image:caption>Whole spices gathered across traditional Kerala growing belts.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/black-turmeric-farming/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/black-turmeric-curcuma-caesia-discovery-story-scene-04.webp</image:loc>
+      <image:title>Black Turmeric Curcuma caesia Discovery Illustration</image:title>
+      <image:caption>Comparing rare blue-interior black turmeric alongside ordinary golden turmeric.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-varieties/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>Turmeric Varieties Reference</image:title>
+    </image:image>
+  </url>
+  <url><loc>https://prakritispices.in/cultivation-methods/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-hydroponic-farming/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-grow-bag-hydroponic-polyhouse-story-scene-02.webp</image:loc>
+      <image:title>Hydroponic Benches and Turmeric Grow Bags in Polyhouse</image:title>
+      <image:caption>Protected grow bags and controlled pH/EC hydroponic turmeric trials.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-grow-bag-farming/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-soilless-trial-monsoon-story-scene-03.webp</image:loc>
+      <image:title>Monsoon Drainage and Nutrient Learning in Grow-Bag Trials</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-processing/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-granite-mortar-kerala-heritage-banner.webp</image:loc>
+      <image:title>Turmeric Processing Heritage and Grinding</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-processing-machinery/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-black-turmeric-kerala-spices-brass-mortar.webp</image:loc>
+      <image:title>Golden Turmeric, Black Turmeric and Kerala Spices</image:title>
+    </image:image>
+  </url>
+  <url><loc>https://prakritispices.in/turmeric-market-analysis/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prakritispices.in/turmeric-farming-profitability/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url>
+    <loc>https://prakritispices.in/research/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-black-turmeric-kerala-spices-brass-mortar.webp</image:loc>
+      <image:title>Golden Turmeric, Black Turmeric and Kerala Spices in Brass Mortar</image:title>
+      <image:caption>Normal Curcuma longa alongside indigo-interior Curcuma caesia and whole Kerala spices.</image:caption>
+    </image:image>
+  </url>
+  <url><loc>https://prakritispices.in/research-and-references/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/research-methodology/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/about/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <!-- Product Pages with Image SEO -->
+  <url>
+    <loc>https://prakritispices.in/products/turmeric-powder/</loc>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>Golden Turmeric Powder and Fresh Curcuma longa Rhizomes</image:title>
+      <image:caption>Small-batch cured golden turmeric powder (Curcuma longa L.).</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/black-turmeric-kh2/</loc>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/black-turmeric-kh2-powder-rhizome.webp</image:loc>
+      <image:title>Black Turmeric KH-2 Powder and Sliced Curcuma caesia Rhizome</image:title>
+      <image:caption>Black turmeric (Curcuma caesia Roxb.) displaying its distinctive indigo-slate cross-section.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/turmeric-malabar-tea/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/golden-turmeric-herbal-infusion-product.webp</image:loc>
+      <image:title>Golden Turmeric Herbal Infusion Reference</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/malabar-black-pepper/</loc>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/malabar-black-pepper-kerala-spices-product.webp</image:loc>
+      <image:title>Malabar Black Peppercorns with Cardamom and Cinnamon</image:title>
+      <image:caption>Whole sun-dried Malabar black pepper paired with traditional Kerala aromatics.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/essential-oil/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-essential-oil-product.webp</image:loc>
+      <image:title>Turmeric Essential Oil in Amber Apothecary Bottle</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/select-finger-turmeric/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>Select Finger Turmeric Powder and Whole Rhizomes</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/dried-black-turmeric-slices/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/black-turmeric-kh2-powder-rhizome.webp</image:loc>
+      <image:title>Dried Black Turmeric Slices and Powder</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/signature-kerala-masala/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-black-turmeric-kerala-spices-brass-mortar.webp</image:loc>
+      <image:title>Golden Turmeric, Black Turmeric and Kerala Spices in Brass Mortar</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/golden-turmeric-infusion/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/golden-turmeric-herbal-infusion-product.webp</image:loc>
+      <image:title>Golden Turmeric Herbal Infusion in Fluted Glass Cup</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/black-turmeric-spice-cup/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/black-turmeric-spice-tea-infusion.webp</image:loc>
+      <image:title>Warm Spice Tea Infusion with Turmeric Slices and Cardamom</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/black-turmeric-essence/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-essential-oil-product.webp</image:loc>
+      <image:title>Black Turmeric Botanical Essence Bottle</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/classic-triphala-blend/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/classic-triphala-blend-product.webp</image:loc>
+      <image:title>Classic Triphala Three-Fruit Powder Blend</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/products/golden-pantry-blend/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>Golden Pantry Turmeric Spice Blend</image:title>
+    </image:image>
+  </url>
+  <!-- Variety Pages with Image SEO -->
+  <url>
+    <loc>https://prakritispices.in/turmeric-varieties/iisr-prathibha/</loc>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>IISR Prathibha Turmeric Variety Reference</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-varieties/iisr-prabha/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>IISR Prabha Turmeric Variety Reference</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-varieties/iisr-pragati/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>IISR Pragati Turmeric Variety Reference</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-varieties/lakadong-turmeric/</loc>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>Lakadong Turmeric Variety Reference</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-varieties/alleppey-supreme/</loc>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>Alleppey Supreme Turmeric Variety Reference</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-varieties/salem-turmeric/</loc>
+    <changefreq>monthly</changefreq><priority>0.7</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/turmeric-powder-product.webp</image:loc>
+      <image:title>Salem Turmeric Variety Reference</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://prakritispices.in/turmeric-varieties/black-turmeric-kh2/</loc>
+    <changefreq>monthly</changefreq><priority>0.8</priority>
+    <image:image>
+      <image:loc>https://prakritispices.in/src/assets/images/black-turmeric-kh2-powder-rhizome.webp</image:loc>
+      <image:title>Black Turmeric KH-2 (Curcuma caesia) Variety Reference</image:title>
+    </image:image>
+  </url>
+  <!-- Machinery Pages -->
+  <url><loc>https://prakritispices.in/machinery/turmeric-washing-machine/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/machinery/turmeric-slicing-machine/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/machinery/turmeric-tray-dryer/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/machinery/solar-turmeric-dryer/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/machinery/turmeric-pulverizer/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/machinery/turmeric-sieving-machine/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/machinery/turmeric-packaging-machine/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/machinery/digital-weighing-machine/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://prakritispices.in/machinery/agricultural-moisture-meter/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <!-- Agricultural Inputs -->
+  <url><loc>https://prakritispices.in/agricultural-inputs/cocopeat/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/agricultural-inputs/perlite/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/agricultural-inputs/turmeric-grow-bags/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/agricultural-inputs/drip-irrigation-system/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://prakritispices.in/agricultural-inputs/turmeric-seed-rhizomes/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>
