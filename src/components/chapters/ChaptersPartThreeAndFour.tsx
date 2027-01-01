@@ -14,6 +14,7 @@ import {
   DryOutputChart,
   ProcessingCapacityChart,
   BreakEvenParityChart,
+  SoilVsSoillessEvidenceChart,
 } from '../ScientificCharts';
 
 const getMeta = (num: number) => CHAPTER_INDEX[num - 1];
@@ -36,14 +37,14 @@ export const ChaptersPartThreeAndFour: React.FC = () => {
         />
 
         <ResearchTable
-          caption="Table 10.1 — Published research benchmarks and calculated dry output"
+          caption="Table 10.1 — Corrected conventional soil benchmarks (Version 6.0, acre-based)"
           headers={[
-            { label: 'Benchmark crop' },
+            { label: 'Benchmark crop / Tier' },
             { label: 'Fresh (t/ha)', align: 'right' },
+            { label: 'Fresh (t/acre)', align: 'right' },
             { label: 'Dry recovery (%)', align: 'right' },
-            { label: 'Dry (t/ha)', align: 'right' },
-            { label: 'Fresh (kg/acre)', align: 'right' },
-            { label: 'Dry (kg/acre)', align: 'right' },
+            { label: 'Dry (t/acre)', align: 'right' },
+            { label: 'Vs. normal (dry)', align: 'right' },
           ]}
           rows={[
             [
@@ -51,23 +52,35 @@ export const ChaptersPartThreeAndFour: React.FC = () => {
                 {REPORT_DATA.ch10YieldAndDryRecovery.normalPrathibha.label}
               </span>,
               REPORT_DATA.ch10YieldAndDryRecovery.normalPrathibha.freshTPerHa.toFixed(2),
+              REPORT_DATA.ch10YieldAndDryRecovery.normalPrathibha.freshTPerAcre.toFixed(2),
               `${REPORT_DATA.ch10YieldAndDryRecovery.normalPrathibha.dryRecoveryPercent.toFixed(2)}%`,
-              REPORT_DATA.ch10YieldAndDryRecovery.normalPrathibha.calculatedDryTPerHa.toFixed(4),
-              REPORT_DATA.ch10YieldAndDryRecovery.normalPrathibha.calculatedFreshKgPerAcre.toLocaleString(),
-              REPORT_DATA.ch10YieldAndDryRecovery.normalPrathibha.calculatedDryKgPerAcre.toLocaleString(),
+              REPORT_DATA.ch10YieldAndDryRecovery.normalPrathibha.calculatedDryTPerAcre.toFixed(2),
+              '100.00%',
             ],
             [
               <span className="font-semibold text-[#795A3A]">
-                {REPORT_DATA.ch10YieldAndDryRecovery.blackKh2.label}
+                {REPORT_DATA.ch10YieldAndDryRecovery.blackKh2Genotype.label}
               </span>,
-              REPORT_DATA.ch10YieldAndDryRecovery.blackKh2.freshTPerHa.toFixed(2),
-              `${REPORT_DATA.ch10YieldAndDryRecovery.blackKh2.dryRecoveryPercent.toFixed(2)}%`,
-              REPORT_DATA.ch10YieldAndDryRecovery.blackKh2.calculatedDryTPerHa.toFixed(5),
-              REPORT_DATA.ch10YieldAndDryRecovery.blackKh2.calculatedFreshKgPerAcre.toLocaleString(),
-              REPORT_DATA.ch10YieldAndDryRecovery.blackKh2.calculatedDryKgPerAcre.toLocaleString(),
+              REPORT_DATA.ch10YieldAndDryRecovery.blackKh2Genotype.freshTPerHa.toFixed(2),
+              REPORT_DATA.ch10YieldAndDryRecovery.blackKh2Genotype.freshTPerAcre.toFixed(2),
+              `${REPORT_DATA.ch10YieldAndDryRecovery.blackKh2Genotype.dryRecoveryPercent.toFixed(2)}%`,
+              REPORT_DATA.ch10YieldAndDryRecovery.blackKh2Genotype.calculatedDryTPerAcre.toFixed(2),
+              <span className="font-semibold text-[#795A3A]">
+                {REPORT_DATA.ch10YieldAndDryRecovery.comparison.blackDryAsPercentOfNormal.toFixed(2)}%
+              </span>,
+            ],
+            [
+              <span className="text-[#6F6D64] italic">
+                {REPORT_DATA.ch10YieldAndDryRecovery.blackMultilocationMean.label}
+              </span>,
+              <span className="text-[#6F6D64]">{REPORT_DATA.ch10YieldAndDryRecovery.blackMultilocationMean.freshTPerHa.toFixed(2)}</span>,
+              <span className="text-[#6F6D64]">{REPORT_DATA.ch10YieldAndDryRecovery.blackMultilocationMean.freshTPerAcre.toFixed(2)}</span>,
+              <span className="text-[#6F6D64]">{REPORT_DATA.ch10YieldAndDryRecovery.blackMultilocationMean.dryRecoveryPercent.toFixed(2)}%</span>,
+              <span className="text-[#6F6D64]">{REPORT_DATA.ch10YieldAndDryRecovery.blackMultilocationMean.calculatedDryTPerAcre.toFixed(2)}</span>,
+              <span className="text-[#6F6D64]">Audit ref. only</span>,
             ],
           ]}
-          footnote="All values retained verbatim from Master Report v5.1 JSON. Note: Exact metric conversion using 0.404686 ha/acre yields 15,831 kg/acre (normal) and 8,033 kg/acre (black KH-2) — a rounding difference of ~0.03% flagged here for audit transparency."
+          footnote="All values retained verbatim from Master Report v6.0 JSON (1 acre = 0.404686 ha). Multilocation trial mean (8.03 t/acre fresh, 1.64 t/acre dry) is kept separate and must NOT be labelled as KH-2 genotype-specific."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 my-8 border-t border-[#DCD8CD] pt-6">
@@ -301,8 +314,41 @@ export const ChaptersPartThreeAndFour: React.FC = () => {
       <section id={getMeta(15).id} className="print-chapter-break py-14 sm:py-16 border-b border-[#DCD8CD]">
         <ChapterHeader
           meta={getMeta(15)}
-          summary="Standard accounting formulas and cost-inclusion rules governing the study. Monetary calculations remain unpopulated until verified Kerala farm costs and written buyer quotations are recorded."
+          summary="Includes official Kerala DES 2023–24 conventional soil survey cost benchmarks (published 25 February 2026) alongside standard accounting formulas. Complete soilless budgets remain unpopulated until verified Kerala quotes are recorded."
         />
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 my-8 pb-8 border-b border-[#DCD8CD]">
+          <KeyFigure
+            label="All-Kerala Cost A"
+            value={`₹${REPORT_DATA.ch15FinancialAnalysis.keralaDesCostReference.allKeralaAverage.costA.toLocaleString('en-IN')}`}
+            unit="/ acre"
+            detail="DES 2023–24 soil survey"
+          />
+          <KeyFigure
+            label="All-Kerala Cost B"
+            value={`₹${REPORT_DATA.ch15FinancialAnalysis.keralaDesCostReference.allKeralaAverage.costB.toLocaleString('en-IN')}`}
+            unit="/ acre"
+            detail="DES 2023–24 soil survey"
+          />
+          <KeyFigure
+            label="All-Kerala Cost C"
+            value={`₹${REPORT_DATA.ch15FinancialAnalysis.keralaDesCostReference.allKeralaAverage.costC.toLocaleString('en-IN')}`}
+            unit="/ acre"
+            accent="earth"
+            detail="DES 2023–24 soil survey"
+          />
+          <KeyFigure
+            label="Kannur Cost A"
+            value={`₹${REPORT_DATA.ch15FinancialAnalysis.keralaDesCostReference.kannur.costA.toLocaleString('en-IN')}`}
+            unit="/ acre"
+            accent="forest"
+            detail="District benchmark"
+          />
+        </div>
+
+        <EditorialNote label="Kerala DES Survey Scope Warning" tone="caution">
+          {REPORT_DATA.ch15FinancialAnalysis.keralaDesCostReference.warning} Source: {REPORT_DATA.ch15FinancialAnalysis.keralaDesCostReference.source} (published {REPORT_DATA.ch15FinancialAnalysis.keralaDesCostReference.publishedDate}).
+        </EditorialNote>
 
         <ResearchTable
           caption="Table 15.1 — Core profitability & return formulas (INR / acre basis)"
@@ -314,7 +360,7 @@ export const ChaptersPartThreeAndFour: React.FC = () => {
             <span className="font-medium text-[#173324]">{f.metric}</span>,
             <span className="font-numeric text-[13px]">{f.formula}</span>,
           ])}
-          footnote="Status: Commercial calculation pending verified cost and selling-price data."
+          footnote="Status: Commercial profitability and ROI calculations pending verified quotes, realized selling prices, and complete soilless capital budgets."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-8">
@@ -473,86 +519,83 @@ export const ChaptersPartThreeAndFour: React.FC = () => {
               Complete Normal vs. Black Turmeric Comparison
             </h2>
             <p className="mt-4 text-[17px] leading-[1.65] text-[#32342E] reading-measure">
-              Comparing established <strong>{ch18.comparisonBasis.normalVariety}</strong> (<em>Curcuma longa</em>) against the multilocation trial benchmark for registered <strong>{ch18.comparisonBasis.blackVariety}</strong> (<em>Curcuma caesia Roxb.</em>) on a standardised 1-acre basis.
+              Comparing established <strong>{ch18.comparisonBasis.normalVariety}</strong> (<em>Curcuma longa</em>) against the <strong>corrected v6.0 genotype-specific</strong> benchmark for <strong>{ch18.comparisonBasis.blackVariety}</strong> (<em>Curcuma caesia Roxb.</em>) on a standardised 1-acre basis — keeping unverified soilless scenarios strictly separate.
             </p>
           </div>
 
-          {/* Core Numerical Comparison Table */}
           <ResearchTable
-            caption="Table 18.1 — Primary 1-acre research benchmark comparison"
+            caption="Table 18.1 — Primary 1-acre corrected soil research benchmark comparison (Version 6.0)"
             headers={[
               { label: 'Parameter' },
-              { label: 'Normal turmeric', align: 'right' },
-              { label: 'Black turmeric KH-2', align: 'right' },
-              { label: 'Difference / Ratio', align: 'right' },
+              { label: 'Normal (Prathibha)', align: 'right' },
+              { label: 'Black KH-2 (genotype)', align: 'right' },
+              { label: 'Ratio / Gap', align: 'right' },
             ]}
             rows={[
               [
-                <span className="font-semibold text-[#173324]">Fresh yield (kg/acre)</span>,
-                ch18.freshYield.normalKgPerAcre.toLocaleString(),
-                ch18.freshYield.blackKgPerAcre.toLocaleString(),
-                <span className="text-[#795A3A]">−7,795 kg (−49.25%)</span>,
+                <span className="font-semibold text-[#173324]">Fresh yield (t/acre)</span>,
+                ch18.freshYield.normalTPerAcre.toFixed(2),
+                ch18.freshYield.blackTPerAcre.toFixed(2),
+                <span className="text-[#795A3A]">67.05% of normal (−5.22 t)</span>,
               ],
               [
                 <span className="font-semibold text-[#173324]">Dry recovery (%)</span>,
                 `${ch18.dryRecovery.normalPercent.toFixed(2)}%`,
                 `${ch18.dryRecovery.blackPercent.toFixed(2)}%`,
-                <span className="text-[#244332]">+1.92 pp (+10.38% rel.)</span>,
+                <span className="text-[#244332]">+7.42 pp advantage</span>,
               ],
               [
-                <span className="font-semibold text-[#173324]">Dry output (kg/acre)</span>,
-                ch18.dryOutput.normalKgPerAcre.toLocaleString(),
-                ch18.dryOutput.blackKgPerAcre.toLocaleString(),
-                <span className="text-[#795A3A]">−1,288 kg (−43.99%)</span>,
+                <span className="font-semibold text-[#173324]">Calculated dry output (t/acre)</span>,
+                ch18.dryOutput.normalTPerAcre.toFixed(2),
+                ch18.dryOutput.blackTPerAcre.toFixed(2),
+                <span className="text-[#244332]">93.87% of normal (−0.18 t)</span>,
               ],
             ]}
-            footnote="Research benchmarks derived from published variety/trial figures. Actual farm outputs in Kerala depend on local trial conditions, disease incidence, moisture specification, and saleable grading."
+            footnote="Corrected v6.0 soil research benchmarks (1 acre = 0.404686 ha). Multilocation trial mean (8.03 t/acre fresh, 1.64 t/acre dry) is excluded from this genotype row to prevent mislabelling."
           />
 
-          {/* Three Headline Calculated Comparisons */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-10">
             <KeyFigure
-              label="Black fresh yield vs. normal benchmark"
+              label="KH-2 fresh yield vs. normal"
               value={`${ch18.freshYield.blackAsPercentOfNormal.toFixed(2)}%`}
               accent="earth"
-              detail="Black turmeric yields just over half of normal turmeric’s fresh benchmark per acre (−49.25%)."
+              detail="10.61 t/acre vs 15.83 t/acre (soil benchmark)."
             />
             <KeyFigure
-              label="Black dry recovery advantage"
+              label="KH-2 dry recovery advantage"
               value={`+${ch18.dryRecovery.differencePercentagePoints.toFixed(2)} pp`}
               accent="forest"
-              detail="Higher by 1.92 percentage points (20.42% vs. 18.50%), or +10.38% relative recovery."
+              detail="25.92% vs 18.50% (+40.11% relative recovery advantage)."
             />
             <KeyFigure
-              label="Black dry output vs. normal benchmark"
+              label="KH-2 dry output vs. normal"
               value={`${ch18.dryOutput.blackAsPercentOfNormal.toFixed(2)}%`}
-              accent="earth"
-              detail="Even with higher recovery, dry output remains 43.99% below normal turmeric’s benchmark."
+              accent="forest"
+              detail="2.75 t/acre vs 2.93 t/acre — nearly at dry-volume parity."
             />
           </div>
 
-          {/* Why higher dry recovery does not equal higher profit */}
           <div className="border-t border-b border-[#DCD8CD] py-6 my-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6">
-              <p className="font-numeric text-[11px] tracking-wider text-[#795A3A] mb-2">
-                Analytical Takeaway · Yield vs. Recovery
+              <p className="font-numeric text-[11px] tracking-wider text-[#244332] mb-2">
+                Analytical Takeaway · Version 6.0 Revision Impact
               </p>
               <h3 className="font-editorial text-[1.45rem] leading-[1.3] text-[#173324] mb-3">
-                Why higher dry recovery does not automatically mean higher dry output or profit
+                Why the KH-2 genotype correction narrows the price gap from 1.785× to 1.065×
               </h3>
               <p className="text-[15.5px] leading-[1.68] text-[#32342E]">
-                Dry recovery is a ratio, not a volume. Although black turmeric converts a slightly larger fraction of fresh weight into dry rhizome (20.42% vs. 18.50%), its starting fresh benchmark is 49.25% lower. The net result is <strong>1,640 kg/acre</strong> dry output compared with <strong>2,928 kg/acre</strong> for normal turmeric. Profitability further depends on cultivation costs, authentication expenses, saleable grade share, and verified buyer price.
+                Version 5.1 erroneously compared normal turmeric against the multilocation trial mean (1.64 t/acre dry). Using the true <strong>Jor Lab KH-2 genotype-specific</strong> output (<strong>2.75 t/acre</strong> dry from 10.61 t/acre × 25.92%), dry output sits within 6.13% of normal turmeric (<strong>2.93 t/acre</strong>). However, cost differences, authentication, buyer specs, and saleable grade still determine real profit.
               </p>
             </div>
             <div className="lg:col-span-6 border border-[#244332]/25 bg-[#F8F7F1] p-6 print-surface">
               <p className="font-numeric text-[11px] tracking-wider text-[#244332] mb-2">
-                Black Turmeric Break-Even Price Relationship
+                Corrected Break-Even Dry Price Relationship
               </p>
               <p className="font-numeric text-[1.15rem] sm:text-[1.3rem] font-medium text-[#173324] leading-[1.4]">
                 {ch18.breakEvenFormula}
               </p>
               <p className="mt-2 font-numeric text-[13px] text-[#795A3A]">
-                ≡ Normal realized price × 1.7854 (+78.54% higher realized price per dry kg)
+                ≡ Normal realized dry price × 1.065 (+6.55% higher realized price per dry kg)
               </p>
               <p className="mt-4 pt-3 border-t border-[#DCD8CD] text-[13.5px] leading-[1.55] text-[#5B5B53]">
                 {ch18.breakEvenInterpretation}
@@ -560,11 +603,42 @@ export const ChaptersPartThreeAndFour: React.FC = () => {
             </div>
           </div>
 
-          {/* All 4 Scientific Comparison Charts */}
+          <ResearchTable
+            caption="Table 18.1b — Soilless yield scenarios (UNVERIFIED HYPOTHETICAL CLAIMS — NOT FORECASTS)"
+            headers={[
+              { label: 'Scenario tier' },
+              { label: 'Normal (C. longa)', align: 'right' },
+              { label: 'Black KH-2 (proportional*)', align: 'right' },
+              { label: 'Evidence classification' },
+            ]}
+            rows={[
+              [
+                'Reference claim — fresh (t/acre)',
+                `${ch18.soillessYieldScenarios.normalReferenceClaimTPerAcre} t/acre`,
+                `${ch18.soillessYieldScenarios.blackIllustrativeFreshTPerAcre} t/acre`,
+                <span className="text-[#9E4B45] font-medium">Unverified hypothetical</span>,
+              ],
+              [
+                'Implied dry output (at 18.5% / 25.92%)',
+                `${ch18.soillessYieldScenarios.normalReferenceDryTPerAcre} t/acre`,
+                `${ch18.soillessYieldScenarios.blackIllustrativeDryTPerAcre} t/acre`,
+                <span className="text-[#795A3A]">Calculated on claim</span>,
+              ],
+              [
+                'High-yield claim range — fresh (t/acre)',
+                `${ch18.soillessYieldScenarios.highYieldClaimRangeNormalTPerAcre[0]}–${ch18.soillessYieldScenarios.highYieldClaimRangeNormalTPerAcre[1]} t/acre`,
+                `${ch18.soillessYieldScenarios.highYieldClaimRangeBlackProportionalTPerAcre[0]}–${ch18.soillessYieldScenarios.highYieldClaimRangeBlackProportionalTPerAcre[1]} t/acre`,
+                <span className="text-[#9E4B45] font-medium">Unverified hypothetical</span>,
+              ],
+            ]}
+            footnote={`*Black proportional formula: ${ch18.soillessYieldScenarios.blackIllustrativeFormula}. ${ch18.soillessYieldScenarios.warning}`}
+          />
+
           <FreshYieldChart />
           <DryRecoveryChart />
           <DryOutputChart />
           <BreakEvenParityChart />
+          <SoilVsSoillessEvidenceChart />
 
           {/* Comprehensive Matrix Across All Chapter 18 Dimensions */}
           <ResearchTable

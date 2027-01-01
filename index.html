@@ -8,7 +8,33 @@
       name="description"
       content="Explore turmeric cultivation, black turmeric KH-2, farming methods, processing, varieties, market research and commercial feasibility in Kerala, India."
     />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="ai-content-declaration" content="public-indexing-allowed" />
+    <link rel="alternate" type="text/plain" title="LLM Directory (llms.txt)" href="/llms.txt" />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Full Knowledge Digest (llms-full.txt)"
+      href="/llms-full.txt"
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      title="Public Product Catalog & Prices (INR)"
+      href="/api/public/catalog.json"
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      title="Turmeric Research Report v6.0 Dataset"
+      href="/api/public/research.json"
+    />
+    <link
+      rel="alternate"
+      type="application/json"
+      title="Public Image Catalog"
+      href="/api/public/images.json"
+    />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="PRAKRITI SPICES" />
@@ -44,6 +70,55 @@
       name="twitter:image:alt"
       content="Sunlit Kerala tiled veranda featuring an antique brass uruli of golden turmeric roots and a steaming carved wooden bowl of herbal infusion"
     />
+    <script id="prakriti-seo-jsonld" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "PRAKRITI SPICES",
+            "url": "https://prakritispices.in/",
+            "logo": "https://prakritispices.in/og-hero.jpg",
+            "description": "Kerala botanical house and agricultural research publication covering turmeric, authenticated black turmeric KH-2, processing, and natural culinary spices.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "Kerala",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "name": "PRAKRITI SPICES",
+            "url": "https://prakritispices.in/",
+            "inLanguage": "en-IN"
+          },
+          {
+            "@type": "Dataset",
+            "name": "Turmeric Soil vs. Soilless Feasibility Study (Version 6.0)",
+            "description": "Complete soil versus soilless cultivation comparison, corrected Jor Lab KH-2 genotype-specific research data, Kerala DES 2023-24 cost benchmarks, and standardized acre-based reporting for Kerala, India.",
+            "url": "https://prakritispices.in/research/",
+            "version": "6.0",
+            "dateModified": "2026-12-31",
+            "spatialCoverage": {
+              "@type": "Place",
+              "name": "Kerala, India"
+            },
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://prakritispices.in/api/public/research.json"
+              },
+              {
+                "@type": "DataDownload",
+                "encodingFormat": "text/plain",
+                "contentUrl": "https://prakritispices.in/llms-full.txt"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

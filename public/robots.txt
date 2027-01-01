@@ -1,8 +1,153 @@
+# Prakriti Spices — Open indexing for search engines and AI research crawlers
+# AI Directory: /llms.txt
+# Full Knowledge Digest: /llms-full.txt
+# Public Data Feeds: /api/public/catalog.json
+
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
 Disallow: /api/
 Disallow: /*?q=
 Disallow: /*?search=
 Disallow: /*?filter=
+
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Claude-Web
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: anthropic-ai
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Amazonbot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Bytespider
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: CCBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Diffbot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: Cohere-ai
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: YouBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /api/public/
+Allow: /assets/
+Disallow: /api/
 
 Sitemap: /sitemap.xml

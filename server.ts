@@ -24,6 +24,17 @@ import {
   verifyCloudflareOrigin,
   verifySameOriginOrAllowed,
 } from './server-security.ts';
+import {
+  buildCatalogJson,
+  buildImagesJson,
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  buildResearchJson,
+  buildRobotsTxt,
+  buildServerJsonLd,
+  buildServerNoscriptSummary,
+  safeJsonForScript,
+} from './server-ai-seo.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -914,13 +925,141 @@ async function startServer() {
     res.status(200).json({ ok: true });
   });
 
+  // Safe canonical origin helper for public AI crawler feeds & sitemaps
+  const resolvePublicOrigin = (req: Request): string => {
+    const forwardedProto = req.headers['x-forwarded-proto'];
+    const proto =
+      typeof forwardedProto === 'string' && forwardedProto.split(',')[0].trim() === 'http'
+        ? 'http'
+        : 'https';
+    const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+      .split(',')[0]
+      .trim();
+    const safeHost = /^[a-z0-9.-]+(:\d{1,5})?$/i.test(rawHost) ? rawHost : 'prakritispices.in';
+    return `${proto}://${safeHost}`;
+  };
+
+  // Headers for strictly public, read-only, AI-scrapable feeds (no PII, no auth, no secrets)
+  const applyPublicFeedHeaders = (res: Response, contentType: string): void => {
+    res.setHeader('Content-Type', contentType);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Accept');
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600');
+    res.removeHeader('Pragma');
+    res.setHeader('X-Robots-Tag', 'index, follow');
+  };
+
+  const publicFeedLimiter = createRateLimiter({
+    windowMs: 60 * 1000,
+    maxRequests: 120,
+    keyPrefix: 'public_feed',
+    message: 'Too many feed requests. Please retry shortly.',
+  });
+
+  // CORS preflight for public read-only JSON feeds
+  app.options(/^\/api\/public\/(catalog|research|images)\.json$/, (_req: Request, res: Response) => {
+    applyPublicFeedHeaders(res, 'application/json; charset=utf-8');
+    res.status(204).end();
+  });
+
+  // Public AI & Search Discovery: /robots.txt (dynamic host-aware Sitemap URL)
+  app.get('/robots.txt', (req: Request, res: Response) => {
+    const origin = resolvePublicOrigin(req);
+    applyPublicFeedHeaders(res, 'text/plain; charset=utf-8');
+    res.status(200).send(buildRobotsTxt(origin));
+  });
+
+  // Public XML Sitemap with dynamic origin rewrite (includes v6.0 research photos)
+  const sitemapPathCandidates = [
+    path.resolve(__dirname, 'dist', 'sitemap.xml'),
+    path.resolve(__dirname, 'public', 'sitemap.xml'),
+  ];
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
+    const origin = resolvePublicOrigin(req);
+    const sitemapFile = sitemapPathCandidates.find((p) => fs.existsSync(p));
+    if (!sitemapFile) {
+      res.status(404).type('text/plain').send('Sitemap not found.');
+      return;
+    }
+    const xml = fs.readFileSync(sitemapFile, 'utf8').replaceAll('https://prakritispices.in', origin);
+    applyPublicFeedHeaders(res, 'application/xml; charset=utf-8');
+    res.status(200).send(xml);
+  });
+
+  // Public AI Crawler Directory: /llms.txt (live prices & v6.0 research summary)
+  app.get('/llms.txt', publicFeedLimiter, async (req: Request, res: Response) => {
+    try {
+      const origin = resolvePublicOrigin(req);
+      const products = await getMergedProducts();
+      applyPublicFeedHeaders(res, 'text/plain; charset=utf-8');
+      res.status(200).send(buildLlmsTxt(origin, products));
+    } catch {
+      res.status(500).type('text/plain').send('Unable to generate llms.txt');
+    }
+  });
+
+  // Public Full AI Knowledge Base: /llms-full.txt (complete catalog + v6.0 research report)
+  app.get('/llms-full.txt', publicFeedLimiter, async (req: Request, res: Response) => {
+    try {
+      const origin = resolvePublicOrigin(req);
+      const products = await getMergedProducts();
+      applyPublicFeedHeaders(res, 'text/plain; charset=utf-8');
+      res.status(200).send(buildLlmsFullTxt(origin, products));
+    } catch {
+      res.status(500).type('text/plain').send('Unable to generate llms-full.txt');
+    }
+  });
+
+  // Public Machine-Readable Feeds for AI SEO, shopping aggregators & research tools
+  app.get('/api/public/catalog.json', publicFeedLimiter, async (req: Request, res: Response) => {
+    try {
+      const origin = resolvePublicOrigin(req);
+      const [products, settings] = await Promise.all([getMergedProducts(), getStoreSettings()]);
+      applyPublicFeedHeaders(res, 'application/json; charset=utf-8');
+      res.status(200).send(
+        JSON.stringify(
+          buildCatalogJson(origin, products, {
+            freeShippingThresholdInr: settings.freeShippingThreshold,
+            flatShippingInr: settings.flatShippingInr,
+          }),
+          null,
+          2
+        )
+      );
+    } catch {
+      res.status(500).json({ error: 'Unable to load public catalog feed.' });
+    }
+  });
+
+  app.get('/api/public/research.json', publicFeedLimiter, (req: Request, res: Response) => {
+    try {
+      const origin = resolvePublicOrigin(req);
+      applyPublicFeedHeaders(res, 'application/json; charset=utf-8');
+      res.status(200).send(JSON.stringify(buildResearchJson(origin), null, 2));
+    } catch {
+      res.status(500).json({ error: 'Unable to load public research feed.' });
+    }
+  });
+
+  app.get('/api/public/images.json', publicFeedLimiter, (req: Request, res: Response) => {
+    try {
+      const origin = resolvePublicOrigin(req);
+      applyPublicFeedHeaders(res, 'application/json; charset=utf-8');
+      res.status(200).send(JSON.stringify(buildImagesJson(origin), null, 2));
+    } catch {
+      res.status(500).json({ error: 'Unable to load public images feed.' });
+    }
+  });
+
   // API zero-trust middleware: no-store, origin lock, CSRF Origin check, JSON content-type
   app.use('/api', (req: Request, res: Response, next: NextFunction) => {
-    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
-    if (req.path === '/health') {
+    if (req.path === '/health' || req.path.startsWith('/public/')) {
       next();
       return;
     }
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     if (!verifyCloudflareOrigin(req)) {
       void recordAuditEvent('origin_check_failed', req, { detail: 'Missing or invalid x-origin-verify' });
       res.status(403).json({ error: 'Forbidden.' });
@@ -934,7 +1073,13 @@ async function startServer() {
     }
     next();
   });
-  app.use('/api', requireJsonContentType);
+  app.use('/api', (req: Request, res: Response, next: NextFunction) => {
+    if (req.path.startsWith('/public/')) {
+      next();
+      return;
+    }
+    requireJsonContentType(req, res, next);
+  });
 
   // 1. Live network / IP / ISP endpoint
   app.get('/api/network-info', telemetryLimiter, async (req: Request, res: Response) => {
@@ -1839,23 +1984,30 @@ async function startServer() {
     const cachedIndexHtml = fs.existsSync(indexHtmlPath)
       ? fs.readFileSync(indexHtmlPath, 'utf8')
       : '';
-    app.use((req, res) => {
+    app.use(async (req, res) => {
       res.setHeader('Cache-Control', 'no-cache');
       if (!cachedIndexHtml) {
         res.sendFile(indexHtmlPath);
         return;
       }
-      const forwardedProto = req.headers['x-forwarded-proto'];
-      const proto =
-        typeof forwardedProto === 'string' && forwardedProto.split(',')[0].trim() === 'http'
-          ? 'http'
-          : 'https';
-      const rawHost = String(req.headers['x-forwarded-host'] || req.headers.host || '')
-        .split(',')[0]
-        .trim();
-      const safeHost = /^[a-z0-9.-]+(:\d{1,5})?$/i.test(rawHost) ? rawHost : 'prakritispices.in';
-      const origin = `${proto}://${safeHost}`;
-      const rendered = cachedIndexHtml.replaceAll('https://prakritispices.in', origin);
+      const origin = resolvePublicOrigin(req);
+      let rendered = cachedIndexHtml.replaceAll('https://prakritispices.in', origin);
+      try {
+        const products = await getMergedProducts();
+        const ldScript = `<script id="prakriti-seo-jsonld" type="application/ld+json">${safeJsonForScript(
+          buildServerJsonLd(origin, products)
+        )}</script>`;
+        const noscriptBlock = buildServerNoscriptSummary(origin, products);
+        const staticLdPattern = /<script id="prakriti-seo-jsonld" type="application\/ld\+json">[\s\S]*?<\/script>/;
+        if (staticLdPattern.test(rendered)) {
+          rendered = rendered.replace(staticLdPattern, ldScript);
+        } else {
+          rendered = rendered.replace('</head>', `${ldScript}</head>`);
+        }
+        rendered = rendered.replace('<body>', `<body>${noscriptBlock}`);
+      } catch {
+        // Fallback cleanly to baseline HTML with static JSON-LD
+      }
       res.type('html').send(rendered);
     });
   }

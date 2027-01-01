@@ -118,7 +118,7 @@ export const CultivationAndQuality: React.FC<CultivationAndQualityProps> = ({
           <div className="lg:col-span-7 px-4 py-5 sm:px-8 sm:py-7 flex flex-col justify-center gap-3.5">
             <div>
               <p className="font-numeric text-[10.5px] tracking-[0.15em] text-[#6E4F33] mb-1">
-                Open Agricultural Study · Version 5.1
+                Open Agricultural Study · Version 6.0
               </p>
               <h3 className="font-editorial text-[1.45rem] sm:text-[1.9rem] font-semibold leading-[1.15] text-[#263A1B] text-balance">
                 29-Chapter Turmeric &amp; Black Turmeric Feasibility Report

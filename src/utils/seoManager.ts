@@ -49,7 +49,11 @@ export function applyPageSeo(meta: PageSeoMeta): void {
 
   document.title = fullTitle;
   upsertMeta('name', 'description', meta.description);
-  upsertMeta('name', 'robots', meta.robots ?? 'index, follow');
+  upsertMeta(
+    'name',
+    'robots',
+    meta.robots ?? 'index, follow, max-image-preview:large, max-snippet:-1'
+  );
   upsertCanonical(canonicalUrl);
 
   upsertMeta('property', 'og:site_name', SITE_NAME);
@@ -94,7 +98,7 @@ export function applyPageSeo(meta: PageSeoMeta): void {
     }
   }
 
-  // Always include base Organization + WebSite schemas alongside page-specific & ImageObject schemas
+  // Always include base Organization, WebSite & Dataset schemas alongside page-specific & ImageObject schemas
   const baseGraph: Record<string, unknown>[] = [
     {
       '@type': 'Organization',
@@ -113,6 +117,29 @@ export function applyPageSeo(meta: PageSeoMeta): void {
       name: SITE_NAME,
       url: origin,
       inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'Dataset',
+      name: 'Turmeric Soil vs. Soilless Feasibility Study (Version 6.0)',
+      description:
+        'Complete soil versus soilless cultivation comparison, corrected Jor Lab KH-2 genotype-specific research data, Kerala DES 2023-24 cost benchmarks, and standardized acre-based reporting for Kerala, India.',
+      url: `${origin}/research/`,
+      version: '6.0',
+      dateModified: '2026-12-31',
+      creator: { '@type': 'Organization', name: SITE_NAME },
+      spatialCoverage: { '@type': 'Place', name: 'Kerala, India' },
+      distribution: [
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'application/json',
+          contentUrl: `${origin}/api/public/research.json`,
+        },
+        {
+          '@type': 'DataDownload',
+          encodingFormat: 'text/plain',
+          contentUrl: `${origin}/llms-full.txt`,
+        },
+      ],
     },
     ...imageSchemas,
     ...(meta.jsonLd ?? []),

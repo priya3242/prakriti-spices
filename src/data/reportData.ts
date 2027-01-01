@@ -54,9 +54,9 @@ export const CHAPTER_INDEX: ChapterMeta[] = [
     title: 'Black Turmeric KH-2 Research',
     shortTitle: 'KH-2 Research',
     part: REPORT_PARTS[0],
-    sourceKeys: ['04_BLACK_TURMERIC_KH2_RESEARCH'],
-    evidenceLabel: 'Published research · Genes 2022',
-    searchKeywords: 'jor lab kh-2 ingr 21159 csir neist jorhat genes 2022 135 accessions 19.85 20.42 essential oil 0.61',
+    sourceKeys: ['chapter_04_black_turmeric_KH2_research_correction'],
+    evidenceLabel: 'Published research · Genes 2022 (corrected)',
+    searchKeywords: 'jor lab kh-2 ingr 21159 csir neist jorhat genes 2022 10.61 25.92 2.75 0.80 26.23 multilocation mean 8.03 20.42 1.64',
   },
   {
     number: 5,
@@ -84,9 +84,9 @@ export const CHAPTER_INDEX: ChapterMeta[] = [
     title: 'Soilless and Substrate Cultivation',
     shortTitle: 'Soilless Cultivation',
     part: REPORT_PARTS[1],
-    sourceKeys: ['08_SOILLESS_AND_SUBSTRATE_CULTIVATION'],
-    evidenceLabel: 'Experimental formulation',
-    searchKeywords: 'cocopeat 70 perlite 30 substrate ph ec drainage salt accumulation protected cultivation',
+    sourceKeys: ['08_SOILLESS_AND_SUBSTRATE_CULTIVATION', 'chapter_07_soilless_substrate_research'],
+    evidenceLabel: 'Published 2025 study & experimental trial',
+    searchKeywords: 'cocopeat 75 perlite 25 70 30 antalya 2025 0.8267 0.1866 1.28 curcumin 0.5214 20234 16.73 10.55 extrapolation',
   },
   {
     number: 8,
@@ -104,9 +104,9 @@ export const CHAPTER_INDEX: ChapterMeta[] = [
     title: 'CV Hydro Case Study',
     shortTitle: 'CV Hydro Case Study',
     part: REPORT_PARTS[1],
-    sourceKeys: ['10_CV_HYDRO_CASE_STUDY'],
-    evidenceLabel: 'Private cultivation case study',
-    searchKeywords: 'cv hydro better india prakash 8.17 kg bag 5.91 curcumin 9 months salem turmeric',
+    sourceKeys: ['chapter_09_cv_hydro_case_study'],
+    evidenceLabel: 'Commercial reported (unverified average)',
+    searchKeywords: 'cv hydro better india prakash 8.17 kg bag 5.91 curcumin 9 months salem turmeric highest reported',
   },
   {
     number: 10,
@@ -114,9 +114,9 @@ export const CHAPTER_INDEX: ChapterMeta[] = [
     title: 'Yield and Dry Recovery',
     shortTitle: 'Yield & Recovery',
     part: REPORT_PARTS[2],
-    sourceKeys: ['11_YIELD_AND_DRY_RECOVERY'],
-    evidenceLabel: 'Published research & calculated data',
-    searchKeywords: '39.12 19.85 15826 8031 2928 1640 18.5 20.42 7.2372 4.05337 dry recovery formula saleable',
+    sourceKeys: ['chapter_10_corrected_conventional_soil_yield_comparison'],
+    evidenceLabel: 'Published research & calculated acre conversion',
+    searchKeywords: '39.12 26.23 15.83 10.61 2.93 2.75 18.5 25.92 67.05 93.87 tonnes per acre dry recovery formula',
   },
   {
     number: 11,
@@ -161,12 +161,12 @@ export const CHAPTER_INDEX: ChapterMeta[] = [
   {
     number: 15,
     id: 'ch-15-financial-analysis',
-    title: 'Financial Analysis',
+    title: 'Financial Analysis & Kerala Cost Reference',
     shortTitle: 'Financial Analysis',
     part: REPORT_PARTS[3],
-    sourceKeys: ['20_FINANCIAL_CALCULATIONS', '35_PROFITABILITY_AND_MARKETING_ANALYSIS (A, B, K)'],
-    evidenceLabel: 'Financial definitions & formulas',
-    searchKeywords: 'gross revenue profit net margin return on cost roi break-even payback period capex opex',
+    sourceKeys: ['chapter_15_kerala_cost_reference', '20_FINANCIAL_CALCULATIONS'],
+    evidenceLabel: 'Kerala DES 2023-24 benchmark & formulas',
+    searchKeywords: 'kerala des 64545 68740 483090 kannur 75029 cost a cost b cost c gross revenue profit roi break-even',
   },
   {
     number: 16,
@@ -191,12 +191,12 @@ export const CHAPTER_INDEX: ChapterMeta[] = [
   {
     number: 18,
     id: 'ch-18-complete-comparison',
-    title: 'Complete Normal vs Black Turmeric Comparison',
-    shortTitle: 'Normal vs Black',
+    title: 'Complete Soil vs Soilless & Normal vs Black Comparison',
+    shortTitle: 'Soil vs Soilless',
     part: REPORT_PARTS[3],
-    sourceKeys: ['36_NORMAL_VS_BLACK_TURMERIC_COMPLETE_COMPARISON', '35_PROFITABILITY_AND_MARKETING_ANALYSIS (G)'],
-    evidenceLabel: 'Priority comparative benchmark analysis',
-    searchKeywords: 'normal vs black comparison 15826 8031 2928 1640 50.75 56.01 1.92 10.38 break-even price formula',
+    sourceKeys: ['chapter_18_soilless_yield_scenarios_and_comparison'],
+    evidenceLabel: 'Priority synthesis · published & hypothetical tiers',
+    searchKeywords: 'soil soilless 15.83 10.61 2.93 2.75 70 90 46.96 60.38 12.95 12.17 67.05 93.87 1.065 break-even',
   },
   {
     number: 19,
@@ -224,9 +224,9 @@ export const CHAPTER_INDEX: ChapterMeta[] = [
     title: 'One-Acre Planting Calculations',
     shortTitle: '1-Acre Calculations',
     part: REPORT_PARTS[4],
-    sourceKeys: ['23_ONE_ACRE_PLANTING_CALCULATIONS'],
+    sourceKeys: ['chapter_21_one_acre_planting_calculations'],
     evidenceLabel: 'Calculated geometric estimate',
-    searchKeywords: '4046.86 sqm 60 cm spacing 11241 theoretical positions pathways borders drainage',
+    searchKeywords: '4046.86 sqm 60x60 11241 30x15 89915 20234 5 plants m2 kerala raised bed grow bags null',
   },
   {
     number: 22,
@@ -312,41 +312,97 @@ export const CHAPTER_INDEX: ChapterMeta[] = [
 
 export const REPORT_DATA = {
   meta: {
-    title: 'Complete Turmeric Farming, Processing, Marketing and Profitability Master Report',
-    displayTitle: 'Turmeric Cultivation & Commercial Feasibility',
+    title: 'COMPLETE TURMERIC FARMING, PROCESSING, MARKETING AND COMMERCIAL FEASIBILITY MASTER REPORT',
+    displayTitle: 'Turmeric Soil vs. Soilless Feasibility Study',
     subtitle:
-      'A comparative study of conventional turmeric and authenticated Jor Lab KH-2 black turmeric, covering cultivation systems, research benchmarks, processing, market opportunities and commercial feasibility in Kerala, India.',
+      'Complete soil versus soilless cultivation comparison, corrected Jor Lab KH-2 genotype-specific research data, Kerala DES 2023–24 cost benchmarks, and standardized acre-based reporting for Kerala, India.',
+    revisionFocus:
+      'Complete soil versus soilless cultivation comparison, corrected KH-2 research data, and acre-based reporting',
     epigraph:
       "We didn't leave our traditions behind. We found new ways to bring them into tomorrow's kitchens.",
-    version: '5.1',
-    preparedDate: '2026-12-30',
-    preparedDateFormatted: '30 December 2026',
+    version: '6.0',
+    preparedDate: '2026-12-31',
+    preparedDateFormatted: '31 December 2026',
     location: 'Kerala, India',
     currency: 'INR',
     areaUnit: 'acre',
+    standardUnits: {
+      area: 'acre',
+      production: 'kg_per_acre',
+      freshBulkYield: 'tonnes_per_acre',
+      cost: 'INR_per_acre',
+      price: 'INR_per_kg',
+    },
+    conversionConstants: {
+      oneAcreInHectares: 0.404686,
+      oneHectareInAcres: 2.47105,
+      conversionPolicy:
+        'Convert published per-hectare figures into per-acre figures using the stated conversion factor. Retain original source units in the source register for traceability.',
+    },
     primaryObjective:
-      'Evaluate and compare commercial cultivation of normal turmeric and authenticated Jor Lab KH-2 black turmeric, including conventional soil cultivation, grow bags, soilless cultivation, processing, marketing and profitability.',
+      'Evaluate and compare commercial cultivation of normal turmeric (Curcuma longa) and authenticated Jor Lab KH-2 black turmeric (Curcuma caesia Roxb.) across conventional soil and soilless grow-bag systems using standardized per-acre units and strict evidence labels.',
+  },
+
+  evidencePolicy: {
+    classifications: [
+      {
+        tier: 'Published research',
+        short: 'Published',
+        definition: 'Results from identified scientific publications and institutional sources.',
+        tone: 'forest' as const,
+      },
+      {
+        tier: 'Commercial reported',
+        short: 'Commercial',
+        definition: 'Results or claims reported by commercial operators or media.',
+        tone: 'slate' as const,
+      },
+      {
+        tier: 'Calculated',
+        short: 'Calculated',
+        definition: 'Arithmetic conversions or calculations using identified source figures.',
+        tone: 'earth' as const,
+      },
+      {
+        tier: 'Experimental',
+        short: 'Experimental',
+        definition: 'Proposed or ongoing trials; not established commercial performance.',
+        tone: 'amber' as const,
+      },
+      {
+        tier: 'Unverified',
+        short: 'Unverified',
+        definition: 'Claims for which adequate supporting records have not been obtained.',
+        tone: 'rose' as const,
+      },
+    ],
+    prohibited: [
+      'Do not present projected yields as actual harvests.',
+      'Do not treat a maximum bag yield as an average.',
+      'Do not assume black turmeric has the same soilless yield response as normal turmeric.',
+      'Do not invent prices, costs, buyers, profits or return on investment.',
+    ],
   },
 
   dataIntegrity: {
     policy:
-      'Never present an unverified estimate, advertisement or research result as an actual commercial result.',
+      'Never present an unverified estimate, advertisement, maximum bag weight, or research extrapolation as an actual commercial Kerala harvest.',
     dataCategories: [
       'Published research',
-      'Official institutional information',
-      'Calculated data',
+      'Commercial reported',
+      'Calculated',
+      'Experimental',
+      'Unverified',
       'Dated market observations',
       'Written quotations',
-      'Completed transactions',
-      'Experimental data',
     ],
     importantDistinctions: [
-      'Research yield is not guaranteed farm yield.',
-      'Advertised price is not necessarily a completed transaction price.',
-      'Gross revenue is not profit.',
-      'Gross margin is not net margin.',
-      'Export unit value is not farmgate price.',
-      'Dry recovery is not the same as total processing recovery.',
+      'KH-2 genotype-specific yield (10.61 t/acre fresh, 25.92% dry) is separate from the multilocation trial mean (8.03 t/acre, 20.42%).',
+      'A maximum reported grow-bag weight (8.17 kg/bag) is NOT a farm average.',
+      'Antalya per-plant extrapolations (16.73 / 10.55 t/acre) are arithmetic, not validated commercial yields.',
+      'Do not assume black turmeric matches normal turmeric in soilless yield response.',
+      'Kerala DES 2023–24 survey costs are conventional soil benchmarks, not complete soilless budgets.',
+      'Never combine soil and soilless systems into one blended average.',
     ],
     neverInvent: [
       'Yield',
@@ -355,8 +411,8 @@ export const REPORT_DATA = {
       'Supplier',
       'Quotation',
       'Machinery price',
-      'Cultivation cost',
-      'Processing cost',
+      'Grow-bag count per acre',
+      'Commercial soilless budget',
       'Revenue',
       'Profit',
       'ROI',
@@ -366,11 +422,11 @@ export const REPORT_DATA = {
     requiredRecordTypes: [
       'Published research',
       'Official institutional information',
-      'Dated market observation',
+      'Commercial reported claim',
+      'Calculated conversion',
+      'Experimental trial record',
       'Written quotation',
       'Completed transaction',
-      'Project trial result',
-      'Calculated result',
     ],
   },
 
@@ -516,26 +572,38 @@ export const REPORT_DATA = {
     botanicalName: 'Curcuma caesia Roxb.',
     genotype: 'Jor Lab KH-2',
     registration: 'INGR 21159',
-    researchInstitution: 'CSIR-North East Institute of Science and Technology, Jorhat',
+    researchInstitution: 'CSIR-NEIST, Jorhat (North East Institute of Science and Technology)',
     researchReference: {
       journal: 'Genes',
       year: 2022,
       volume: 13,
+      issue: 10,
       article: 1807,
       url: 'https://www.mdpi.com/2073-4425/13/10/1807',
     },
-    reportedResearchInformation: {
-      accessionsEvaluated: 135,
-      multilocationMeanFreshYieldTPerHa: 19.85,
-      multilocationMeanDryRecoveryPercent: 20.42,
-      reportedEssentialOilPercent: 0.61,
+    accessionsEvaluated: 135,
+    correctedGenotypeResults: {
+      freshRhizomeYieldTPerHa: 26.23,
+      freshRhizomeYieldTPerAcre: 10.61,
+      dryRhizomeRecoveryPercent: 25.92,
+      calculatedDryOutputTPerAcre: 2.75,
+      essentialOilPercent: 0.80,
+      evidenceClassification: 'Published research plus calculated acre conversion',
+    },
+    separateMultilocationTrialMean: {
+      freshYieldTPerHa: 19.85,
+      freshYieldTPerAcre: 8.03,
+      dryRecoveryPercent: 20.42,
+      calculatedDryOutputTPerAcre: 1.64,
+      warning:
+        'These are multilocation trial mean values and must not be labelled as the KH-2 genotype-specific result.',
     },
     limitations: [
-      'The multilocation mean is not a guaranteed KH-2 yield in Kerala.',
-      'Genotype-specific figures must be distinguished from trial averages.',
-      'Registration does not automatically establish a commercial variety release.',
-      'Registration does not prove that a seller is an authorized multiplier.',
-      'Commercial buyer demand and realized prices require validation.',
+      'Version 6.0 corrects earlier reporting: KH-2 genotype-specific yield is 10.61 t/acre fresh (26.23 t/ha) with 25.92% dry recovery and 0.80% essential oil.',
+      'The multilocation trial mean (8.03 t/acre fresh, 20.42% dry, 1.64 t/acre dry) is kept separate and must NOT be labelled as the KH-2 genotype-specific result.',
+      'Published CSIR-NEIST trial performance is not a guaranteed yield in Kerala soil or soilless grow-bag systems.',
+      'Registration reference INGR 21159 does not prove that a commercial seller is an authorized multiplier.',
+      'Commercial buyer demand and realized prices require written market validation.',
     ],
   },
 
@@ -627,15 +695,39 @@ export const REPORT_DATA = {
 
   ch07SoillessSubstrate: {
     possibleSubstrates: [
-      'Cocopeat',
-      'Perlite',
+      'Cocopeat (buffered/washed)',
+      'Horticultural perlite',
       'Composted organic material',
       'Other tested horticultural substrates',
     ],
+    publishedStudy2025: {
+      title: '2025 Antalya, Türkiye peer-reviewed soilless turmeric study',
+      location: 'Antalya, Türkiye',
+      bestSubstrate: '75% cocopeat + 25% perlite',
+      irrigationRegime: '100% reference irrigation',
+      bestTreatment2022: {
+        freshWeightKgPerPlant: 0.8267,
+        dryWeightKgPerPlant: 0.1866,
+        curcuminPercent: 1.28,
+      },
+      substrateMainEffectMean2022: {
+        freshWeightKgPerPlant: 0.5214,
+      },
+      extrapolationDensity: {
+        plantsPerSqM: 5,
+        plantsPerAcre: 20234,
+        bestTreatmentExtrapolatedTPerAcre: 16.73,
+        mainEffectMeanExtrapolatedTPerAcre: 10.55,
+      },
+      warning:
+        'Arithmetic extrapolation only (kg/plant × 20,234 plants/acre ÷ 1,000). These are NOT validated commercial yields per acre in Kerala and must not be budgeted as expected farm output.',
+    },
     experimentalInitialMix: {
       cocopeatPercent: 70,
       perlitePercent: 30,
-      status: 'Experimental starting formulation, not a validated commercial recommendation',
+      comparisonMix: '75% cocopeat + 25% perlite',
+      status:
+        'Proposed Kerala experimental comparison (70/30 vs 75/25) — experimental, not a proven commercial optimum',
     },
     measurementRequirements: [
       'Substrate pH',
@@ -671,10 +763,10 @@ export const REPORT_DATA = {
   ch08GrowBagTrial: {
     trialSizePlants: 80,
     experimentalGroups: [
-      { group: 'Normal turmeric soil', plants: 20, crop: 'Normal', system: 'Soil' },
-      { group: 'Normal turmeric grow bag', plants: 20, crop: 'Normal', system: 'Grow bag' },
-      { group: 'Black turmeric soil', plants: 20, crop: 'Black KH-2', system: 'Soil' },
-      { group: 'Black turmeric grow bag', plants: 20, crop: 'Black KH-2', system: 'Grow bag' },
+      { code: 'T1', group: 'Normal turmeric / Soil', plants: 20, crop: 'Normal', system: 'Soil' },
+      { code: 'T2', group: 'Normal turmeric / Soilless', plants: 20, crop: 'Normal', system: 'Soilless' },
+      { code: 'T3', group: 'Black KH-2 / Soil', plants: 20, crop: 'Black KH-2', system: 'Soil' },
+      { code: 'T4', group: 'Black KH-2 / Soilless', plants: 20, crop: 'Black KH-2', system: 'Soilless' },
     ],
     experimentalRequirements: [
       'Authenticated and comparable planting material',
@@ -702,57 +794,86 @@ export const REPORT_DATA = {
       'Production cost per kg',
     ],
     commercialScaleRecommendation:
-      'Complete at least one full crop cycle and evaluate repeated results before scaling.',
+      'Complete at least one full crop cycle and evaluate repeated results before scaling to commercial acreage.',
   },
 
   ch09CvHydro: {
-    caseName: 'CV Hydro soilless turmeric cultivation',
+    caseName: 'CV Hydro commercial soilless turmeric case study',
     source: 'The Better India',
     url: 'https://thebetterindia.com/260107/navy-cv-prakash-how-to-grow-bags-turmeric-soil-less-farming-yield/',
     reportedInformation: {
       freshYieldPerBagKg: 8.17,
+      freshYieldLabel: 'Highest reported fresh weight per bag (NOT average)',
       curcuminPercent: 5.91,
       cropDurationMonths: 9,
-      variety: 'Salem turmeric',
+      variety: 'Salem turmeric (normal turmeric)',
+      commercialYieldTonnesPerAcre: null as number | null,
     },
+    acreConversionRequirements: [
+      'Actual bag count placed in net area',
+      'Total weighed fresh harvest across all bags (including low performers)',
+      'Rejects and unsaleable percentage',
+      'Net cultivated area (excluding pathways & service bays)',
+      'Total crop duration including turnaround',
+      'Independent third-party verification record',
+    ],
     interpretation:
-      'A private cultivation case study, not independently replicated proof of commercial yield.',
+      'Private media-reported claim — NOT a verified average commercial yield. Per-acre commercial yield is intentionally recorded as NULL until the 6 conversion records above are verified.',
   },
 
   ch10YieldAndDryRecovery: {
     normalPrathibha: {
       label: 'Normal turmeric (IISR Prathibha)',
       freshTPerHa: 39.12,
+      freshTPerAcre: 15.83,
       dryRecoveryPercent: 18.5,
       calculatedDryTPerHa: 7.2372,
-      calculatedFreshKgPerAcre: 15826,
-      calculatedDryKgPerAcre: 2928,
-      exactAcreFreshCheck: 15831.3,
+      calculatedDryTPerAcre: 2.93,
+      calculatedFreshKgPerAcre: 15830,
+      calculatedDryKgPerAcre: 2930,
+      evidenceClassification: 'Published research plus calculated acre conversion',
     },
-    blackKh2: {
-      label: 'Black turmeric (Jor Lab KH-2 trial mean)',
+    blackKh2Genotype: {
+      label: 'Black turmeric (Jor Lab KH-2 genotype-specific)',
+      freshTPerHa: 26.23,
+      freshTPerAcre: 10.61,
+      dryRecoveryPercent: 25.92,
+      calculatedDryTPerHa: 6.7988,
+      calculatedDryTPerAcre: 2.75,
+      calculatedFreshKgPerAcre: 10610,
+      calculatedDryKgPerAcre: 2750,
+      evidenceClassification: 'Published research plus calculated acre conversion',
+    },
+    blackMultilocationMean: {
+      label: 'Multilocation trial mean (separate — NOT KH-2 genotype)',
       freshTPerHa: 19.85,
+      freshTPerAcre: 8.03,
       dryRecoveryPercent: 20.42,
-      calculatedDryTPerHa: 4.05337,
-      calculatedFreshKgPerAcre: 8031,
-      calculatedDryKgPerAcre: 1640,
-      exactAcreFreshCheck: 8033.0,
+      calculatedDryTPerAcre: 1.64,
+      note: 'Retained separately for audit transparency against Version 5.1; must not be substituted for KH-2 genotype-specific figures.',
+    },
+    comparison: {
+      blackFreshAsPercentOfNormal: 67.05,
+      blackDryAsPercentOfNormal: 93.87,
+      dryRecoveryAdvantagePp: 7.42,
+      dryParityMultiplier: 2.93 / 2.75,
     },
     formulas: [
       {
-        name: 'Dry output',
-        expression: 'Fresh output × dry recovery percentage ÷ 100',
+        name: 'Hectare to acre conversion',
+        expression: 'tonnes/acre = tonnes/ha × 0.404686',
       },
       {
-        name: 'Dry recovery percentage',
-        expression: '(Dry output ÷ fresh output) × 100',
+        name: 'Dry output',
+        expression: 'Fresh output × dry recovery percentage ÷ 100',
       },
       {
         name: 'Saleable dry output',
         expression: 'Dry output × saleable grade percentage ÷ 100',
       },
     ],
-    warning: 'Research-based calculations are not guaranteed Kerala farm results.',
+    warning:
+      'Published research benchmarks converted to acres using 1 acre = 0.404686 ha are NOT guaranteed Kerala farm results. Never combine soil and soilless results into one average.',
   },
 
   ch11MarketResearch: {
@@ -899,6 +1020,21 @@ export const REPORT_DATA = {
   },
 
   ch15FinancialAnalysis: {
+    keralaDesCostReference: {
+      source: 'Kerala Department of Economics & Statistics (DES) 2023–24',
+      publishedDate: '2026-02-25',
+      unit: 'INR per acre',
+      allKeralaAverage: {
+        costA: 64545,
+        costB: 68740,
+        costC: 483090,
+      },
+      kannur: {
+        costA: 75029,
+      },
+      warning:
+        'Conventional soil survey benchmarks only — NOT complete soilless budgets. Polyhouse structure, grow bags, cocopeat/perlite, drip fertigation, EC/pH monitoring, and authentication testing must be budgeted separately.',
+    },
     comparisonBasis: [
       'Fresh yield',
       'Dry recovery',
@@ -1071,9 +1207,9 @@ export const REPORT_DATA = {
     comparisonBasis: {
       area: '1 acre',
       normalVariety: 'IISR Prathibha',
-      blackVariety: 'Jor Lab KH-2',
+      blackVariety: 'Jor Lab KH-2 (genotype-specific)',
       location: 'Kerala',
-      evidence: 'Published research benchmarks and calculations',
+      evidence: 'Published research benchmarks (soil) vs. separate hypothetical soilless scenarios',
       commercialValidation: 'Pending',
     },
     botanical: {
@@ -1087,29 +1223,44 @@ export const REPORT_DATA = {
       blackSpeciesMonths: '8–10 (general species estimate)',
     },
     freshYield: {
-      normalKgPerAcre: 15826,
-      blackKgPerAcre: 8031,
-      differenceKgPerAcre: -7795,
-      blackAsPercentOfNormal: 50.75,
-      differencePercent: -49.25,
+      normalTPerAcre: 15.83,
+      blackTPerAcre: 10.61,
+      normalKgPerAcre: 15830,
+      blackKgPerAcre: 10610,
+      differenceTPerAcre: -5.22,
+      blackAsPercentOfNormal: 67.05,
+      differencePercent: -32.95,
     },
     dryRecovery: {
       normalPercent: 18.5,
-      blackPercent: 20.42,
-      differencePercentagePoints: 1.92,
-      relativeAdvantagePercent: 10.38,
+      blackPercent: 25.92,
+      differencePercentagePoints: 7.42,
+      relativeAdvantagePercent: 40.11,
     },
     dryOutput: {
-      normalKgPerAcre: 2928,
-      blackKgPerAcre: 1640,
-      differenceKgPerAcre: -1288,
-      blackAsPercentOfNormal: 56.01,
-      differencePercent: -43.99,
+      normalTPerAcre: 2.93,
+      blackTPerAcre: 2.75,
+      normalKgPerAcre: 2930,
+      blackKgPerAcre: 2750,
+      differenceTPerAcre: -0.18,
+      blackAsPercentOfNormal: 93.87,
+      differencePercent: -6.13,
     },
-    breakEvenFormula: 'Normal turmeric realized price × 2,928 ÷ 1,640',
-    breakEvenMultiplier: 2928 / 1640,
+    soillessYieldScenarios: {
+      warning:
+        'Unverified hypothetical scenarios derived from commercial claims and proportional ratios — NOT yield forecasts, NOT verified Kerala averages, and NOT proof that black turmeric matches normal turmeric in soilless cultivation.',
+      normalReferenceClaimTPerAcre: 70,
+      normalReferenceDryTPerAcre: 12.95,
+      blackIllustrativeFormula: '70 × (26.23 ÷ 39.12)',
+      blackIllustrativeFreshTPerAcre: 46.96,
+      blackIllustrativeDryTPerAcre: 12.17,
+      highYieldClaimRangeNormalTPerAcre: [70, 90] as [number, number],
+      highYieldClaimRangeBlackProportionalTPerAcre: [46.96, 60.38] as [number, number],
+    },
+    breakEvenFormula: 'Normal turmeric realized price × 2.93 ÷ 2.75',
+    breakEvenMultiplier: 2.93 / 2.75,
     breakEvenInterpretation:
-      'At the research benchmark dry outputs, black turmeric needs a higher realized price to match normal turmeric gross revenue before accounting for cost differences, quality and saleable grade.',
+      'Using the corrected KH-2 genotype-specific dry output (2.75 t/acre vs 2.93 t/acre normal), black turmeric needs only 1.065× (+6.55%) normal realized dry price to match gross revenue per acre — down dramatically from the old v5.1 multilocation mean ratio (1.785×). Cost differences, authentication expenses, buyer specifications, and saleable grade still apply.',
     plantingMaterial: {
       normal: 'Established',
       black: 'Authenticated KH-2 availability requires confirmation',
@@ -1315,8 +1466,21 @@ export const REPORT_DATA = {
       rowSpacingCm: 60,
       plantSpacingCm: 60,
       theoreticalPositions: 11241,
-      note: 'Actual count must account for pathways, borders, drainage and service space.',
+      note: 'Theoretical upper bound before pathways, borders, drainage and service corridors.',
     },
+    keralaRaisedBedSpacing: {
+      rowSpacingCm: 30,
+      plantSpacingCm: 15,
+      theoreticalPositions: 89915,
+      note: 'Theoretical upper bound; raised-bed trenches and borders reduce net planted positions.',
+    },
+    soillessReferenceDensity: {
+      plantsPerSqM: 5,
+      theoreticalPlantsPerAcre: 20234,
+      note: 'Reference planting density used in Antalya 2025 extrapolation arithmetic; actual bag layout requires measured aisle deductions.',
+    },
+    growBagsPerAcre: null as number | null,
+    growBagsNote: 'Intentionally NULL — must be calculated from actual bag dimensions, aisle widths, drip layout, and polyhouse net footprint.',
   },
 
   ch22ScaleComparison: {
@@ -1468,57 +1632,82 @@ export const REPORT_DATA = {
       name: 'Planting-material authentication',
       activities: [
         'Contact CSIR-NEIST.',
-        'Verify KH-2 identity.',
+        'Verify KH-2 identity (INGR 21159).',
         'Obtain propagation information.',
         'Obtain written supplier documentation.',
       ],
     },
     {
       phase: 'Phase 2',
-      name: 'Small cultivation trial',
+      name: 'Kerala 4-treatment comparative trial (80 plants)',
       activities: [
-        'Plant normal and black turmeric.',
-        'Compare soil and grow bags.',
-        'Record input quantities.',
-        'Monitor crop growth.',
-        'Measure water and nutrient use.',
+        'T1: Normal turmeric / Soil (20 plants).',
+        'T2: Normal turmeric / Soilless (20 plants).',
+        'T3: Black KH-2 / Soil (20 plants).',
+        'T4: Black KH-2 / Soilless (20 plants).',
       ],
     },
     {
       phase: 'Phase 3',
       name: 'Harvest and laboratory evaluation',
       activities: [
-        'Measure fresh yield.',
-        'Measure dry yield.',
-        'Calculate recovery.',
-        'Measure saleable percentage.',
-        'Conduct appropriate quality tests.',
+        'Measure fresh and dry yield per plant.',
+        'Calculate dry recovery and saleable grade %.',
+        'Log moisture, curcumin / essential oil labs.',
+        'Track disease incidence and cull losses.',
       ],
     },
     {
       phase: 'Phase 4',
       name: 'Buyer validation',
       activities: [
-        'Contact wholesalers.',
-        'Contact processors.',
-        'Send representative samples.',
-        'Obtain written quotations.',
-        'Confirm payment and delivery terms.',
+        'Contact wholesalers and processors.',
+        'Send representative authenticated samples.',
+        'Obtain written price quotations.',
+        'Confirm payment, MOQ, and delivery terms.',
       ],
     },
     {
       phase: 'Phase 5',
-      name: 'Commercial feasibility',
+      name: 'Commercial feasibility & scaling gate',
       activities: [
-        'Calculate full cultivation cost.',
-        'Calculate processing cost.',
-        'Calculate net profit.',
-        'Calculate ROI.',
-        'Evaluate working capital.',
-        'Decide commercial acreage.',
+        'Calculate verified cultivation & processing cost.',
+        'Compute net profit, ROI, and working capital.',
+        'Verify net bag layout before acreage budgeting.',
+        'Decide commercial acreage only after full trial.',
       ],
     },
   ],
+
+  ch26ComparativeTrialSpec: {
+    totalPlants: 80,
+    treatments: [
+      { code: 'T1', label: 'Normal turmeric / Soil', plants: 20 },
+      { code: 'T2', label: 'Normal turmeric / Soilless', plants: 20 },
+      { code: 'T3', label: 'Black KH-2 / Soil', plants: 20 },
+      { code: 'T4', label: 'Black KH-2 / Soilless', plants: 20 },
+    ],
+    requiredMeasurements: [
+      'Sprouting percentage',
+      'Days to sprouting',
+      'Plant height',
+      'Leaf count per plant',
+      'Tiller count',
+      'Substrate/soil pH',
+      'Irrigation & runoff EC',
+      'Water consumed per treatment',
+      'Nutrient/fertilizer inputs',
+      'Labour hours logged',
+      'Disease/rot incidence',
+      'Fresh rhizome weight per plant',
+      'Dry rhizome weight per plant',
+      'Dry recovery percentage',
+      'Saleable grade percentage',
+      'Lab assay (curcumin / essential oil)',
+    ],
+    scalingRule:
+      'Do not scale any crop or soilless system to commercial acreage before completing at least one verified full cycle in Kerala with weighed harvests, complete cost accounting, and written buyer validation.',
+  },
 
   ch27FinalDirection: {
     normalTurmeric: {
@@ -1540,11 +1729,11 @@ export const REPORT_DATA = {
 
   ch28PreliminaryConclusion: {
     normalTurmeric:
-      'Has stronger established market access and higher research benchmark dry output in this comparison.',
+      'Has stronger established market access and slightly higher corrected research benchmark dry output (2.93 vs 2.75 t/acre).',
     blackTurmeric:
-      'Has higher research benchmark dry recovery but lower benchmark dry output and greater commercial uncertainty.',
+      'Has substantially higher corrected genotype-specific dry recovery (25.92% vs 18.50%), achieving 93.87% of normal dry output on a soil research basis — though commercial uncertainty and buyer validation remain higher.',
     reason:
-      'A final decision requires actual Kerala cultivation costs, realized selling prices, quality results and confirmed buyers.',
+      'A final decision requires actual Kerala trial yields (soil vs soilless), complete cultivation budgets beyond conventional DES survey benchmarks, realized selling prices, quality results and confirmed buyers.',
   },
 
   ch29Sources: [
@@ -1590,5 +1779,17 @@ export const REPORT_DATA = {
       subject: 'CV Hydro soilless turmeric case study',
       url: 'https://thebetterindia.com/260107/navy-cv-prakash-how-to-grow-bags-turmeric-soil-less-farming-yield/',
     },
-  ],
+    {
+      source: 'Antalya, Türkiye Soilless Turmeric Study (2025)',
+      category: 'Peer-reviewed scientific journal',
+      subject: 'Cocopeat + perlite substrate & irrigation trial (75/25 optimum, 2022 data)',
+      url: null as string | null,
+    },
+    {
+      source: 'Kerala Department of Economics & Statistics (DES) 2023–24',
+      category: 'Official state agricultural survey (published 2026-02-25)',
+      subject: 'Conventional soil Cost A/B/C benchmarks per acre (All-Kerala & Kannur)',
+      url: null as string | null,
+    },
+  ] as Array<{ source: string; category: string; subject: string; url: string | null }>,
 };

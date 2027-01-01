@@ -311,7 +311,7 @@ export default function App() {
       });
     } else if (routePath === '/research/') {
       applyPageSeo({
-        title: 'Turmeric Feasibility Study v5.1 (29 Chapters)',
+        title: 'Turmeric Feasibility Study v6.0 (29 Chapters)',
         description:
           'Complete 29-chapter research archive comparing normal turmeric and black turmeric KH-2 across soil, grow-bag, processing, markets, and profitability.',
         path: '/research/',
@@ -328,7 +328,7 @@ export default function App() {
           },
           buildBreadcrumbSchema([
             { name: 'Home', path: '/' },
-            { name: 'Research Report v5.1', path: '/research/' },
+            { name: 'Research Report v6.0', path: '/research/' },
           ]),
         ],
       });
@@ -589,7 +589,7 @@ export default function App() {
   };
 
   // =========================================================================
-  // FULL 29-CHAPTER RESEARCH REPORT v5.1 VIEW (/research/ — lazy loaded)
+  // FULL 29-CHAPTER RESEARCH REPORT v6.0 VIEW (/research/ — lazy loaded)
   // =========================================================================
   if (routePath === '/research/') {
     return (
@@ -809,7 +809,7 @@ export default function App() {
               <a href="/turmeric-varieties/" onClick={(e) => { e.preventDefault(); navigate('/turmeric-varieties/'); }} className="min-h-[46px] flex items-center justify-between text-[#263A1B]">Turmeric Varieties</a>
               <a href="/turmeric-hydroponic-farming/" onClick={(e) => { e.preventDefault(); navigate('/turmeric-hydroponic-farming/'); }} className="min-h-[46px] flex items-center justify-between text-[#263A1B]">Soilless &amp; Hydroponics</a>
               <a href="/turmeric-processing-machinery/" onClick={(e) => { e.preventDefault(); navigate('/turmeric-processing-machinery/'); }} className="min-h-[46px] flex items-center justify-between text-[#263A1B]">Processing Machinery</a>
-              <a href="/research/" onClick={(e) => { e.preventDefault(); navigate('/research/'); }} className="min-h-[46px] flex items-center justify-between font-medium text-[#263A1B]">Research Report v5.1</a>
+              <a href="/research/" onClick={(e) => { e.preventDefault(); navigate('/research/'); }} className="min-h-[46px] flex items-center justify-between font-medium text-[#263A1B]">Research Report v6.0</a>
               {savedIds.length > 0 && (
                 <button
                   type="button"
@@ -1493,7 +1493,7 @@ export default function App() {
 
           <div className="pt-4 sm:pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-3 text-[11.5px] text-[#6E685B]">
             <p>© {new Date().getFullYear()} PRAKRITI SPICES · Kerala, India</p>
-            <span className="font-numeric">INR · Version 5.1 Research Archive</span>
+            <span className="font-numeric">INR · Version 6.0 Research Archive</span>
           </div>
         </div>
       </footer>

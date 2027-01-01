@@ -137,7 +137,7 @@ export const VARIETY_DIRECTORY: VarietyEntry[] = [
     origin: 'ICAR-Indian Institute of Spices Research, Kozhikode, Kerala',
     dataStatus: 'Published research',
     summary:
-      'Widely referenced high-yielding turmeric variety bred in Kerala. Serves as the primary conventional baseline in our Version 5.1 feasibility study.',
+      'Widely referenced high-yielding turmeric variety bred in Kerala. Serves as the primary conventional baseline in our Version 6.0 feasibility study.',
     specs: [
       { label: 'Fresh Yield Benchmark', value: '39.12 t/ha (published benchmark)' },
       { label: 'Dry Recovery', value: '18.5% (calculated dry: 7.24 t/ha)' },
@@ -275,12 +275,13 @@ export const VARIETY_DIRECTORY: VarietyEntry[] = [
     origin: 'Reference genotype Jor Lab KH-2 (INGR 21159)',
     dataStatus: 'Authentication required',
     summary:
-      'Distinct aromatic species with a smoky slate-indigo interior. Our Version 5.1 study strictly separates KH-2 from black ginger or dyed turmeric and stresses written botanical authentication.',
+      'Distinct aromatic species with a smoky slate-indigo interior. Our Version 6.0 study strictly separates KH-2 from black ginger or dyed turmeric and stresses written botanical authentication.',
     specs: [
       { label: 'Reference Accession', value: 'Jor Lab KH-2 (INGR 21159)' },
-      { label: 'Fresh Yield Trial Mean', value: '19.85 t/ha (trial mean)' },
-      { label: 'Dry Recovery', value: '20.42% (calculated dry: 4.05 t/ha)' },
-      { label: 'Essential Oil Literature', value: '~0.61% (literature figure)' },
+      { label: 'KH-2 Fresh Yield (genotype)', value: '10.61 t/acre (26.23 t/ha source)' },
+      { label: 'KH-2 Dry Recovery & Output', value: '25.92% (2.75 t/acre calculated dry)' },
+      { label: 'Essential Oil (KH-2)', value: '0.80% (published genotype figure)' },
+      { label: 'Multilocation Trial Mean (separate)', value: '8.03 t/acre · 20.42% dry · 1.64 t/acre' },
     ],
     applications: ['Small-batch botanical powder', 'Dried slices for specialty infusions', 'Aromatic trial lots'],
     advantages: ['Unique camphor-earthy aroma & indigo cross-section', 'High specialty-market curiosity'],
@@ -291,7 +292,7 @@ export const VARIETY_DIRECTORY: VarietyEntry[] = [
     ],
     seoTitle: 'Black Turmeric KH-2 | Variety Research & Auth',
     metaDescription:
-      'Research guide to Black Turmeric Jor Lab KH-2 (INGR 21159): yield trial mean, dry recovery, authentication checks, and honest market caveats.',
+      'Research guide to Black Turmeric Jor Lab KH-2 (INGR 21159): corrected v6.0 genotype yield (10.61 t/acre fresh, 2.75 t/acre dry, 0.80% oil), separate trial mean, and authentication checks.',
     image: IMAGES.cardKali,
     imageAlt: 'Black turmeric KH-2 powder and sliced Curcuma caesia rhizome revealing deep blue-slate interior',
   },
@@ -711,7 +712,7 @@ export const PILLAR_PAGES: PillarPageEntry[] = [
     sections: [
       {
         heading: 'Stress-Testing Assumptions',
-        body: 'Our Version 5.1 study applies ±10% to ±30% sensitivity checks across price and operating cost before recommending commercial scale.',
+        body: 'Our Version 6.0 study applies ±10% to ±30% sensitivity checks across price and operating cost before recommending commercial scale.',
       },
     ],
     relatedLinks: [

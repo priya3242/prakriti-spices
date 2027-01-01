@@ -491,7 +491,7 @@ export const VarietiesHubPage: React.FC<NavProps> = ({ onNavigate }) => (
     />
     <header className="border-b border-[#E2D5BE] pb-5 mb-7">
       <p className="font-numeric text-[11px] tracking-[0.16em] text-[#6E4F33] mb-1">
-        Cultivar Reference · Version 5.1
+        Cultivar Reference · Version 6.0
       </p>
       <h1 className="font-editorial text-[2.2rem] sm:text-[2.85rem] font-semibold text-[#263A1B]">
         Turmeric &amp; Black Turmeric Varieties

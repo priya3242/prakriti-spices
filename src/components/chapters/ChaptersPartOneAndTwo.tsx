@@ -14,6 +14,9 @@ import {
   SoilSubstrateCrossSection,
   TrialGroupChart,
 } from '../ScientificCharts';
+import keralaRaisedBedImg from '../../assets/images/kerala_raised_bed_turmeric_1798780007991.jpg';
+import soillessSubstrateImg from '../../assets/images/soilless_substrate_growbag_1798780008096.jpg';
+import polyhouseBagsImg from '../../assets/images/polyhouse_turmeric_bags_1798780007457.jpg';
 
 const getMeta = (num: number) => CHAPTER_INDEX[num - 1];
 
@@ -191,7 +194,7 @@ export const ChaptersPartOneAndTwo: React.FC = () => {
         />
 
         <ResearchTable
-          caption="Table 3.1 — Normal turmeric varieties recorded in Version 5.1"
+          caption="Table 3.1 — Normal turmeric varieties recorded in Version 6.0"
           headers={[
             { label: 'Variety / Type' },
             { label: 'Duration (days)', align: 'right' },
@@ -241,9 +244,12 @@ export const ChaptersPartOneAndTwo: React.FC = () => {
         </div>
       </section>
 
-      {/* CHAPTER 04: Black Turmeric KH-2 Research */}
+      {/* CHAPTER 04: Black Turmeric KH-2 Research (Corrected in Version 6.0) */}
       <section id={getMeta(4).id} className="print-chapter-break py-16 sm:py-20 border-b border-[#DCD8CD]">
-        <ChapterHeader meta={getMeta(4)} />
+        <ChapterHeader
+          meta={getMeta(4)}
+          summary="Version 6.0 separates corrected Jor Lab KH-2 genotype-specific performance from the separate multilocation trial mean. Both originate from the peer-reviewed Genes 2022 study."
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-8">
@@ -252,44 +258,79 @@ export const ChaptersPartOneAndTwo: React.FC = () => {
               <strong className="font-semibold text-[#173324]">
                 {REPORT_DATA.ch04Kh2Research.researchInstitution}
               </strong>{' '}
-              and reported in <em>{REPORT_DATA.ch04Kh2Research.researchReference.journal}</em> ({REPORT_DATA.ch04Kh2Research.researchReference.year}, Vol.{' '}
-              <span className="font-numeric">{REPORT_DATA.ch04Kh2Research.researchReference.volume}</span>, Article{' '}
-              <span className="font-numeric">{REPORT_DATA.ch04Kh2Research.researchReference.article}</span>) evaluated{' '}
+              and reported in <em>{REPORT_DATA.ch04Kh2Research.researchReference.journal}</em> ({REPORT_DATA.ch04Kh2Research.researchReference.year},{' '}
               <span className="font-numeric">
-                {REPORT_DATA.ch04Kh2Research.reportedResearchInformation.accessionsEvaluated}
-              </span>{' '}
-              <em>{REPORT_DATA.ch04Kh2Research.botanicalName}</em> accessions, documenting the registered germplasm{' '}
+                {REPORT_DATA.ch04Kh2Research.researchReference.volume}({REPORT_DATA.ch04Kh2Research.researchReference.issue}), {REPORT_DATA.ch04Kh2Research.researchReference.article}
+              </span>) evaluated{' '}
+              <span className="font-numeric">{REPORT_DATA.ch04Kh2Research.accessionsEvaluated}</span>{' '}
+              <em>{REPORT_DATA.ch04Kh2Research.botanicalName}</em> accessions, documenting registered genotype{' '}
               <span className="font-numeric">{REPORT_DATA.ch04Kh2Research.genotype}</span> ({REPORT_DATA.ch04Kh2Research.registration}).
             </p>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 my-8">
+            <p className="font-numeric text-[11px] tracking-wider text-[#244332] mb-2">
+              A. Corrected KH-2 genotype-specific results (Published research + acre conversion)
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 my-4 pb-6 border-b border-[#DCD8CD]">
               <KeyFigure
-                label="Accessions evaluated"
-                value={String(REPORT_DATA.ch04Kh2Research.reportedResearchInformation.accessionsEvaluated)}
+                label="Fresh rhizome yield"
+                value={REPORT_DATA.ch04Kh2Research.correctedGenotypeResults.freshRhizomeYieldTPerAcre.toFixed(2)}
+                unit="t/acre"
                 accent="earth"
-                detail="Genes 2022 study"
+                detail={`${REPORT_DATA.ch04Kh2Research.correctedGenotypeResults.freshRhizomeYieldTPerHa} t/ha source`}
               />
               <KeyFigure
-                label="Multilocation mean fresh yield"
-                value={REPORT_DATA.ch04Kh2Research.reportedResearchInformation.multilocationMeanFreshYieldTPerHa.toFixed(2)}
-                unit="t/ha"
-                accent="earth"
-                detail="Trial mean, not guarantee"
-              />
-              <KeyFigure
-                label="Mean dry recovery"
-                value={REPORT_DATA.ch04Kh2Research.reportedResearchInformation.multilocationMeanDryRecoveryPercent.toFixed(2)}
+                label="Dry rhizome recovery"
+                value={REPORT_DATA.ch04Kh2Research.correctedGenotypeResults.dryRhizomeRecoveryPercent.toFixed(2)}
                 unit="%"
                 accent="earth"
-                detail="Multilocation average"
+                detail="KH-2 genotype-specific"
               />
               <KeyFigure
-                label="Reported essential oil"
-                value={REPORT_DATA.ch04Kh2Research.reportedResearchInformation.reportedEssentialOilPercent.toFixed(2)}
+                label="Calculated dry output"
+                value={REPORT_DATA.ch04Kh2Research.correctedGenotypeResults.calculatedDryOutputTPerAcre.toFixed(2)}
+                unit="t/acre"
+                accent="forest"
+                detail="10.61 × 25.92%"
+              />
+              <KeyFigure
+                label="Essential oil"
+                value={REPORT_DATA.ch04Kh2Research.correctedGenotypeResults.essentialOilPercent.toFixed(2)}
                 unit="%"
                 accent="ink"
-                detail="Published figure only"
+                detail="Published KH-2 figure"
               />
+            </div>
+
+            <div className="my-6 border border-[#DCD8CD] bg-[#F1EDE2]/70 p-5 print-subtle-bg">
+              <p className="font-numeric text-[11px] tracking-wider text-[#795A3A] mb-2">
+                B. Separate multilocation trial mean (Do NOT label as KH-2 genotype-specific)
+              </p>
+              <div className="grid grid-cols-3 gap-4 text-[14px] tabular-nums mb-2">
+                <div>
+                  <span className="text-[#77766E] block text-[11.5px]">Fresh yield</span>
+                  <strong className="font-numeric text-[#252722]">
+                    {REPORT_DATA.ch04Kh2Research.separateMultilocationTrialMean.freshYieldTPerAcre.toFixed(2)} t/acre
+                  </strong>
+                  <span className="block text-[11px] text-[#77766E]">
+                    ({REPORT_DATA.ch04Kh2Research.separateMultilocationTrialMean.freshYieldTPerHa} t/ha)
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[#77766E] block text-[11.5px]">Dry recovery</span>
+                  <strong className="font-numeric text-[#252722]">
+                    {REPORT_DATA.ch04Kh2Research.separateMultilocationTrialMean.dryRecoveryPercent.toFixed(2)}%
+                  </strong>
+                </div>
+                <div>
+                  <span className="text-[#77766E] block text-[11.5px]">Calculated dry</span>
+                  <strong className="font-numeric text-[#252722]">
+                    {REPORT_DATA.ch04Kh2Research.separateMultilocationTrialMean.calculatedDryOutputTPerAcre.toFixed(2)} t/acre
+                  </strong>
+                </div>
+              </div>
+              <p className="text-[13px] text-[#6E4F33] leading-[1.5]">
+                {REPORT_DATA.ch04Kh2Research.separateMultilocationTrialMean.warning}
+              </p>
             </div>
 
             <a
@@ -298,15 +339,13 @@ export const ChaptersPartOneAndTwo: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 border-b border-[#244332] pb-0.5 text-[14.5px] font-medium text-[#173324] hover:text-[#795A3A] hover:border-[#795A3A] transition-colors"
             >
-              <span>
-                Read original research: Genes 2022, 13(10), 1807 (mdpi.com)
-              </span>
+              <span>Read original research: Genes 2022, 13(10), 1807 (mdpi.com)</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
 
           <div className="lg:col-span-4">
-            <EditorialNote label="Research Limitations & Interpretation" tone="caution">
+            <EditorialNote label="Research Limitations & v6.0 Correction" tone="caution">
               <ul className="space-y-2.5 text-[14px]">
                 {REPORT_DATA.ch04Kh2Research.limitations.map((lim, i) => (
                   <li key={i} className="leading-[1.5]">
@@ -408,6 +447,22 @@ export const ChaptersPartOneAndTwo: React.FC = () => {
           </div>
         </div>
 
+        <figure className="my-8 border border-[#DCD8CD] bg-[#F8F7F1] overflow-hidden avoid-break">
+          <div className="aspect-[16/9] max-h-[380px] w-full overflow-hidden bg-[#E7E1D3]">
+            <img
+              src={keralaRaisedBedImg}
+              alt="Traditional Kerala raised-bed turmeric farm with drainage channels and organic leaf mulch."
+              className="h-full w-full object-cover"
+              referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption className="px-4 py-2.5 text-[12.5px] text-[#5B5B53]">
+            Fig. 6.1 — Traditional Kerala raised-bed soil layout designed to prevent monsoon waterlogging and rhizome rot. <em>Illustrative field photograph.</em>
+          </figcaption>
+        </figure>
+
         <SoilSubstrateCrossSection />
       </section>
 
@@ -415,31 +470,80 @@ export const ChaptersPartOneAndTwo: React.FC = () => {
       <section id={getMeta(7).id} className="print-chapter-break py-14 sm:py-16 border-b border-[#DCD8CD]">
         <ChapterHeader
           meta={getMeta(7)}
-          summary="Evaluation framework for containerised and substrate-based turmeric cultivation, documenting an experimental starting mix that requires full-cycle validation before commercial recommendation."
+          summary="Peer-reviewed 2025 Antalya, Türkiye substrate study data alongside the proposed experimental Kerala comparison (70/30 vs 75/25 cocopeat/perlite). Per-plant extrapolations are arithmetic only."
         />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-8">
+          <div className="lg:col-span-6">
+            <figure className="border border-[#DCD8CD] bg-[#F8F7F1] overflow-hidden">
+              <div className="aspect-[16/9] w-full overflow-hidden bg-[#E7E1D3]">
+                <img
+                  src={soillessSubstrateImg}
+                  alt="Close-up of brown cocopeat mixed with white perlite granules inside a UV grow bag with a healthy turmeric shoot and black drip emitter."
+                  className="h-full w-full object-cover"
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption className="px-4 py-2.5 text-[12.5px] text-[#5B5B53]">
+                Fig. 7.1 — Cocopeat + perlite substrate inside a UV grow bag with drip fertigation emitter. <em>Illustrative field photograph.</em>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="border border-[#DCD8CD] bg-[#F1EDE2]/70 p-6 print-subtle-bg">
+              <p className="font-numeric text-[11px] tracking-wider text-[#244332] mb-2">
+                Published Research · 2025 Antalya, Türkiye Study
+              </p>
+              <p className="text-[14px] text-[#3E4039] mb-4">
+                Best-performing substrate: <strong>{REPORT_DATA.ch07SoillessSubstrate.publishedStudy2025.bestSubstrate}</strong> at <strong>{REPORT_DATA.ch07SoillessSubstrate.publishedStudy2025.irrigationRegime}</strong>.
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-[13.5px] tabular-nums pb-4 border-b border-[#DCD8CD]">
+                <div>
+                  <span className="text-[#77766E] block text-[11px]">2022 best fresh/plant</span>
+                  <strong className="font-numeric text-[#173324]">0.8267 kg</strong>
+                </div>
+                <div>
+                  <span className="text-[#77766E] block text-[11px]">2022 best dry/plant</span>
+                  <strong className="font-numeric text-[#173324]">0.1866 kg</strong>
+                </div>
+                <div>
+                  <span className="text-[#77766E] block text-[11px]">2022 curcumin</span>
+                  <strong className="font-numeric text-[#173324]">1.28%</strong>
+                </div>
+                <div>
+                  <span className="text-[#77766E] block text-[11px]">Main-effect mean</span>
+                  <strong className="font-numeric text-[#252722]">0.5214 kg/plant</strong>
+                </div>
+                <div>
+                  <span className="text-[#77766E] block text-[11px]">Ref. density (5/m²)</span>
+                  <strong className="font-numeric text-[#252722]">20,234 plants/ac</strong>
+                </div>
+                <div>
+                  <span className="text-[#77766E] block text-[11px]">Extrapolated fresh*</span>
+                  <strong className="font-numeric text-[#795A3A]">16.73 / 10.55 t/ac</strong>
+                </div>
+              </div>
+              <p className="mt-3 text-[12.5px] leading-[1.5] text-[#6E4F33]">
+                * {REPORT_DATA.ch07SoillessSubstrate.publishedStudy2025.warning}
+              </p>
+            </div>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-8">
           <div className="lg:col-span-5">
-            <div className="border border-[#DCD8CD] bg-[#F1EDE2]/70 p-6 print-subtle-bg">
+            <div className="border border-[#DCD8CD] bg-[#F8F7F1] p-6 print-subtle-bg">
               <p className="font-numeric text-[11px] tracking-wider text-[#795A3A] mb-2">
-                Experimental Initial Formulation
+                Proposed Kerala Experimental Trial
               </p>
-              <div className="flex items-baseline gap-6 my-3">
-                <div>
-                  <p className="font-numeric text-[2rem] leading-none text-[#173324]">
-                    {REPORT_DATA.ch07SoillessSubstrate.experimentalInitialMix.cocopeatPercent}%
-                  </p>
-                  <p className="text-[13px] text-[#5B5B53] mt-1">Cocopeat</p>
-                </div>
-                <span className="font-numeric text-[#77766E]">+</span>
-                <div>
-                  <p className="font-numeric text-[2rem] leading-none text-[#795A3A]">
-                    {REPORT_DATA.ch07SoillessSubstrate.experimentalInitialMix.perlitePercent}%
-                  </p>
-                  <p className="text-[13px] text-[#5B5B53] mt-1">Perlite</p>
-                </div>
+              <div className="space-y-2 text-[15px] text-[#173324] font-semibold">
+                <p>Mix A: 70% cocopeat + 30% perlite</p>
+                <p>Mix B: 75% cocopeat + 25% perlite</p>
               </div>
-              <p className="mt-3 pt-3 border-t border-[#DCD8CD] text-[13.5px] leading-[1.55] text-[#32342E]">
+              <p className="mt-3 pt-3 border-t border-[#DCD8CD] text-[13px] leading-[1.55] text-[#5B5B53]">
                 {REPORT_DATA.ch07SoillessSubstrate.experimentalInitialMix.status}.
               </p>
             </div>
@@ -502,21 +606,36 @@ export const ChaptersPartOneAndTwo: React.FC = () => {
 
       {/* CHAPTER 09: CV Hydro Case Study */}
       <section id={getMeta(9).id} className="print-chapter-break py-14 sm:py-16 border-b border-[#DCD8CD]">
-        <ChapterHeader meta={getMeta(9)} />
+        <ChapterHeader
+          meta={getMeta(9)}
+          summary="Media-reported private grow-bag case study. Highest reported bag weight (8.17 kg/bag) is NOT a verified average, and commercial yield per acre remains NULL pending 6 required audit records."
+        />
+
+        <figure className="my-6 border border-[#DCD8CD] bg-[#F8F7F1] overflow-hidden avoid-break">
+          <div className="aspect-[16/9] max-h-[360px] w-full overflow-hidden bg-[#E7E1D3]">
+            <img
+              src={polyhouseBagsImg}
+              alt="Symmetrical rows of white UV-stabilized grow bags inside a bright agricultural polyhouse with drip lines growing turmeric."
+              className="h-full w-full object-cover"
+              referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption className="px-4 py-2.5 text-[12.5px] text-[#5B5B53]">
+            Fig. 9.1 — Illustrative polyhouse grow-bag layout. <em>Not a photograph of the CV Hydro facility.</em>
+          </figcaption>
+        </figure>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7">
-            <p className="text-[16px] leading-[1.7] text-[#252722] reading-measure mb-6">
-              The study references <strong>{REPORT_DATA.ch09CvHydro.caseName}</strong>, reported by{' '}
-              <em>{REPORT_DATA.ch09CvHydro.source}</em>, as an observational example of soilless grow-bag turmeric cultivation. Because it is a media-reported private case rather than an independently replicated agronomic trial, its figures must not be generalised to Kerala commercial budgets.
-            </p>
-
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 my-6">
               <KeyFigure
-                label="Fresh yield / bag"
+                label="Highest reported / bag"
                 value={REPORT_DATA.ch09CvHydro.reportedInformation.freshYieldPerBagKg.toFixed(2)}
                 unit="kg"
-                accent="ink"
+                accent="earth"
+                detail="Max reported, NOT avg."
               />
               <KeyFigure
                 label="Reported curcumin"
@@ -531,26 +650,35 @@ export const ChaptersPartOneAndTwo: React.FC = () => {
                 accent="ink"
               />
               <KeyFigure
-                label="Variety"
-                value="Salem"
-                detail="Normal turmeric type"
-                accent="ink"
+                label="Commercial t/acre"
+                value="NULL"
+                detail="Unverified records"
+                accent="earth"
               />
             </div>
 
-            <a
-              href={REPORT_DATA.ch09CvHydro.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border-b border-[#244332] pb-0.5 text-[14.5px] font-medium text-[#173324] hover:text-[#795A3A] hover:border-[#795A3A] transition-colors"
-            >
-              <span>Source: The Better India — CV Hydro soilless turmeric article</span>
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            <HairlineList
+              title="6 records required before converting bag weight to commercial tonnes/acre"
+              items={REPORT_DATA.ch09CvHydro.acreConversionRequirements}
+              columns={2}
+              ordered
+            />
+
+            <div className="mt-6">
+              <a
+                href={REPORT_DATA.ch09CvHydro.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border-b border-[#244332] pb-0.5 text-[14.5px] font-medium text-[#173324] hover:text-[#795A3A] hover:border-[#795A3A] transition-colors"
+              >
+                <span>Source: The Better India — CV Hydro soilless turmeric article</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
           <div className="lg:col-span-5">
-            <EditorialNote label="Evidence Classification" tone="caution">
+            <EditorialNote label="Evidence Classification · Commercial Reported" tone="caution">
               {REPORT_DATA.ch09CvHydro.interpretation}
             </EditorialNote>
           </div>

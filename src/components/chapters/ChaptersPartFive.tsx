@@ -129,35 +129,43 @@ export const ChaptersPartFive: React.FC = () => {
       <section id={getMeta(21).id} className="print-chapter-break py-14 sm:py-16 border-b border-[#DCD8CD]">
         <ChapterHeader
           meta={getMeta(21)}
-          summary="Geometric upper-bound calculation for KH-2 research spacing prior to subtracting service corridors, borders, bunds, and drainage infrastructure."
+          summary="Theoretical geometric upper bounds per acre (4,046.86 m²) across three reference layouts prior to deducting pathways, borders, bunds, and drainage channels."
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 my-6">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 my-6">
           <KeyFigure
-            label="Standard 1-acre area"
-            value={REPORT_DATA.ch21OneAcreCalculations.areaSquareMetres.toLocaleString()}
-            unit="m²"
-            detail="Gross land footprint"
-          />
-          <KeyFigure
-            label="KH-2 research spacing"
-            value={`${REPORT_DATA.ch21OneAcreCalculations.kh2ResearchSpacing.rowSpacingCm} × ${REPORT_DATA.ch21OneAcreCalculations.kh2ResearchSpacing.plantSpacingCm}`}
-            unit="cm"
+            label="60 cm × 60 cm (KH-2)"
+            value={REPORT_DATA.ch21OneAcreCalculations.kh2ResearchSpacing.theoreticalPositions.toLocaleString()}
+            unit="positions"
             accent="earth"
             detail="0.36 m² per position"
           />
           <KeyFigure
-            label="Theoretical positions"
-            value={REPORT_DATA.ch21OneAcreCalculations.kh2ResearchSpacing.theoreticalPositions.toLocaleString()}
+            label="Kerala raised bed 30×15"
+            value={REPORT_DATA.ch21OneAcreCalculations.keralaRaisedBedSpacing.theoreticalPositions.toLocaleString()}
             unit="positions"
-            detail="Before pathway / drainage deductions"
+            accent="forest"
+            detail="0.045 m² theoretical"
+          />
+          <KeyFigure
+            label="Soilless ref. (5/m²)"
+            value={REPORT_DATA.ch21OneAcreCalculations.soillessReferenceDensity.theoreticalPlantsPerAcre.toLocaleString()}
+            unit="plants"
+            accent="ink"
+            detail="Antalya ref. density"
+          />
+          <KeyFigure
+            label="Grow bags / acre"
+            value="NULL"
+            accent="earth"
+            detail="Measure actual layout"
           />
         </div>
 
         <SpacingGridDiagram />
 
-        <EditorialNote>
-          {REPORT_DATA.ch21OneAcreCalculations.kh2ResearchSpacing.note}
+        <EditorialNote label="Layout Deduction Rule">
+          {REPORT_DATA.ch21OneAcreCalculations.growBagsNote}
         </EditorialNote>
       </section>
 
@@ -295,10 +303,32 @@ export const ChaptersPartFive: React.FC = () => {
       <section id={getMeta(26).id} className="print-chapter-break py-14 sm:py-16 border-b border-[#DCD8CD]">
         <ChapterHeader
           meta={getMeta(26)}
-          summary="Five sequential evidence gates designed to resolve authentication, local Kerala yield, laboratory quality, and buyer demand before final commercial commitment."
+          summary="Five sequential evidence gates centered on the 80-plant Kerala comparative trial (T1–T4, 20 plants each) with 16 mandatory measurements before commercial scaling."
         />
 
-        <div className="divide-y divide-[#DCD8CD] border-t border-b border-[#DCD8CD]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 my-6">
+          {REPORT_DATA.ch26ComparativeTrialSpec.treatments.map((t) => (
+            <div key={t.code} className="border border-[#DCD8CD] bg-[#F8F7F1] p-4">
+              <p className="font-numeric text-[11px] text-[#795A3A]">{t.code} · {t.plants} plants</p>
+              <p className="mt-1 font-semibold text-[14.5px] text-[#173324]">{t.label}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="my-6 border border-[#DCD8CD] bg-[#F1EDE2]/55 p-6 print-subtle-bg">
+          <HairlineList
+            title="16 mandatory measurements recorded across T1–T4"
+            items={REPORT_DATA.ch26ComparativeTrialSpec.requiredMeasurements}
+            columns={2}
+            ordered
+          />
+        </div>
+
+        <EditorialNote label="Commercial Scaling Rule" tone="caution">
+          {REPORT_DATA.ch26ComparativeTrialSpec.scalingRule}
+        </EditorialNote>
+
+        <div className="divide-y divide-[#DCD8CD] border-t border-b border-[#DCD8CD] mt-8">
           {REPORT_DATA.ch26TrialPlan.map((stage) => (
             <div
               key={stage.phase}
@@ -396,11 +426,11 @@ export const ChaptersPartFive: React.FC = () => {
       <section id={getMeta(29).id} className="print-chapter-break py-14 sm:py-18">
         <ChapterHeader
           meta={getMeta(29)}
-          summary="Complete primary source register preserved exactly as supplied in Version 5.1. Peer-reviewed scientific research is distinguished from public institutional portals and private case-study journalism."
+          summary="Primary source register updated for Version 6.0. Peer-reviewed scientific research and official government surveys are distinguished from private case-study journalism."
         />
 
         <ResearchTable
-          caption="Table 29.1 — Verified source register (7 supplied references)"
+          caption={`Table 29.1 — Verified source register (${REPORT_DATA.ch29Sources.length} references)`}
           headers={[
             { label: 'No.', align: 'right' },
             { label: 'Source / Publication' },
@@ -413,18 +443,22 @@ export const ChaptersPartFive: React.FC = () => {
             <span className="text-[13.5px] text-[#5B5B53]">{src.category}</span>,
             <div className="space-y-1">
               <p className="text-[14px] text-[#252722]">{src.subject}</p>
-              <a
-                href={src.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-numeric text-[12px] text-[#244332] underline underline-offset-4 hover:text-[#795A3A] break-all"
-              >
-                <span>{src.url}</span>
-                <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-              </a>
+              {src.url ? (
+                <a
+                  href={src.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-numeric text-[12px] text-[#244332] underline underline-offset-4 hover:text-[#795A3A] break-all"
+                >
+                  <span>{src.url}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="font-numeric text-[11.5px] text-[#77766E]">Bibliographic entry — URL not supplied</span>
+              )}
             </div>,
           ])}
-          footnote="All URLs reproduced verbatim from the supplied Master Report v5.1 source register without modification or fabrication."
+          footnote="All URLs reproduced verbatim from Master Report v6.0 without fabrication."
         />
       </section>
     </>
